@@ -1,0 +1,231 @@
+; Test: File/Dir functions — FileOpen, FileWrite, FileRead, FileClose, FileExists,
+;       FileDelete, FileCopy, FileMove, FileGetSize, DirCreate, DirRemove,
+;       FileReadToArray, FileWriteLine, FileReadLine, FileGetLongName, FileGetShortName
+$pass = 1
+
+; Use /tmp for test files
+$testdir = "/tmp/macau_test_file_funcs"
+DirCreate($testdir)
+
+; Pre-build paths (assignment RHS args are not pre-evaluated through ExpressionEvaluator)
+$p1 = $testdir & "/test1.txt"
+$p2 = $testdir & "/test2.txt"
+$p3 = $testdir & "/test1_copy.txt"
+$p4 = $testdir & "/test1_moved.txt"
+$subdir = $testdir & "/subdir/deep"
+$subdirparent = $testdir & "/subdir"
+
+; ─── FileOpen / FileWrite / FileClose / FileExists ───────────────────────────
+$fh = FileOpen($p1, 2)
+If $fh < 1 Then
+    ConsoleWrite("FAIL: FileOpen returned " & $fh & "\n")
+    $pass = 0
+EndIf
+
+$r = FileWrite($fh, "hello world")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileWrite returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileClose($fh)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileClose returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($p1)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileExists after write expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── FileRead (by path) ──────────────────────────────────────────────────────
+$r = FileRead($p1)
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: FileRead expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileRead (by handle) ────────────────────────────────────────────────────
+$fh = FileOpen($p1, 0)
+$r = FileRead($fh)
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: FileRead(handle) expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+FileClose($fh)
+
+; ─── FileRead with count ─────────────────────────────────────────────────────
+$fh = FileOpen($p1, 0)
+$r = FileRead($fh, 5)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: FileRead count=5 expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+FileClose($fh)
+
+; ─── FileWriteLine / FileReadLine ────────────────────────────────────────────
+FileWriteLine($p2, "line one")
+FileWriteLine($p2, "line two")
+FileWriteLine($p2, "line three")
+
+$r = FileReadLine($p2, 1)
+If $r <> "line one" Then
+    ConsoleWrite("FAIL: FileReadLine(1) expected 'line one', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = FileReadLine($p2, 2)
+If $r <> "line two" Then
+    ConsoleWrite("FAIL: FileReadLine(2) expected 'line two', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = FileReadLine($p2, 3)
+If $r <> "line three" Then
+    ConsoleWrite("FAIL: FileReadLine(3) expected 'line three', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileReadToArray ─────────────────────────────────────────────────────────
+$arr = FileReadToArray($p2)
+If $arr[0] <> "line one" Then
+    ConsoleWrite("FAIL: FileReadToArray[0] expected 'line one', got '" & $arr[0] & "'\n")
+    $pass = 0
+EndIf
+If $arr[1] <> "line two" Then
+    ConsoleWrite("FAIL: FileReadToArray[1] expected 'line two', got '" & $arr[1] & "'\n")
+    $pass = 0
+EndIf
+If $arr[2] <> "line three" Then
+    ConsoleWrite("FAIL: FileReadToArray[2] expected 'line three', got '" & $arr[2] & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileGetSize ─────────────────────────────────────────────────────────────
+$r = FileGetSize($p1)
+If $r <> 11 Then
+    ConsoleWrite("FAIL: FileGetSize expected 11, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── FileCopy ────────────────────────────────────────────────────────────────
+$r = FileCopy($p1, $p3)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileCopy returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($p3)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileCopy dest not found\n")
+    $pass = 0
+EndIf
+
+$r = FileRead($p3)
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: FileCopy content mismatch: '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileMove ────────────────────────────────────────────────────────────────
+$r = FileMove($p3, $p4)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileMove returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($p3)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: FileMove source still exists\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($p4)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileMove dest not found\n")
+    $pass = 0
+EndIf
+
+; ─── FileDelete ──────────────────────────────────────────────────────────────
+$r = FileDelete($p4)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: FileDelete returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($p4)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: FileDelete file still exists\n")
+    $pass = 0
+EndIf
+
+; ─── DirCreate / DirRemove ───────────────────────────────────────────────────
+$r = DirCreate($subdir)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: DirCreate recursive returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($subdir)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: DirCreate recursive dir not found\n")
+    $pass = 0
+EndIf
+
+$r = DirRemove($subdirparent, 1)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: DirRemove recursive returned " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = FileExists($subdirparent)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: DirRemove recursive dir still exists\n")
+    $pass = 0
+EndIf
+
+; ─── DirGetSize ──────────────────────────────────────────────────────────────
+$r = DirGetSize($testdir)
+If $r < 1 Then
+    ConsoleWrite("FAIL: DirGetSize expected > 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── FileGetLongName (resolve symlinks) ──────────────────────────────────────
+; On macOS, /tmp is a symlink to /private/tmp, so realpath resolves it
+$r = FileGetLongName($p1)
+; Just check it ends with our path suffix (realpath may resolve /tmp → /private/tmp)
+$expected_suffix = "/macau_test_file_funcs/test1.txt"
+If StringInStr($r, $expected_suffix) = 0 Then
+    ConsoleWrite("FAIL: FileGetLongName expected suffix '" & $expected_suffix & "' in '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileGetShortName (passthrough on macOS) ────────────────────────────────
+$r = FileGetShortName("/tmp/test")
+If $r <> "/tmp/test" Then
+    ConsoleWrite("FAIL: FileGetShortName expected '/tmp/test', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── FileGetAttrib ───────────────────────────────────────────────────────────
+$r = FileGetAttrib($p1)
+; Should contain at least "A" for archive (regular file)
+If $r = "" Then
+    ConsoleWrite("FAIL: FileGetAttrib returned empty\n")
+    $pass = 0
+EndIf
+
+; ─── Cleanup ─────────────────────────────────────────────────────────────────
+FileDelete($p1)
+FileDelete($p2)
+DirRemove($testdir, 1)
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_file_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_file_funcs\n")
+EndIf

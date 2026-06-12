@@ -1,0 +1,35 @@
+; Test: StringAddCR function
+$pass = 1
+
+$r = StringAddCR("Hello\nWorld")
+If $r <> "Hello\r\nWorld" Then
+    ConsoleWrite("FAIL: StringAddCR basic, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Already has \r\n — should not double
+$r = StringAddCR("Hello\r\nWorld")
+If $r <> "Hello\r\nWorld" Then
+    ConsoleWrite("FAIL: StringAddCR already has CRLF, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; No newlines
+$r = StringAddCR("Hello")
+If $r <> "Hello" Then
+    ConsoleWrite("FAIL: StringAddCR no newlines, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Empty string
+$r = StringAddCR("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringAddCR empty, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_string_addcr\n")
+Else
+    ConsoleWrite("FAIL: test_string_addcr\n")
+EndIf

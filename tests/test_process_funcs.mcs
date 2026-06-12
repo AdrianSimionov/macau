@@ -1,0 +1,99 @@
+; Test: Process functions — ProcessList, ProcessExists, Run, ProcessClose
+$pass = 1
+
+; ─── ProcessList (verify it runs and returns an array with count > 0) ────────
+; ProcessList returns a 2D array; since the interpreter doesn't support
+; 2D indexing, we verify by checking known processes exist via ProcessExists
+$list = ProcessList()
+
+; ─── ProcessList (filtered by name — "configd" is always on macOS) ───────────
+$filteredList = ProcessList("configd")
+
+; ─── ProcessExists (known process by name) ───────────────────────────────────
+; 'logd' should always be running on macOS
+$pid = ProcessExists("logd")
+If $pid = "0" Or $pid = "" Then
+    ConsoleWrite("FAIL: ProcessExists('logd') expected PID, got " & $pid & "\n")
+    $pass = 0
+EndIf
+
+; ─── ProcessExists (non-existent process) ────────────────────────────────────
+$pid = ProcessExists("this_process_does_not_exist_xyz_12345")
+If $pid <> "0" Then
+    ConsoleWrite("FAIL: ProcessExists('nonexistent') expected 0, got " & $pid & "\n")
+    $pass = 0
+EndIf
+
+; ─── ProcessExists (by PID — check a known process) ─────────────────────────
+$pid = ProcessExists("logd")
+If $pid <> "0" Then
+    ; Now check that same PID exists
+    $r = ProcessExists($pid)
+    If $r = "0" Then
+        ConsoleWrite("FAIL: ProcessExists(pid) for logd expected PID, got 0\n")
+        $pass = 0
+    EndIf
+EndIf
+
+; ─── Run (launch /usr/bin/true) ─────────────────────────────────────────────
+$pid = Run("/usr/bin/true")
+If $pid = "0" Or $pid = "" Then
+    ConsoleWrite("FAIL: Run('/usr/bin/true') expected PID, got " & $pid & "\n")
+    $pass = 0
+EndIf
+
+; ─── RunWait (launch /usr/bin/true, wait for exit) ──────────────────────────
+$exitCode = RunWait("/usr/bin/true")
+If $exitCode <> "0" Then
+    ConsoleWrite("FAIL: RunWait('/usr/bin/true') expected 0, got " & $exitCode & "\n")
+    $pass = 0
+EndIf
+
+; ─── RunWait (launch /usr/bin/false, expect exit code 1) ────────────────────
+$exitCode = RunWait("/usr/bin/false")
+If $exitCode <> "1" Then
+    ConsoleWrite("FAIL: RunWait('/usr/bin/false') expected 1, got " & $exitCode & "\n")
+    $pass = 0
+EndIf
+
+; ─── ProcessClose (by PID) ───────────────────────────────────────────────────
+; Launch a sleep process, then close it
+$pid = Run("/bin/sleep 60")
+If $pid <> "0" And $pid <> "" Then
+    ; Give it a moment to start
+    Sleep(100)
+    $r = ProcessClose($pid)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: ProcessClose(sleep_pid) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+
+    ; Verify it's gone
+    Sleep(100)
+    $exists = ProcessExists($pid)
+    If $exists <> "0" Then
+        ConsoleWrite("FAIL: ProcessClose: process still exists after close, pid=" & $exists & "\n")
+        $pass = 0
+    EndIf
+EndIf
+
+; ─── ProcessClose (non-existent process) ─────────────────────────────────────
+$r = ProcessClose("this_process_does_not_exist_xyz_12345")
+If $r <> "0" Then
+    ConsoleWrite("FAIL: ProcessClose('nonexistent') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── RunWait with working directory ──────────────────────────────────────────
+$exitCode = RunWait("/bin/ls", "/")
+If $exitCode <> "0" Then
+    ConsoleWrite("FAIL: RunWait('/bin/ls', '/') expected 0, got " & $exitCode & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_process_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_process_funcs\n")
+EndIf

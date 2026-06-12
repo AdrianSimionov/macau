@@ -1,0 +1,2 @@
+; Helper file for include test
+$included_var = 99

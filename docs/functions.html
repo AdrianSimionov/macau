@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Reference — macau</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        pre { font-size: 1rem; }
+        [id] { scroll-margin-top: 4rem; }
+        code { font-size: 1rem; }
+        .fn { margin-bottom: 2rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 1.5rem; }
+        .fn:last-child { border-bottom: none; }
+        .fn h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; font-family: ui-monospace, monospace; color: #111827; }
+        .fn .desc { color: #6b7280; font-size: 1rem; margin-bottom: 0.75rem; }
+        .fn .sig { font-family: monospace; font-size: 1rem; background: #f3f4f6; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 0.5rem; color: #111827; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <nav class="bg-gray-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-[72rem] mx-auto px-8 py-3 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tight hover:text-gray-400">macau</a>
+            <div class="flex gap-6 text-base">
+                <a href="index.html" class="hover:text-gray-400 transition">Home</a>
+                <a href="language.html" class="hover:text-gray-400 transition">Language</a>
+                <a href="functions.html" class="text-gray-400 font-medium">Functions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-[72rem] mx-auto px-8 py-10 flex gap-8">
+        <!-- Sidebar toggle (mobile) -->
+        <button onclick="document.getElementById('sidebar').classList.toggle('hidden');document.getElementById('sidebar').classList.toggle('lg:block')" class="lg:hidden fixed bottom-4 right-4 z-50 bg-gray-800 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-xl hover:bg-gray-900">☰</button>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="hidden lg:block w-80 flex-shrink-0">
+            <div class="sticky top-16 text-sm space-y-1 bg-white rounded-lg border border-gray-200 p-2 shadow-sm max-h-[calc(100vh-5rem)] overflow-y-auto">
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 px-3 pt-1">String</div>
+                <a href="#StringLen" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringLen</a>
+                <a href="#StringMid" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringMid</a>
+                <a href="#StringLeft" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringLeft</a>
+                <a href="#StringRight" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringRight</a>
+                <a href="#StringUpper" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringUpper</a>
+                <a href="#StringLower" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringLower</a>
+                <a href="#StringReplace" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringReplace</a>
+                <a href="#StringInStr" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringInStr</a>
+                <a href="#StringSplit" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringSplit</a>
+                <a href="#StringStripWS" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringStripWS</a>
+                <a href="#StringTrimLeft" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringTrimLeft</a>
+                <a href="#StringTrimRight" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringTrimRight</a>
+                <a href="#StringCompare" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringCompare</a>
+                <a href="#StringReverse" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringReverse</a>
+                <a href="#StringFormat" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringFormat</a>
+                <a href="#StringRegExp" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringRegExp</a>
+                <a href="#StringRegExpReplace" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringRegExpReplace</a>
+                <a href="#StringIsInt" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringIs*</a>
+                <a href="#StringAddCR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringAddCR</a>
+                <a href="#StringStripCR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringStripCR</a>
+                <a href="#StringToASCIIArray" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringToASCIIArray</a>
+                <a href="#StringFromASCIIArray" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">StringFromASCIIArray</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Math</div>
+                <a href="#Abs" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Abs</a>
+                <a href="#Trig" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Cos</a>
+                <a href="#Sin" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Sin</a>
+                <a href="#Tan" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Tan</a>
+                <a href="#ATrig" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ACos</a>
+                <a href="#ASin" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ASin</a>
+                <a href="#ATan" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ATan</a>
+                <a href="#Exp" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Exp</a>
+                <a href="#Log" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Log</a>
+                <a href="#Floor" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Floor</a>
+                <a href="#Ceiling" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Ceiling</a>
+                <a href="#Round" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Round</a>
+                <a href="#Int" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Int</a>
+                <a href="#Sqrt" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Sqrt</a>
+                <a href="#Random" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Random</a>
+                <a href="#SRandom" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">SRandom</a>
+                <a href="#Number" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Number</a>
+                <a href="#Mod" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Mod</a>
+                <a href="#Bitwise" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitAND</a>
+                <a href="#BitOR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitOR</a>
+                <a href="#BitXOR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitXOR</a>
+                <a href="#BitNOT" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitNOT</a>
+                <a href="#BitShift" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitShift</a>
+                <a href="#BitRotate" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BitRotate</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Type</div>
+                <a href="#IsArray" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsArray</a>
+                <a href="#IsInt" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsInt</a>
+                <a href="#IsFloat" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsFloat</a>
+                <a href="#IsString" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsString</a>
+                <a href="#IsNumber" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsNumber</a>
+                <a href="#IsBool" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsBool</a>
+                <a href="#IsBinary" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsBinary</a>
+                <a href="#IsMap" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsMap</a>
+                <a href="#IsKeyword" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsKeyword</a>
+                <a href="#IsDeclared" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsDeclared</a>
+                <a href="#VarGetType" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">VarGetType</a>
+                <a href="#Asc" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Asc</a>
+                <a href="#AscW" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">AscW</a>
+                <a href="#Chr" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Chr</a>
+                <a href="#ChrW" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ChrW</a>
+                <a href="#String" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">String</a>
+                <a href="#Hex" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Hex</a>
+                <a href="#Dec" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Dec</a>
+                <a href="#UBound" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">UBound</a>
+                <a href="#Eval" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Eval</a>
+                <a href="#Assign" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Assign</a>
+                <a href="#Execute" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Execute</a>
+                <a href="#Call" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Call</a>
+                <a href="#SetError" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">SetError</a>
+                <a href="#SetExtended" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">SetExtended</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Map</div>
+                <a href="#MapAppend" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MapAppend</a>
+                <a href="#MapExists" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MapExists</a>
+                <a href="#MapKeys" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MapKeys</a>
+                <a href="#MapRemove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MapRemove</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">File I/O</div>
+                <a href="#FileOpen" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileOpen</a>
+                <a href="#FileClose" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileClose</a>
+                <a href="#FileRead" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileRead</a>
+                <a href="#FileReadLine" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileReadLine</a>
+                <a href="#FileWrite" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileWrite</a>
+                <a href="#FileWriteLine" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileWriteLine</a>
+                <a href="#FileReadToArray" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileReadToArray</a>
+                <a href="#FileExists" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileExists</a>
+                <a href="#FileDelete" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileDelete</a>
+                <a href="#FileCopy" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileCopy</a>
+                <a href="#FileMove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileMove</a>
+                <a href="#FileGetSize" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileGetSize</a>
+                <a href="#FileGetTime" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileGetTime</a>
+                <a href="#FileGetAttrib" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileGetAttrib</a>
+                <a href="#DirCreate" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DirCreate</a>
+                <a href="#DirRemove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DirRemove</a>
+                <a href="#DirCopy" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DirCopy</a>
+                <a href="#DirMove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DirMove</a>
+                <a href="#DirGetSize" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DirGetSize</a>
+                <a href="#FileFindFirstFile" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileFindFirstFile</a>
+                <a href="#FileFindNextFile" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileFindNextFile</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">INI</div>
+                <a href="#IniRead" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IniRead</a>
+                <a href="#IniWrite" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IniWrite</a>
+                <a href="#IniDelete" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IniDelete</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Process</div>
+                <a href="#Run" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Run</a>
+                <a href="#RunWait" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">RunWait</a>
+                <a href="#ProcessClose" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ProcessClose</a>
+                <a href="#ProcessExists" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ProcessExists</a>
+                <a href="#ProcessList" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ProcessList</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Window</div>
+                <a href="#WinList" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinList</a>
+                <a href="#WinExists" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinExists</a>
+                <a href="#WinActive" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinActive</a>
+                <a href="#WinActivate" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinActivate</a>
+                <a href="#WinMove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinMove</a>
+                <a href="#WinClose" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinClose</a>
+                <a href="#WinKill" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinKill</a>
+                <a href="#WinWait" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinWait</a>
+                <a href="#WinWaitActive" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinWaitActive</a>
+                <a href="#WinWaitClose" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">WinWaitClose</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Mouse</div>
+                <a href="#MouseGetPos" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseGetPos</a>
+                <a href="#MouseMove" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseMove</a>
+                <a href="#MouseClick" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseClick</a>
+                <a href="#MouseDown" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseDown</a>
+                <a href="#MouseUp" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseUp</a>
+                <a href="#MouseClickDrag" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseClickDrag</a>
+                <a href="#MouseWheel" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MouseWheel</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Keyboard</div>
+                <a href="#Send" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Send</a>
+                <a href="#HotKeySet" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">HotKeySet</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Pixel</div>
+                <a href="#PixelGetColor" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">PixelGetColor</a>
+                <a href="#PixelSearch" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">PixelSearch</a>
+                <a href="#PixelChecksum" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">PixelChecksum</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Binary</div>
+                <a href="#Binary" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Binary</a>
+                <a href="#BinaryToString" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryToString</a>
+                <a href="#BinaryLen" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryLen</a>
+                <a href="#BinaryMid" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryMid</a>
+                <a href="#BinaryAND" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryAND</a>
+                <a href="#BinaryOR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryOR</a>
+                <a href="#BinaryXOR" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryXOR</a>
+                <a href="#BinaryNOT" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">BinaryNOT</a>
+
+                <div class="font-bold text-gray-900 text-sm uppercase tracking-wider mb-2 mt-3 px-3 pt-1 border-t border-gray-100">Other</div>
+                <a href="#ClipPut" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ClipPut</a>
+                <a href="#ClipGet" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ClipGet</a>
+                <a href="#ConsoleWrite" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ConsoleWrite</a>
+                <a href="#AdlibRegister" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">AdlibRegister</a>
+                <a href="#AdlibUnRegister" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">AdlibUnRegister</a>
+                <a href="#OnScriptExitRegister" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">OnScriptExitRegister</a>
+                <a href="#MsgBox" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MsgBox</a>
+                <a href="#InputBox" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">InputBox</a>
+                <a href="#FileOpenDialog" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileOpenDialog</a>
+                <a href="#FileSaveDialog" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileSaveDialog</a>
+                <a href="#FileSelectFolder" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">FileSelectFolder</a>
+                <a href="#InetGet" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">InetGet</a>
+                <a href="#InetRead" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">InetRead</a>
+                <a href="#TCPNameToIP" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">TCPNameToIP</a>
+                <a href="#Ping" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Ping</a>
+                <a href="#Sleep" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Sleep</a>
+                <a href="#TimerInit" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">TimerInit</a>
+                <a href="#TimerDiff" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">TimerDiff</a>
+                <a href="#Beep" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Beep</a>
+                <a href="#SoundPlay" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">SoundPlay</a>
+                <a href="#EnvGet" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">EnvGet</a>
+                <a href="#EnvSet" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">EnvSet</a>
+                <a href="#IsAdmin" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">IsAdmin</a>
+                <a href="#ShellExecute" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">ShellExecute</a>
+                <a href="#Shutdown" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">Shutdown</a>
+                <a href="#MemGetStats" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">MemGetStats</a>
+                <a href="#DriveSpaceFree" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DriveSpaceFree</a>
+                <a href="#DriveSpaceTotal" class="block py-1.5 px-3 rounded hover:bg-gray-100 text-gray-500 text-sm">DriveSpaceTotal</a>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <div class="flex-1 min-w-0">
+            <h1 class="text-3xl font-extrabold mb-8">Function Reference</h1>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- STRING FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="string" class="text-xl font-bold mb-6 pb-2 border-b border-gray-200">String Functions (30)</h2>
+
+            <div class="fn">
+                <h3 id="StringLen">StringLen</h3>
+                <div class="sig">StringLen($string)</div>
+                <p class="desc">Returns the number of characters in a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$len</span> = StringLen(<span class="text-green-400">"Hello"</span>)
+ConsoleWrite(<span class="text-green-400">"Length: "</span> & $len & @CRLF)   <span class="text-gray-500">; Length: 5</span>
+
+<span class="text-gray-300">$len</span> = StringLen(<span class="text-green-400">""</span>)
+ConsoleWrite($len & @CRLF)                  <span class="text-gray-500">; 0</span>
+
+<span class="text-gray-300">$len</span> = StringLen(<span class="text-green-400">"Hello World"</span>)
+ConsoleWrite($len & @CRLF)                  <span class="text-gray-500">; 11</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringMid">StringMid</h3>
+                <div class="sig">StringMid($string, $start [, $count])</div>
+                <p class="desc">Extracts characters from the middle of a string. Start is 1-based. If $count is omitted, extracts to the end.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Extract 5 characters starting at position 7</span>
+<span class="text-gray-300">$s</span> = StringMid(<span class="text-green-400">"Hello World"</span>, <span class="text-orange-400">7</span>, <span class="text-orange-400">5</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "World"</span>
+
+<span class="text-gray-500">; Extract from position 2 to end</span>
+<span class="text-gray-300">$s</span> = StringMid(<span class="text-green-400">"Hello"</span>, <span class="text-orange-400">2</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "ello"</span>
+
+<span class="text-gray-500">; Extract single character</span>
+<span class="text-gray-300">$s</span> = StringMid(<span class="text-green-400">"Hello"</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">1</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "H"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringLeft">StringLeft</h3>
+                <div class="sig">StringLeft($string, $count)</div>
+                <p class="desc">Returns the leftmost N characters of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringLeft(<span class="text-green-400">"Hello World"</span>, <span class="text-orange-400">5</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hello"</span>
+
+<span class="text-gray-300">$s</span> = StringLeft(<span class="text-green-400">"Hello"</span>, <span class="text-orange-400">3</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hel"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringRight</h3>
+                <div class="sig">StringRight($string, $count)</div>
+                <p class="desc">Returns the rightmost N characters of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringRight(<span class="text-green-400">"Hello World"</span>, <span class="text-orange-400">5</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "World"</span>
+
+<span class="text-gray-300">$s</span> = StringRight(<span class="text-green-400">"Hello"</span>, <span class="text-orange-400">3</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "llo"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringUpper">StringUpper</h3>
+                <div class="sig">StringUpper($string)</div>
+                <p class="desc">Converts a string to uppercase.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringUpper(<span class="text-green-400">"Hello World"</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "HELLO WORLD"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringLower</h3>
+                <div class="sig">StringLower($string)</div>
+                <p class="desc">Converts a string to lowercase.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringLower(<span class="text-green-400">"Hello World"</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "hello world"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringReplace">StringReplace</h3>
+                <div class="sig">StringReplace($string, $search, $replace [, $count [, $casesense]])</div>
+                <p class="desc">Replaces occurrences of a substring. The number of replacements is stored in @Extended.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Replace all occurrences</span>
+<span class="text-gray-300">$s</span> = StringReplace(<span class="text-green-400">"Hello World World"</span>, <span class="text-green-400">"World"</span>, <span class="text-green-400">"Mac"</span>)
+ConsoleWrite($s & @CRLF)          <span class="text-gray-500">; "Hello Mac Mac"</span>
+ConsoleWrite(@Extended & @CRLF)   <span class="text-gray-500">; 2 (number of replacements)</span>
+
+<span class="text-gray-500">; Replace only first occurrence</span>
+<span class="text-gray-300">$s</span> = StringReplace(<span class="text-green-400">"Hello World World"</span>, <span class="text-green-400">"World"</span>, <span class="text-green-400">"Mac"</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">1</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hello Mac World"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringInStr">StringInStr</h3>
+                <div class="sig">StringInStr($string, $substring [, $casesense [, $occurrence]])</div>
+                <p class="desc">Returns the position of a substring (1-based). Returns 0 if not found.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$pos</span> = StringInStr(<span class="text-green-400">"Hello World"</span>, <span class="text-green-400">"World"</span>)
+ConsoleWrite($pos & @CRLF)   <span class="text-gray-500">; 7</span>
+
+<span class="text-gray-300">$pos</span> = StringInStr(<span class="text-green-400">"Hello World"</span>, <span class="text-green-400">"xyz"</span>)
+ConsoleWrite($pos & @CRLF)   <span class="text-gray-500">; 0 (not found)</span>
+
+<span class="text-gray-500">; Find second occurrence</span>
+<span class="text-gray-300">$pos</span> = StringInStr(<span class="text-green-400">"abc abc abc"</span>, <span class="text-green-400">"abc"</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">2</span>)
+ConsoleWrite($pos & @CRLF)   <span class="text-gray-500">; 5</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringSplit">StringSplit</h3>
+                <div class="sig">StringSplit($string, $delimiters)</div>
+                <p class="desc">Splits a string into an array by delimiters. Element [0] contains the count.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$parts</span> = StringSplit(<span class="text-green-400">"apple,banana,cherry"</span>, <span class="text-green-400">","</span>)
+ConsoleWrite(<span class="text-green-400">"Count: "</span> & $parts[<span class="text-orange-400">0</span>] & @CRLF)   <span class="text-gray-500">; Count: 3</span>
+ConsoleWrite($parts[<span class="text-orange-400">1</span>] & @CRLF)              <span class="text-gray-500">; "apple"</span>
+ConsoleWrite($parts[<span class="text-orange-400">2</span>] & @CRLF)              <span class="text-gray-500">; "banana"</span>
+ConsoleWrite($parts[<span class="text-orange-400">3</span>] & @CRLF)              <span class="text-gray-500">; "cherry"</span>
+
+<span class="text-gray-500">; Iterate over all parts</span>
+<span class="text-purple-400">For</span> <span class="text-gray-300">$i</span> = <span class="text-orange-400">1</span> <span class="text-purple-400">To</span> $parts[<span class="text-orange-400">0</span>]
+    ConsoleWrite($parts[$i] & @CRLF)
+<span class="text-purple-400">Next</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringStripWS">StringStripWS</h3>
+                <div class="sig">StringStripWS($string, $flag)</div>
+                <p class="desc">Strips whitespace. Flag: 1=leading, 2=trailing, 3=both.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringStripWS(<span class="text-green-400">"  Hello  "</span>, <span class="text-orange-400">1</span>)
+ConsoleWrite(<span class="text-green-400">"["</span> & $s & <span class="text-green-400">"]"</span> & @CRLF)   <span class="text-gray-500">; "[Hello  ]"</span>
+
+<span class="text-gray-300">$s</span> = StringStripWS(<span class="text-green-400">"  Hello  "</span>, <span class="text-orange-400">2</span>)
+ConsoleWrite(<span class="text-green-400">"["</span> & $s & <span class="text-green-400">"]"</span> & @CRLF)   <span class="text-gray-500">; "[  Hello]"</span>
+
+<span class="text-gray-300">$s</span> = StringStripWS(<span class="text-green-400">"  Hello  "</span>, <span class="text-orange-400">3</span>)
+ConsoleWrite(<span class="text-green-400">"["</span> & $s & <span class="text-green-400">"]"</span> & @CRLF)   <span class="text-gray-500">; "[Hello]"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringTrimLeft">StringTrimLeft</h3>
+                <div class="sig">StringTrimLeft($string, $count)</div>
+                <p class="desc">Removes N characters from the left side of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringTrimLeft(<span class="text-green-400">"Hello World"</span>, <span class="text-orange-400">6</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "World"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringTrimRight</h3>
+                <div class="sig">StringTrimRight($string, $count)</div>
+                <p class="desc">Removes N characters from the right side of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringTrimRight(<span class="text-green-400">"Hello World"</span>, <span class="text-orange-400">6</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hello"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringCompare">StringCompare</h3>
+                <div class="sig">StringCompare($string1, $string2 [, $casesense])</div>
+                <p class="desc">Compares two strings. Returns 0 if equal, -1 if first &lt; second, 1 if first &gt; second. Case-insensitive by default.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$r</span> = StringCompare(<span class="text-green-400">"abc"</span>, <span class="text-green-400">"abc"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; 0 (equal)</span>
+
+<span class="text-gray-300">$r</span> = StringCompare(<span class="text-green-400">"abc"</span>, <span class="text-green-400">"ABC"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; 0 (case-insensitive by default)</span>
+
+<span class="text-gray-300">$r</span> = StringCompare(<span class="text-green-400">"abc"</span>, <span class="text-green-400">"def"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; -1 (abc < def)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringReverse">StringReverse</h3>
+                <div class="sig">StringReverse($string)</div>
+                <p class="desc">Reverses the characters in a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringReverse(<span class="text-green-400">"Hello"</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "olleH"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringFormat">StringFormat</h3>
+                <div class="sig">StringFormat($format, ...)</div>
+                <p class="desc">Returns a formatted string using printf-style format specifiers.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringFormat(<span class="text-green-400">"Name: %s, Age: %d"</span>, <span class="text-green-400">"Alice"</span>, <span class="text-orange-400">30</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Name: Alice, Age: 30"</span>
+
+<span class="text-gray-300">$s</span> = StringFormat(<span class="text-green-400">"%05d"</span>, <span class="text-orange-400">42</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "00042"</span>
+
+<span class="text-gray-300">$s</span> = StringFormat(<span class="text-green-400">"%.2f"</span>, <span class="text-orange-400">3.14159</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "3.14"</span>
+
+<span class="text-gray-300">$s</span> = StringFormat(<span class="text-green-400">"0x%04X"</span>, <span class="text-orange-400">255</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "0x00FF"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringRegExp">StringRegExp</h3>
+                <div class="sig">StringRegExp($string, $pattern [, $flag])</div>
+                <p class="desc">Tests if a string matches a regular expression pattern. Returns 1 if matched, 0 if not.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$r</span> = StringRegExp(<span class="text-green-400">"Hello 123"</span>, <span class="text-green-400">"\\d+"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; 1 (contains digits)</span>
+
+<span class="text-gray-300">$r</span> = StringRegExp(<span class="text-green-400">"Hello"</span>, <span class="text-green-400">"\\d+"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; 0 (no digits)</span>
+
+<span class="text-gray-300">$r</span> = StringRegExp(<span class="text-green-400">"test@example.com"</span>, <span class="text-green-400">"^[\\w.]+@[\\w.]+$"</span>)
+ConsoleWrite($r & @CRLF)   <span class="text-gray-500">; 1 (looks like email)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringRegExpReplace">StringRegExpReplace</h3>
+                <div class="sig">StringRegExpReplace($string, $pattern, $replace)</div>
+                <p class="desc">Replaces text matching a regular expression pattern.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringRegExpReplace(<span class="text-green-400">"Hello 123 World 456"</span>, <span class="text-green-400">"\\d+"</span>, <span class="text-green-400">"NUM"</span>)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hello NUM World NUM"</span>
+
+<span class="text-gray-300">$s</span> = StringRegExpReplace(<span class="text-green-400">"  spaces  "</span>, <span class="text-green-400">"^\\s+|\\s+$"</span>, <span class="text-green-400">""</span>)
+ConsoleWrite(<span class="text-green-400">"["</span> & $s & <span class="text-green-400">"]"</span> & @CRLF)   <span class="text-gray-500">; "[spaces]"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringIsInt">StringIsInt</h3>
+                <div class="sig">StringIsInt($string)</div>
+                <p class="desc">Returns 1 if the string represents an integer, 0 otherwise.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsInt(<span class="text-green-400">"42"</span>) & @CRLF)      <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsInt(<span class="text-green-400">"-5"</span>) & @CRLF)     <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsInt(<span class="text-green-400">"3.14"</span>) & @CRLF)   <span class="text-gray-500">; 0 (has decimal)</span>
+ConsoleWrite(StringIsInt(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(StringIsInt(<span class="text-green-400">"0"</span>) & @CRLF)       <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsFloat</h3>
+                <div class="sig">StringIsFloat($string)</div>
+                <p class="desc">Returns 1 if the string represents a floating-point number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsFloat(<span class="text-green-400">"3.14"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsFloat(<span class="text-green-400">"42"</span>) & @CRLF)     <span class="text-gray-500">; 0 (integer)</span>
+ConsoleWrite(StringIsFloat(<span class="text-green-400">"-1.5"</span>) & @CRLF)   <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsAlpha</h3>
+                <div class="sig">StringIsAlpha($string)</div>
+                <p class="desc">Returns 1 if the string contains only alphabetic characters.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsAlpha(<span class="text-green-400">"Hello"</span>) & @CRLF)    <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsAlpha(<span class="text-green-400">"Hello1"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsDigit</h3>
+                <div class="sig">StringIsDigit($string)</div>
+                <p class="desc">Returns 1 if the string contains only digit characters (0-9).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsDigit(<span class="text-green-400">"12345"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsDigit(<span class="text-green-400">"12.34"</span>) & @CRLF)   <span class="text-gray-500">; 0 (has dot)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsLower</h3>
+                <div class="sig">StringIsLower($string)</div>
+                <p class="desc">Returns 1 if all alphabetic characters are lowercase.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsLower(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsLower(<span class="text-green-400">"Hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsUpper</h3>
+                <div class="sig">StringIsUpper($string)</div>
+                <p class="desc">Returns 1 if all alphabetic characters are uppercase.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsUpper(<span class="text-green-400">"HELLO"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsUpper(<span class="text-green-400">"Hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsSpace</h3>
+                <div class="sig">StringIsSpace($string)</div>
+                <p class="desc">Returns 1 if the string contains only whitespace characters.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsSpace(<span class="text-green-400">"   "</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsSpace(<span class="text-green-400">" a "</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsAlNum</h3>
+                <div class="sig">StringIsAlNum($string)</div>
+                <p class="desc">Returns 1 if the string contains only alphanumeric characters.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsAlNum(<span class="text-green-400">"Hello123"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsAlNum(<span class="text-green-400">"Hello!"</span>) & @CRLF)     <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsASCII</h3>
+                <div class="sig">StringIsASCII($string)</div>
+                <p class="desc">Returns 1 if all characters are in the ASCII range (0-127).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsASCII(<span class="text-green-400">"Hello"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsASCII(<span class="text-green-400">"Héllo"</span>) & @CRLF)   <span class="text-gray-500">; 0 (é is not ASCII)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringIsXDigit</h3>
+                <div class="sig">StringIsXDigit($string)</div>
+                <p class="desc">Returns 1 if the string contains only hexadecimal characters (0-9, A-F).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(StringIsXDigit(<span class="text-green-400">"FF00AA"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(StringIsXDigit(<span class="text-green-400">"GG00"</span>) & @CRLF)     <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringAddCR">StringAddCR</h3>
+                <div class="sig">StringAddCR($string)</div>
+                <p class="desc">Adds a carriage return character before each linefeed.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringAddCR(<span class="text-green-400">"Hello\nWorld"</span>)
+<span class="text-gray-500">; Now contains "Hello\r\nWorld"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>StringStripCR</h3>
+                <div class="sig">StringStripCR($string)</div>
+                <p class="desc">Removes all carriage return characters from a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$s</span> = StringStripCR(<span class="text-green-400">"Hello\r\nWorld"</span>)
+<span class="text-gray-500">; Now contains "Hello\nWorld"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringToASCIIArray">StringToASCIIArray</h3>
+                <div class="sig">StringToASCIIArray($string [, $start [, $end]])</div>
+                <p class="desc">Converts a string to an array of character codes. Start/end are 0-based.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$codes</span> = StringToASCIIArray(<span class="text-green-400">"ABC"</span>)
+<span class="text-gray-500">; $codes = [65, 66, 67]</span>
+
+<span class="text-gray-300">$codes</span> = StringToASCIIArray(<span class="text-green-400">"Hello"</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">3</span>)
+<span class="text-gray-500">; $codes = [101, 108, 108]  (ell)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="StringFromASCIIArray">StringFromASCIIArray</h3>
+                <div class="sig">StringFromASCIIArray($array [, $start [, $end]])</div>
+                <p class="desc">Converts an array of character codes to a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$codes</span>[<span class="text-orange-400">3</span>]
+$codes[<span class="text-orange-400">0</span>] = <span class="text-orange-400">72</span>   <span class="text-gray-500">; H</span>
+$codes[<span class="text-orange-400">1</span>] = <span class="text-orange-400">105</span>  <span class="text-gray-500">; i</span>
+$codes[<span class="text-orange-400">2</span>] = <span class="text-orange-400">33</span>   <span class="text-gray-500">; !</span>
+
+<span class="text-gray-300">$s</span> = StringFromASCIIArray($codes)
+ConsoleWrite($s & @CRLF)   <span class="text-gray-500">; "Hi!"</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- MATH FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="math" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Math Functions (24)</h2>
+
+            <div class="fn">
+                <h3 id="Abs">Abs</h3>
+                <div class="sig">Abs($number)</div>
+                <p class="desc">Returns the absolute (positive) value of a number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Abs(<span class="text-orange-400">-5</span>) & @CRLF)     <span class="text-gray-500">; 5</span>
+ConsoleWrite(Abs(<span class="text-orange-400">3.14</span>) & @CRLF)   <span class="text-gray-500">; 3.14</span>
+ConsoleWrite(Abs(<span class="text-orange-400">0</span>) & @CRLF)       <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Trig">Cos</h3>
+                <div class="sig">Cos($radians)</div>
+                <p class="desc">Returns the cosine of a number in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Cos(<span class="text-orange-400">0</span>) & @CRLF)       <span class="text-gray-500">; 1</span>
+ConsoleWrite(Cos(<span class="text-orange-400">3.14159</span>) & @CRLF)  <span class="text-gray-500">; -1 (π)</span>
+ConsoleWrite(Cos(<span class="text-orange-400">1.5708</span>) & @CRLF)   <span class="text-gray-500">; ~0 (π/2)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Sin">Sin</h3>
+                <div class="sig">Sin($radians)</div>
+                <p class="desc">Returns the sine of a number in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Sin(<span class="text-orange-400">0</span>) & @CRLF)       <span class="text-gray-500">; 0</span>
+ConsoleWrite(Sin(<span class="text-orange-400">1.5708</span>) & @CRLF)   <span class="text-gray-500">; ~1 (π/2)</span>
+ConsoleWrite(Sin(<span class="text-orange-400">3.14159</span>) & @CRLF)  <span class="text-gray-500">; ~0 (π)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Tan">Tan</h3>
+                <div class="sig">Tan($radians)</div>
+                <p class="desc">Returns the tangent of a number in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Tan(<span class="text-orange-400">0</span>) & @CRLF)       <span class="text-gray-500">; 0</span>
+ConsoleWrite(Tan(<span class="text-orange-400">0.785398</span>) & @CRLF) <span class="text-gray-500">; ~1 (π/4)</span>
+ConsoleWrite(Tan(<span class="text-orange-400">1</span>) & @CRLF)       <span class="text-gray-500">; 1.5574...</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ATrig">ACos</h3>
+                <div class="sig">ACos($value)</div>
+                <p class="desc">Returns the arc cosine (inverse cosine) in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(ACos(<span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(ACos(<span class="text-orange-400">0</span>) & @CRLF)   <span class="text-gray-500">; 1.5708 (π/2)</span>
+ConsoleWrite(ACos(<span class="text-orange-400">-1</span>) & @CRLF)  <span class="text-gray-500">; 3.14159 (π)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ASin">ASin</h3>
+                <div class="sig">ASin($value)</div>
+                <p class="desc">Returns the arc sine (inverse sine) in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(ASin(<span class="text-orange-400">0</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(ASin(<span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 1.5708 (π/2)</span>
+ConsoleWrite(ASin(<span class="text-orange-400">-1</span>) & @CRLF)  <span class="text-gray-500">; -1.5708 (-π/2)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ATan">ATan</h3>
+                <div class="sig">ATan($value)</div>
+                <p class="desc">Returns the arc tangent (inverse tangent) in radians.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(ATan(<span class="text-orange-400">0</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(ATan(<span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 0.785398... (π/4)</span>
+ConsoleWrite(ATan(<span class="text-orange-400">-1</span>) & @CRLF)  <span class="text-gray-500">; -0.785398... (-π/4)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Exp">Exp</h3>
+                <div class="sig">Exp($number)</div>
+                <p class="desc">Returns e raised to the power of the given number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Exp(<span class="text-orange-400">0</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(Exp(<span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 2.71828... (e)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Log</h3>
+                <div class="sig">Log($number)</div>
+                <p class="desc">Returns the natural logarithm (base e) of a number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Log(<span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(Log(<span class="text-orange-400">2.71828</span>) & @CRLF)   <span class="text-gray-500">; ~1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Floor">Floor</h3>
+                <div class="sig">Floor($number)</div>
+                <p class="desc">Rounds a number down to the nearest integer.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Floor(<span class="text-orange-400">3.7</span>) & @CRLF)    <span class="text-gray-500">; 3</span>
+ConsoleWrite(Floor(<span class="text-orange-400">-3.7</span>) & @CRLF)   <span class="text-gray-500">; -4</span>
+ConsoleWrite(Floor(<span class="text-orange-400">5.0</span>) & @CRLF)    <span class="text-gray-500">; 5</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Ceiling</h3>
+                <div class="sig">Ceiling($number)</div>
+                <p class="desc">Rounds a number up to the nearest integer.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Ceiling(<span class="text-orange-400">3.2</span>) & @CRLF)    <span class="text-gray-500">; 4</span>
+ConsoleWrite(Ceiling(<span class="text-orange-400">-3.2</span>) & @CRLF)   <span class="text-gray-500">; -3</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Round">Round</h3>
+                <div class="sig">Round($number [, $decimalplaces])</div>
+                <p class="desc">Rounds a number to the specified number of decimal places.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Round(<span class="text-orange-400">3.14159</span>, <span class="text-orange-400">2</span>) & @CRLF)   <span class="text-gray-500">; 3.14</span>
+ConsoleWrite(Round(<span class="text-orange-400">3.14159</span>, <span class="text-orange-400">0</span>) & @CRLF)   <span class="text-gray-500">; 3</span>
+ConsoleWrite(Round(<span class="text-orange-400">3.5</span>) & @CRLF)            <span class="text-gray-500">; 4</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Int</h3>
+                <div class="sig">Int($number)</div>
+                <p class="desc">Returns the integer part of a number (truncates toward zero).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Int(<span class="text-orange-400">3.7</span>) & @CRLF)    <span class="text-gray-500">; 3</span>
+ConsoleWrite(Int(<span class="text-orange-400">-3.7</span>) & @CRLF)   <span class="text-gray-500">; -3</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Sqrt">Sqrt</h3>
+                <div class="sig">Sqrt($number)</div>
+                <p class="desc">Returns the square root of a number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Sqrt(<span class="text-orange-400">9</span>) & @CRLF)     <span class="text-gray-500">; 3</span>
+ConsoleWrite(Sqrt(<span class="text-orange-400">2</span>) & @CRLF)     <span class="text-gray-500">; 1.41421...</span>
+ConsoleWrite(Sqrt(<span class="text-orange-400">100</span>) & @CRLF)   <span class="text-gray-500">; 10</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Random">Random</h3>
+                <div class="sig">Random([$min [, $max]])</div>
+                <p class="desc">Generates a random number. Without arguments, returns 0.0 to 1.0.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$r</span> = Random()
+ConsoleWrite($r & @CRLF)          <span class="text-gray-500">; 0.0 to 1.0</span>
+
+<span class="text-gray-300">$r</span> = Random(<span class="text-orange-400">1</span>, <span class="text-orange-400">100</span>)
+ConsoleWrite($r & @CRLF)          <span class="text-gray-500">; 1 to 100</span>
+
+<span class="text-gray-300">$r</span> = Random(<span class="text-orange-400">0</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">1</span>)
+ConsoleWrite($r & @CRLF)          <span class="text-gray-500">; 0 to 100, integer only</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="SRandom">SRandom</h3>
+                <div class="sig">SRandom($seed)</div>
+                <p class="desc">Sets the seed for the random number generator for reproducible results.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">SRandom(<span class="text-orange-400">42</span>)
+ConsoleWrite(Random(<span class="text-orange-400">1</span>, <span class="text-orange-400">100</span>) & @CRLF)   <span class="text-gray-500">; always the same number</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Number">Number</h3>
+                <div class="sig">Number($expression)</div>
+                <p class="desc">Converts an expression to a numeric value.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Number(<span class="text-green-400">"42"</span>) & @CRLF)      <span class="text-gray-500">; 42</span>
+ConsoleWrite(Number(<span class="text-green-400">"3.14"</span>) & @CRLF)    <span class="text-gray-500">; 3.14</span>
+ConsoleWrite(Number(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Mod</h3>
+                <div class="sig">Mod($dividend, $divisor)</div>
+                <p class="desc">Returns the remainder of division. Also available as infix operator: <code>$a Mod $b</code>.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Mod(<span class="text-orange-400">10</span>, <span class="text-orange-400">3</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(Mod(<span class="text-orange-400">7</span>, <span class="text-orange-400">2</span>) & @CRLF)    <span class="text-gray-500">; 1</span>
+
+<span class="text-gray-500">; Infix form</span>
+<span class="text-gray-300">$r</span> = <span class="text-orange-400">10</span> <span class="text-purple-400">Mod</span> <span class="text-orange-400">3</span>
+ConsoleWrite($r & @CRLF)          <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Bitwise">BitAND</h3>
+                <div class="sig">BitAND($a, $b)</div>
+                <p class="desc">Returns the bitwise AND of two integers.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BitAND(<span class="text-orange-400">0xFF</span>, <span class="text-orange-400">0x0F</span>) & @CRLF)   <span class="text-gray-500">; 15 (0x0F)</span>
+ConsoleWrite(BitAND(<span class="text-orange-400">0xF0</span>, <span class="text-orange-400">0x0F</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(BitAND(<span class="text-orange-400">6</span>, <span class="text-orange-400">3</span>) & @CRLF)         <span class="text-gray-500">; 2 (0110 & 0011 = 0010)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BitOR">BitOR</h3>
+                <div class="sig">BitOR($a, $b)</div>
+                <p class="desc">Returns the bitwise OR of two integers.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BitOR(<span class="text-orange-400">0xF0</span>, <span class="text-orange-400">0x0F</span>) & @CRLF)    <span class="text-gray-500">; 255 (0xFF)</span>
+ConsoleWrite(BitOR(<span class="text-orange-400">4</span>, <span class="text-orange-400">3</span>) & @CRLF)         <span class="text-gray-500">; 7 (0100 | 0011 = 0111)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BitXOR">BitXOR</h3>
+                <div class="sig">BitXOR($a, $b)</div>
+                <p class="desc">Returns the bitwise XOR (exclusive or) of two integers.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BitXOR(<span class="text-orange-400">0xFF</span>, <span class="text-orange-400">0x0F</span>) & @CRLF)   <span class="text-gray-500">; 240 (0xF0)</span>
+ConsoleWrite(BitXOR(<span class="text-orange-400">5</span>, <span class="text-orange-400">3</span>) & @CRLF)         <span class="text-gray-500">; 6 (0101 ^ 0011 = 0110)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BitNOT">BitNOT</h3>
+                <div class="sig">BitNOT($a)</div>
+                <p class="desc">Returns the bitwise NOT (complement) of an integer.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BitNOT(<span class="text-orange-400">0</span>) & @CRLF)    <span class="text-gray-500">; -1 (all bits set)</span>
+ConsoleWrite(BitNOT(<span class="text-orange-400">-1</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite(BitNOT(<span class="text-orange-400">0xFF</span>) & @CRLF) <span class="text-gray-500">; -256</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BitShift">BitShift</h3>
+                <div class="sig">BitShift($value, $shift)</div>
+                <p class="desc">Shifts bits. Positive = right shift, negative = left shift.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BitShift(<span class="text-orange-400">8</span>, <span class="text-orange-400">2</span>) & @CRLF)    <span class="text-gray-500">; 2 (right shift by 2: 8/4)</span>
+ConsoleWrite(BitShift(<span class="text-orange-400">2</span>, <span class="text-orange-400">-3</span>) & @CRLF)   <span class="text-gray-500">; 16 (left shift by 3: 2*8)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>BitRotate</h3>
+                <div class="sig">BitRotate($value, $shift, $bits)</div>
+                <p class="desc">Rotates bits within the specified bit width.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Rotate 1 left by 1 bit in 8-bit: 00000001 → 00000010</span>
+ConsoleWrite(BitRotate(<span class="text-orange-400">1</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">8</span>) & @CRLF)   <span class="text-gray-500">; 2</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- TYPE & CONVERSION FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="type" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Type &amp; Conversion Functions (24)</h2>
+
+            <div class="fn">
+                <h3 id="IsArray">IsArray</h3>
+                <div class="sig">IsArray($variable)</div>
+                <p class="desc">Returns 1 if the variable contains an array, 0 otherwise.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$arr</span>[<span class="text-orange-400">3</span>]
+ConsoleWrite(IsArray($arr) & @CRLF)        <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsArray(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>IsInt</h3>
+                <div class="sig">IsInt($expression)</div>
+                <p class="desc">Returns 1 if the value is an integer (no fractional component).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsInt(<span class="text-orange-400">42</span>) & @CRLF)      <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsInt(<span class="text-orange-400">0</span>) & @CRLF)       <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsInt(<span class="text-orange-400">3.14</span>) & @CRLF)    <span class="text-gray-500">; 0</span>
+ConsoleWrite(IsInt(<span class="text-green-400">"-5"</span>) & @CRLF)    <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>IsFloat</h3>
+                <div class="sig">IsFloat($expression)</div>
+                <p class="desc">Returns 1 if the value has a fractional component.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsFloat(<span class="text-orange-400">3.14</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsFloat(<span class="text-orange-400">42</span>) & @CRLF)     <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>IsString</h3>
+                <div class="sig">IsString($expression)</div>
+                <p class="desc">Returns 1 if the value is a non-numeric string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsString(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsString(<span class="text-green-400">"42"</span>) & @CRLF)      <span class="text-gray-500">; 0 (numeric)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>IsNumber</h3>
+                <div class="sig">IsNumber($expression)</div>
+                <p class="desc">Returns 1 if the value can be interpreted as a number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsNumber(<span class="text-green-400">"42"</span>) & @CRLF)     <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsNumber(<span class="text-green-400">"3.14"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsNumber(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>IsBool</h3>
+                <div class="sig">IsBool($expression)</div>
+                <p class="desc">Returns 1 if the value is "True" or "False" (case-insensitive).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsBool(<span class="text-green-400">"True"</span>) & @CRLF)    <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsBool(<span class="text-green-400">"FALSE"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsBool(<span class="text-green-400">"1"</span>) & @CRLF)       <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IsBinary">IsBinary</h3>
+                <div class="sig">IsBinary($variable)</div>
+                <p class="desc">Returns 1 if the variable contains binary data.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$bin</span> = Binary(<span class="text-green-400">"Hello"</span>)
+ConsoleWrite(IsBinary($bin) & @CRLF)        <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsBinary(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IsMap">IsMap</h3>
+                <div class="sig">IsMap($variable)</div>
+                <p class="desc">Returns 1 if the variable contains a map (dictionary).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[]
+ConsoleWrite(IsMap($m) & @CRLF)              <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsMap(<span class="text-green-400">"not a map"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IsKeyword">IsKeyword</h3>
+                <div class="sig">IsKeyword($expression)</div>
+                <p class="desc">Returns 1 if the expression is a keyword value (Default, Null, True, or False).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(IsKeyword(Default) & @CRLF)     <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsKeyword(Null) & @CRLF)        <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsKeyword(True) & @CRLF)        <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsKeyword(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IsDeclared">IsDeclared</h3>
+                <div class="sig">IsDeclared($variablename)</div>
+                <p class="desc">Returns 1 if a variable with the given name has been declared.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$myVar</span> = <span class="text-orange-400">42</span>
+ConsoleWrite(IsDeclared(<span class="text-green-400">"myVar"</span>) & @CRLF)      <span class="text-gray-500">; 1</span>
+ConsoleWrite(IsDeclared(<span class="text-green-400">"otherVar"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="VarGetType">VarGetType</h3>
+                <div class="sig">VarGetType($variable)</div>
+                <p class="desc">Returns the internal type name as a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(VarGetType(<span class="text-orange-400">42</span>) & @CRLF)        <span class="text-gray-500">; "Int32"</span>
+ConsoleWrite(VarGetType(<span class="text-green-400">"hello"</span>) & @CRLF)   <span class="text-gray-500">; "String"</span>
+ConsoleWrite(VarGetType(<span class="text-orange-400">3.14</span>) & @CRLF)       <span class="text-gray-500">; "Double"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Asc">Asc</h3>
+                <div class="sig">Asc($char)</div>
+                <p class="desc">Returns the ASCII code of the first character of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Asc(<span class="text-green-400">"A"</span>) & @CRLF)      <span class="text-gray-500">; 65</span>
+ConsoleWrite(Asc(<span class="text-green-400">"Hello"</span>) & @CRLF)   <span class="text-gray-500">; 72 (H)</span>
+ConsoleWrite(Asc(<span class="text-green-400">"a"</span>) & @CRLF)      <span class="text-gray-500">; 97</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="AscW">AscW</h3>
+                <div class="sig">AscW($char)</div>
+                <p class="desc">Returns the Unicode code point of the first character of a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(AscW(<span class="text-green-400">"A"</span>) & @CRLF)      <span class="text-gray-500">; 65</span>
+ConsoleWrite(AscW(<span class="text-green-400">"€"</span>) & @CRLF)      <span class="text-gray-500">; 8364</span>
+ConsoleWrite(AscW(<span class="text-green-400">"中"</span>) & @CRLF)      <span class="text-gray-500">; 20013</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Chr">Chr</h3>
+                <div class="sig">Chr($code)</div>
+                <p class="desc">Returns a character from an ASCII code (0-255).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Chr(<span class="text-orange-400">65</span>) & @CRLF)      <span class="text-gray-500">; "A"</span>
+ConsoleWrite(Chr(<span class="text-orange-400">97</span>) & @CRLF)      <span class="text-gray-500">; "a"</span>
+ConsoleWrite(Chr(<span class="text-orange-400">33</span>) & @CRLF)      <span class="text-gray-500">; "!"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ChrW">ChrW</h3>
+                <div class="sig">ChrW($code)</div>
+                <p class="desc">Returns a character from a Unicode code point.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(ChrW(<span class="text-orange-400">8364</span>) & @CRLF)    <span class="text-gray-500">; "€"</span>
+ConsoleWrite(ChrW(<span class="text-orange-400">20013</span>) & @CRLF)   <span class="text-gray-500">; "中"</span>
+ConsoleWrite(ChrW(<span class="text-orange-400">65</span>) & @CRLF)      <span class="text-gray-500">; "A"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="String">String</h3>
+                <div class="sig">String($expression)</div>
+                <p class="desc">Converts an expression to its string representation.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(String(<span class="text-orange-400">42</span>) & @CRLF)       <span class="text-gray-500">; "42"</span>
+ConsoleWrite(String(<span class="text-orange-400">3.14</span>) & @CRLF)     <span class="text-gray-500">; "3.14"</span>
+ConsoleWrite(String(True) & @CRLF)     <span class="text-gray-500">; "True"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Hex</h3>
+                <div class="sig">Hex($number [, $length])</div>
+                <p class="desc">Converts a number to a hexadecimal string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Hex(<span class="text-orange-400">255</span>) & @CRLF)       <span class="text-gray-500">; "FF"</span>
+ConsoleWrite(Hex(<span class="text-orange-400">255</span>, <span class="text-orange-400">4</span>) & @CRLF)    <span class="text-gray-500">; "00FF"</span>
+ConsoleWrite(Hex(<span class="text-orange-400">0</span>, <span class="text-orange-400">8</span>) & @CRLF)      <span class="text-gray-500">; "00000000"</span>
+ConsoleWrite(Hex(<span class="text-orange-400">-1</span>) & @CRLF)        <span class="text-gray-500">; "FFFFFFFF"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>Dec</h3>
+                <div class="sig">Dec($hexstring)</div>
+                <p class="desc">Converts a hexadecimal string to a decimal number.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Dec(<span class="text-green-400">"FF"</span>) & @CRLF)       <span class="text-gray-500">; 255</span>
+ConsoleWrite(Dec(<span class="text-green-400">"0xFF"</span>) & @CRLF)     <span class="text-gray-500">; 255</span>
+ConsoleWrite(Dec(<span class="text-green-400">"10"</span>) & @CRLF)       <span class="text-gray-500">; 16 (hex "10" = 16)</span>
+ConsoleWrite(Dec(<span class="text-green-400">"ZZZ"</span>) & @CRLF)      <span class="text-gray-500">; 0 (invalid)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="UBound">UBound</h3>
+                <div class="sig">UBound($array [, $dimension])</div>
+                <p class="desc">Returns the size of an array. Dimension 1=rows, 2=columns (for 2D).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$arr</span>[<span class="text-orange-400">5</span>]
+ConsoleWrite(UBound($arr) & @CRLF)        <span class="text-gray-500">; 5</span>
+
+<span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[<span class="text-orange-400">3</span>][<span class="text-orange-400">4</span>]
+ConsoleWrite(UBound($m, <span class="text-orange-400">1</span>) & @CRLF)   <span class="text-gray-500">; 3 (rows)</span>
+ConsoleWrite(UBound($m, <span class="text-orange-400">2</span>) & @CRLF)   <span class="text-gray-500">; 4 (columns)</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Eval">Eval</h3>
+                <div class="sig">Eval($name)</div>
+                <p class="desc">Returns the value of a variable by name at runtime.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$myVar</span> = <span class="text-orange-400">42</span>
+ConsoleWrite(Eval(<span class="text-green-400">"myVar"</span>) & @CRLF)   <span class="text-gray-500">; 42</span>
+
+<span class="text-gray-300">$name</span> = <span class="text-green-400">"hello"</span>
+ConsoleWrite(Eval(<span class="text-green-400">"name"</span>) & @CRLF)     <span class="text-gray-500">; "hello"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Assign">Assign</h3>
+                <div class="sig">Assign($name, $value)</div>
+                <p class="desc">Assigns a value to a variable by name at runtime.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">Assign(<span class="text-green-400">"newVar"</span>, <span class="text-orange-400">100</span>)
+ConsoleWrite($newVar & @CRLF)             <span class="text-gray-500">; 100</span>
+
+Assign(<span class="text-green-400">"greeting"</span>, <span class="text-green-400">"Hello"</span>)
+ConsoleWrite($greeting & @CRLF)           <span class="text-gray-500">; "Hello"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Execute">Execute</h3>
+                <div class="sig">Execute($expression)</div>
+                <p class="desc">Executes a string as code and returns the result.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(Execute(<span class="text-green-400">"2 + 3"</span>) & @CRLF)       <span class="text-gray-500">; 5</span>
+ConsoleWrite(Execute(<span class="text-green-400">"StringLen('Hello')"</span>) & @CRLF) <span class="text-gray-500">; 5</span>
+
+<span class="text-gray-300">$expr</span> = <span class="text-green-400">"Sin(1.5708)"</span>
+ConsoleWrite(Execute($expr) & @CRLF)        <span class="text-gray-500">; ~1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Call">Call</h3>
+                <div class="sig">Call($functionname [, $arg1 [, $arg2 ...]])</div>
+                <p class="desc">Calls a function by name at runtime.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Func</span> <span class="text-yellow-300">Greet</span>(<span class="text-gray-300">$name</span>)
+    ConsoleWrite(<span class="text-green-400">"Hello, "</span> & $name & @CRLF)
+<span class="text-purple-400">EndFunc</span>
+
+Call(<span class="text-green-400">"Greet"</span>, <span class="text-green-400">"Alice"</span>)   <span class="text-gray-500">; "Hello, Alice"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="SetError">SetError</h3>
+                <div class="sig">SetError($code)</div>
+                <p class="desc">Sets the @Error macro value. Often used before Return.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Func</span> <span class="text-yellow-300">MyFunc</span>()
+    SetError(<span class="text-orange-400">1</span>)
+    <span class="text-purple-400">Return</span> <span class="text-green-400">"result"</span>
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-gray-300">$ret</span> = MyFunc()
+ConsoleWrite(<span class="text-green-400">"Result: "</span> & $ret & @CRLF)   <span class="text-gray-500">; "result"</span>
+ConsoleWrite(<span class="text-green-400">"Error: "</span> & @Error & @CRLF)  <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="SetExtended">SetExtended</h3>
+                <div class="sig">SetExtended($code)</div>
+                <p class="desc">Sets the @Extended macro value. Often used before Return for extra data.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Func</span> <span class="text-yellow-300">MyFunc</span>()
+    SetExtended(<span class="text-orange-400">42</span>)
+    <span class="text-purple-400">Return</span> <span class="text-green-400">"result"</span>
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-gray-300">$ret</span> = MyFunc()
+ConsoleWrite(<span class="text-green-400">"Result: "</span> & $ret & @CRLF)          <span class="text-gray-500">; "result"</span>
+ConsoleWrite(<span class="text-green-400">"Extended: "</span> & @Extended & @CRLF)   <span class="text-gray-500">; 42</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- MAP FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="map" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Map Functions (4)</h2>
+
+            <div class="fn">
+                <h3 id="MapAppend">MapAppend</h3>
+                <div class="sig">MapAppend($map, $key, $value)</div>
+                <p class="desc">Adds a key/value pair to a map. Overwrites if key exists.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[]
+MapAppend($m, <span class="text-green-400">"name"</span>, <span class="text-green-400">"Alice"</span>)
+MapAppend($m, <span class="text-green-400">"age"</span>, <span class="text-orange-400">30</span>)
+ConsoleWrite($m[<span class="text-green-400">"name"</span>] & @CRLF)   <span class="text-gray-500">; "Alice"</span>
+ConsoleWrite($m[<span class="text-green-400">"age"</span>] & @CRLF)    <span class="text-gray-500">; "30"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MapExists">MapExists</h3>
+                <div class="sig">MapExists($map, $key)</div>
+                <p class="desc">Returns 1 if the key exists in the map, 0 otherwise.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[]
+$m[<span class="text-green-400">"x"</span>] = <span class="text-orange-400">10</span>
+ConsoleWrite(MapExists($m, <span class="text-green-400">"x"</span>) & @CRLF)   <span class="text-gray-500">; 1</span>
+ConsoleWrite(MapExists($m, <span class="text-green-400">"y"</span>) & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MapKeys">MapKeys</h3>
+                <div class="sig">MapKeys($map)</div>
+                <p class="desc">Returns an array of all keys in the map.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[]
+$m[<span class="text-green-400">"a"</span>] = <span class="text-orange-400">1</span>
+$m[<span class="text-green-400">"b"</span>] = <span class="text-orange-400">2</span>
+$m[<span class="text-green-400">"c"</span>] = <span class="text-orange-400">3</span>
+
+<span class="text-gray-300">$keys</span> = MapKeys($m)
+ConsoleWrite(UBound($keys) & @CRLF)   <span class="text-gray-500">; 3</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MapRemove">MapRemove</h3>
+                <div class="sig">MapRemove($map, $key)</div>
+                <p class="desc">Removes a key and its value from the map.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">Local</span> <span class="text-gray-300">$m</span>[]
+$m[<span class="text-green-400">"x"</span>] = <span class="text-orange-400">10</span>
+$m[<span class="text-green-400">"y"</span>] = <span class="text-orange-400">20</span>
+MapRemove($m, <span class="text-green-400">"x"</span>)
+ConsoleWrite(MapExists($m, <span class="text-green-400">"x"</span>) & @CRLF)   <span class="text-gray-500">; 0</span>
+ConsoleWrite($m[<span class="text-green-400">"y"</span>] & @CRLF)              <span class="text-gray-500">; 20</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- FILE I/O FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="file" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">File I/O Functions (35)</h2>
+
+            <div class="fn">
+                <h3 id="FileOpen">FileOpen</h3>
+                <div class="sig">FileOpen($path [, $mode])</div>
+                <p class="desc">Opens a file and returns a handle. Mode: 0=read, 1=write, 2=read+write, 8=append.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Open for writing</span>
+<span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/test.txt"</span>, <span class="text-orange-400">1</span>)
+
+<span class="text-gray-500">; Open for reading</span>
+<span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/test.txt"</span>, <span class="text-orange-400">0</span>)
+
+<span class="text-gray-500">; Open for appending</span>
+<span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/log.txt"</span>, <span class="text-orange-400">8</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileClose">FileClose</h3>
+                <div class="sig">FileClose($handle)</div>
+                <p class="desc">Closes a file handle previously opened with FileOpen.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/test.txt"</span>, <span class="text-orange-400">1</span>)
+FileWrite($h, <span class="text-green-400">"Hello World\n"</span>)
+FileClose($h)   <span class="text-gray-500">; always close when done</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileRead">FileRead</h3>
+                <div class="sig">FileRead($filehandle_or_path [, $count])</div>
+                <p class="desc">Reads data from a file. Can use a handle or direct path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Read entire file by path</span>
+<span class="text-gray-300">$data</span> = FileRead(<span class="text-green-400">"/tmp/test.txt"</span>)
+
+<span class="text-gray-500">; Read 10 bytes from handle</span>
+<span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/test.txt"</span>, <span class="text-orange-400">0</span>)
+<span class="text-gray-300">$chunk</span> = FileRead($h, <span class="text-orange-400">10</span>)
+FileClose($h)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileReadLine">FileReadLine</h3>
+                <div class="sig">FileReadLine($handle [, $line])</div>
+                <p class="desc">Reads a specific line from a file (1-based). Without $line, reads the next line.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/test.txt"</span>, <span class="text-orange-400">0</span>)
+<span class="text-gray-300">$line1</span> = FileReadLine($h)
+<span class="text-gray-300">$line2</span> = FileReadLine($h)
+<span class="text-gray-300">$line5</span> = FileReadLine($h, <span class="text-orange-400">5</span>)
+FileClose($h)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileWrite">FileWrite</h3>
+                <div class="sig">FileWrite($handle, $data)</div>
+                <p class="desc">Writes data to a file handle without adding a newline.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/out.txt"</span>, <span class="text-orange-400">1</span>)
+FileWrite($h, <span class="text-green-400">"Hello "</span>)
+FileWrite($h, <span class="text-green-400">"World"</span>)
+FileClose($h)   <span class="text-gray-500">; file contains "Hello World"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileWriteLine">FileWriteLine</h3>
+                <div class="sig">FileWriteLine($handle, $data)</div>
+                <p class="desc">Writes data to a file handle followed by a newline.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$h</span> = FileOpen(<span class="text-green-400">"/tmp/out.txt"</span>, <span class="text-orange-400">1</span>)
+FileWriteLine($h, <span class="text-green-400">"Line 1"</span>)
+FileWriteLine($h, <span class="text-green-400">"Line 2"</span>)
+FileClose($h)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileReadToArray">FileReadToArray</h3>
+                <div class="sig">FileReadToArray($path)</div>
+                <p class="desc">Reads a file into an array, one element per line.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$lines</span> = FileReadToArray(<span class="text-green-400">"/tmp/test.txt"</span>)
+<span class="text-purple-400">For</span> <span class="text-gray-300">$i</span> = <span class="text-orange-400">0</span> <span class="text-purple-400">To</span> UBound($lines) - <span class="text-orange-400">1</span>
+    ConsoleWrite($lines[$i] & @CRLF)
+<span class="text-purple-400">Next</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileExists">FileExists</h3>
+                <div class="sig">FileExists($path)</div>
+                <p class="desc">Returns 1 if the file or directory exists.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(FileExists(<span class="text-green-400">"/tmp/test.txt"</span>) & @CRLF)   <span class="text-gray-500">; 1 or 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileDelete">FileDelete</h3>
+                <div class="sig">FileDelete($path)</div>
+                <p class="desc">Deletes a file.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">FileDelete(<span class="text-green-400">"/tmp/test.txt"</span>)
+
+<span class="text-gray-500">; Delete with wildcard</span>
+FileDelete(<span class="text-green-400">"/tmp/*.tmp"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileCopy">FileCopy</h3>
+                <div class="sig">FileCopy($source, $dest)</div>
+                <p class="desc">Copies a file from source to destination.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">FileCopy(<span class="text-green-400">"/tmp/a.txt"</span>, <span class="text-green-400">"/tmp/b.txt"</span>)
+
+<span class="text-gray-500">; Copy to directory</span>
+FileCopy(<span class="text-green-400">"/tmp/a.txt"</span>, <span class="text-green-400">"/tmp/backup/"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileMove">FileMove</h3>
+                <div class="sig">FileMove($source, $dest)</div>
+                <p class="desc">Moves or renames a file.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">FileMove(<span class="text-green-400">"/tmp/old.txt"</span>, <span class="text-green-400">"/tmp/new.txt"</span>)
+
+<span class="text-gray-500">; Move to different directory</span>
+FileMove(<span class="text-green-400">"/tmp/file.txt"</span>, <span class="text-green-400">"/tmp/archive/"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileGetSize">FileGetSize</h3>
+                <div class="sig">FileGetSize($path)</div>
+                <p class="desc">Returns the size of a file in bytes.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$size</span> = FileGetSize(<span class="text-green-400">"/tmp/test.txt"</span>)
+ConsoleWrite(<span class="text-green-400">"Size: "</span> & $size & <span class="text-green-400">" bytes"</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileGetTime">FileGetTime</h3>
+                <div class="sig">FileGetTime($path)</div>
+                <p class="desc">Returns the modification time of a file as "YYYYMMDDHHMMSS".</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$time</span> = FileGetTime(<span class="text-green-400">"/tmp/test.txt"</span>)
+ConsoleWrite(<span class="text-green-400">"Modified: "</span> & $time & @CRLF)   <span class="text-gray-500">; "20240115123045"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileGetAttrib">FileGetAttrib</h3>
+                <div class="sig">FileGetAttrib($path)</div>
+                <p class="desc">Returns the attributes of a file as a string (e.g. "RASHNOT").</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$attrib</span> = FileGetAttrib(<span class="text-green-400">"/tmp/test.txt"</span>)
+ConsoleWrite($attrib & @CRLF)   <span class="text-gray-500">; "RASHNOT"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DirCreate">DirCreate</h3>
+                <div class="sig">DirCreate($path)</div>
+                <p class="desc">Creates a directory (including parent directories if needed).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">DirCreate(<span class="text-green-400">"/tmp/mydir/subdir"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DirRemove">DirRemove</h3>
+                <div class="sig">DirRemove($path [, $recurse])</div>
+                <p class="desc">Removes a directory. Set $recurse to 1 to remove non-empty directories.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">DirRemove(<span class="text-green-400">"/tmp/emptydir"</span>)          <span class="text-gray-500">; remove empty dir</span>
+DirRemove(<span class="text-green-400">"/tmp/mydir"</span>, <span class="text-orange-400">1</span>)       <span class="text-gray-500">; recursive remove</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DirCopy">DirCopy</h3>
+                <div class="sig">DirCopy($source, $dest)</div>
+                <p class="desc">Copies a directory and its contents to a new location.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">DirCopy(<span class="text-green-400">"/tmp/src"</span>, <span class="text-green-400">"/tmp/dest"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DirMove">DirMove</h3>
+                <div class="sig">DirMove($source, $dest)</div>
+                <p class="desc">Moves a directory and its contents to a new location.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">DirMove(<span class="text-green-400">"/tmp/olddir"</span>, <span class="text-green-400">"/tmp/newdir"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DirGetSize">DirGetSize</h3>
+                <div class="sig">DirGetSize($path)</div>
+                <p class="desc">Returns the total size of a directory in bytes.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$size</span> = DirGetSize(<span class="text-green-400">"/tmp/mydir"</span>)
+ConsoleWrite(<span class="text-green-400">"Size: "</span> & $size & <span class="text-green-400">" bytes"</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileFindFirstFile">FileFindFirstFile</h3>
+                <div class="sig">FileFindFirstFile($mask)</div>
+                <p class="desc">Starts a file search and returns a search handle. Use with FileFindNextFile.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$search</span> = FileFindFirstFile(<span class="text-green-400">"/tmp/*.txt"</span>)
+<span class="text-purple-400">While</span> <span class="text-orange-400">1</span>
+    <span class="text-gray-300">$file</span> = FileFindNextFile($search)
+    <span class="text-purple-400">If</span> @error <span class="text-purple-400">Then</span> <span class="text-purple-400">ExitLoop</span>
+    ConsoleWrite($file & @CRLF)
+<span class="text-purple-400">WEnd</span>
+FileClose($search)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileFindNextFile">FileFindNextFile</h3>
+                <div class="sig">FileFindNextFile($handle)</div>
+                <p class="desc">Returns the next filename from a file search. Sets @error when no more files.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$search</span> = FileFindFirstFile(<span class="text-green-400">"/tmp/*"</span>)
+<span class="text-purple-400">If</span> $search = <span class="text-orange-400">-1</span> <span class="text-purple-400">Then</span> <span class="text-purple-400">Exit</span>
+
+<span class="text-purple-400">While</span> <span class="text-orange-400">1</span>
+    <span class="text-gray-300">$file</span> = FileFindNextFile($search)
+    <span class="text-purple-400">If</span> @error <span class="text-purple-400">Then</span> <span class="text-purple-400">ExitLoop</span>
+    ConsoleWrite($file & @CRLF)
+<span class="text-purple-400">WEnd</span>
+FileClose($search)</pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- INI FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="ini" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">INI Functions (6)</h2>
+
+            <div class="fn">
+                <h3 id="IniRead">IniRead</h3>
+                <div class="sig">IniRead($file, $section, $key, $default)</div>
+                <p class="desc">Reads a value from an INI file. Returns default if not found.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; config.ini contains:</span>
+<span class="text-gray-500">; [Settings]</span>
+<span class="text-gray-500">; name=Alice</span>
+<span class="text-gray-500">; debug=true</span>
+
+<span class="text-gray-300">$name</span> = IniRead(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>, <span class="text-green-400">"name"</span>, <span class="text-green-400">"default"</span>)
+ConsoleWrite($name & @CRLF)   <span class="text-gray-500">; "Alice"</span>
+
+<span class="text-gray-300">$missing</span> = IniRead(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>, <span class="text-green-400">"missing"</span>, <span class="text-green-400">"fallback"</span>)
+ConsoleWrite($missing & @CRLF)   <span class="text-gray-500">; "fallback"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IniWrite">IniWrite</h3>
+                <div class="sig">IniWrite($file, $section, $key, $value)</div>
+                <p class="desc">Writes a value to an INI file. Creates file/section/key if missing.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">IniWrite(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>, <span class="text-green-400">"name"</span>, <span class="text-green-400">"Bob"</span>)
+IniWrite(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>, <span class="text-green-400">"debug"</span>, <span class="text-green-400">"true"</span>)
+IniWrite(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Database"</span>, <span class="text-green-400">"host"</span>, <span class="text-green-400">"localhost"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IniDelete">IniDelete</h3>
+                <div class="sig">IniDelete($file, $section [, $key])</div>
+                <p class="desc">Deletes a key or entire section from an INI file.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">IniDelete(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>, <span class="text-green-400">"debug"</span>)   <span class="text-gray-500">; delete key</span>
+IniDelete(<span class="text-green-400">"config.ini"</span>, <span class="text-green-400">"Settings"</span>)              <span class="text-gray-500">; delete section</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- PROCESS FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="process" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Process Functions (9)</h2>
+
+            <div class="fn">
+                <h3 id="Run">Run</h3>
+                <div class="sig">Run($command [, $workdir])</div>
+                <p class="desc">Runs an external program without waiting. Returns the process ID.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$pid</span> = Run(<span class="text-green-400">"sleep 60"</span>)
+ConsoleWrite(<span class="text-green-400">"PID: "</span> & $pid & @CRLF)
+
+<span class="text-gray-300">$pid</span> = Run(<span class="text-green-400">"ls -la"</span>, <span class="text-green-400">"/tmp"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="RunWait">RunWait</h3>
+                <div class="sig">RunWait($command [, $workdir])</div>
+                <p class="desc">Runs an external program and waits for it to finish. Returns exit code.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$exitCode</span> = RunWait(<span class="text-green-400">"ls -la /tmp"</span>)
+ConsoleWrite(<span class="text-green-400">"Exit: "</span> & $exitCode & @CRLF)   <span class="text-gray-500">; 0</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ProcessClose">ProcessClose</h3>
+                <div class="sig">ProcessClose($processorpid)</div>
+                <p class="desc">Terminates a process by name or PID.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$pid</span> = Run(<span class="text-green-400">"sleep 100"</span>)
+ProcessClose($pid)   <span class="text-gray-500">; kill it</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ProcessExists">ProcessExists</h3>
+                <div class="sig">ProcessExists($nameorpid)</div>
+                <p class="desc">Returns the PID if the process exists, 0 otherwise.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$pid</span> = ProcessExists(<span class="text-green-400">"Finder"</span>)
+<span class="text-purple-400">If</span> $pid <span class="text-purple-400">Then</span>
+    ConsoleWrite(<span class="text-green-400">"Finder running, PID: "</span> & $pid & @CRLF)
+<span class="text-purple-400">EndIf</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ProcessList">ProcessList</h3>
+                <div class="sig">ProcessList([$name])</div>
+                <p class="desc">Returns an array of running processes [name, PID].</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$list</span> = ProcessList()
+<span class="text-purple-400">For</span> <span class="text-gray-300">$i</span> = <span class="text-orange-400">1</span> <span class="text-purple-400">To</span> $list[<span class="text-orange-400">0</span>][<span class="text-orange-400">0</span>]
+    ConsoleWrite($list[$i][<span class="text-orange-400">0</span>] & <span class="text-green-400">" (PID: "</span> & $list[$i][<span class="text-orange-400">1</span>] & <span class="text-green-400">")"</span> & @CRLF)
+<span class="text-purple-400">Next</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- WINDOW FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="window" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Window Functions (28)</h2>
+
+            <div class="fn">
+                <h3 id="WinList">WinList</h3>
+                <div class="sig">WinList([$title])</div>
+                <p class="desc">Returns an array of all visible windows [title, handle].</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$wins</span> = WinList()
+<span class="text-purple-400">For</span> <span class="text-gray-300">$i</span> = <span class="text-orange-400">1</span> <span class="text-purple-400">To</span> $wins[<span class="text-orange-400">0</span>][<span class="text-orange-400">0</span>]
+    <span class="text-purple-400">If</span> $wins[$i][<span class="text-orange-400">0</span>] <> <span class="text-green-400">""</span> <span class="text-purple-400">Then</span>
+        ConsoleWrite($wins[$i][<span class="text-orange-400">0</span>] & @CRLF)
+    <span class="text-purple-400">EndIf</span>
+<span class="text-purple-400">Next</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinExists">WinExists</h3>
+                <div class="sig">WinExists($title)</div>
+                <p class="desc">Returns 1 if a window with the given title exists.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(WinExists(<span class="text-green-400">"Finder"</span>) & @CRLF)   <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3>WinActive</h3>
+                <div class="sig">WinActive($title)</div>
+                <p class="desc">Returns 1 if the window is the currently active (front) window.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(WinActive(<span class="text-green-400">"Finder"</span>) & @CRLF)   <span class="text-gray-500">; 1 if frontmost</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinActivate">WinActivate</h3>
+                <div class="sig">WinActivate($title)</div>
+                <p class="desc">Brings a window to the front and gives it focus.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinActivate(<span class="text-green-400">"Safari"</span>)
+WinWaitActive(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">5</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinMove">WinMove</h3>
+                <div class="sig">WinMove($title, $text, $x, $y [, $width, $height])</div>
+                <p class="desc">Moves and optionally resizes a window.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Move to 100,100</span>
+WinMove(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">100</span>)
+
+<span class="text-gray-500">; Move and resize</span>
+WinMove(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">1920</span>, <span class="text-orange-400">1080</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinClose">WinClose</h3>
+                <div class="sig">WinClose($title)</div>
+                <p class="desc">Closes a window gracefully by requesting it to close.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinClose(<span class="text-green-400">"Safari"</span>)   <span class="text-gray-500">; graceful close</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinKill">WinKill</h3>
+                <div class="sig">WinKill($title)</div>
+                <p class="desc">Forcefully terminates the process owning the window.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinKill(<span class="text-green-400">"Safari"</span>)   <span class="text-gray-500">; force close</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinWait">WinWait</h3>
+                <div class="sig">WinWait($title [, $timeout])</div>
+                <p class="desc">Pauses script until a window with the given title appears.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinWait(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">10</span>)   <span class="text-gray-500">; wait up to 10s</span>
+ConsoleWrite(<span class="text-green-400">"Window found!"</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinWaitActive">WinWaitActive</h3>
+                <div class="sig">WinWaitActive($title [, $timeout])</div>
+                <p class="desc">Pauses script until a window becomes the active (front) window.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinActivate(<span class="text-green-400">"Safari"</span>)
+WinWaitActive(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">5</span>)   <span class="text-gray-500">; wait for focus</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="WinWaitClose">WinWaitClose</h3>
+                <div class="sig">WinWaitClose($title [, $timeout])</div>
+                <p class="desc">Pauses script until the specified window is closed.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">WinClose(<span class="text-green-400">"Safari"</span>)
+WinWaitClose(<span class="text-green-400">"Safari"</span>, <span class="text-green-400">""</span>, <span class="text-orange-400">5</span>)   <span class="text-gray-500">; wait up to 5s</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- MOUSE FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="mouse" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Mouse Functions (8)</h2>
+
+            <div class="fn">
+                <h3 id="MouseGetPos">MouseGetPos</h3>
+                <div class="sig">MouseGetPos()</div>
+                <p class="desc">Returns an array [x, y] with the current mouse position.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$pos</span> = MouseGetPos()
+ConsoleWrite(<span class="text-green-400">"X: "</span> & $pos[<span class="text-orange-400">0</span>] & <span class="text-green-400">" Y: "</span> & $pos[<span class="text-orange-400">1</span>] & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseMove">MouseMove</h3>
+                <div class="sig">MouseMove($x, $y [, $speed])</div>
+                <p class="desc">Moves the mouse cursor. Speed: 0=instant, 1=slow, 10=fast.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseMove(<span class="text-orange-400">500</span>, <span class="text-orange-400">500</span>)         <span class="text-gray-500">; instant</span>
+MouseMove(<span class="text-orange-400">100</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">5</span>)     <span class="text-gray-500">; speed 5</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseClick">MouseClick</h3>
+                <div class="sig">MouseClick($button [, $x, $y [, $clicks]])</div>
+                <p class="desc">Clicks a mouse button. Button: "left", "right", "middle".</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseClick(<span class="text-green-400">"left"</span>)                    <span class="text-gray-500">; click at current pos</span>
+MouseClick(<span class="text-green-400">"left"</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>)         <span class="text-gray-500">; click at 100,200</span>
+MouseClick(<span class="text-green-400">"left"</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>, <span class="text-orange-400">2</span>)      <span class="text-gray-500">; double-click</span>
+MouseClick(<span class="text-green-400">"right"</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>)        <span class="text-gray-500">; right-click</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseDown">MouseDown</h3>
+                <div class="sig">MouseDown($button)</div>
+                <p class="desc">Presses and holds a mouse button. Use with MouseUp to release.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseDown(<span class="text-green-400">"left"</span>)
+Sleep(<span class="text-orange-400">100</span>)
+MouseUp(<span class="text-green-400">"left"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseUp">MouseUp</h3>
+                <div class="sig">MouseUp($button)</div>
+                <p class="desc">Releases a previously pressed mouse button.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseDown(<span class="text-green-400">"left"</span>)
+Sleep(<span class="text-orange-400">500</span>)
+MouseUp(<span class="text-green-400">"left"</span>)   <span class="text-gray-500">; release after 500ms</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseClickDrag">MouseClickDrag</h3>
+                <div class="sig">MouseClickDrag($button, $x1, $y1, $x2, $y2)</div>
+                <p class="desc">Clicks at (x1,y1), holds, and drags to (x2,y2).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseClickDrag(<span class="text-green-400">"left"</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">500</span>, <span class="text-orange-400">500</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MouseWheel">MouseWheel</h3>
+                <div class="sig">MouseWheel($direction [, $clicks])</div>
+                <p class="desc">Scrolls the mouse wheel. Direction: "up" or "down".</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MouseWheel(<span class="text-green-400">"up"</span>, <span class="text-orange-400">3</span>)      <span class="text-gray-500">; scroll up 3 clicks</span>
+MouseWheel(<span class="text-green-400">"down"</span>, <span class="text-orange-400">5</span>)    <span class="text-gray-500">; scroll down 5 clicks</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- KEYBOARD -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="keyboard" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Keyboard</h2>
+
+            <div class="fn">
+                <h3 id="Send">Send</h3>
+                <div class="sig">Send($keystrokes)</div>
+                <p class="desc">Sends simulated keystrokes. Special keys use <code>{curly braces}</code>. Modifiers use prefix characters.</p>
+
+                <div class="text-sm font-semibold mt-4 mb-2">Modifier Prefixes</div>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+                        <thead class="bg-gray-100"><tr><th class="p-2 text-left">Prefix</th><th class="p-2 text-left">Modifier</th><th class="p-2 text-left">macOS Key</th></tr></thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr><td class="p-2 font-mono">^</td><td class="p-2">Ctrl</td><td class="p-2">⌘ Command</td></tr>
+                            <tr><td class="p-2 font-mono">!</td><td class="p-2">Alt</td><td class="p-2">⌥ Option</td></tr>
+                            <tr><td class="p-2 font-mono">+</td><td class="p-2">Shift</td><td class="p-2">⇧ Shift</td></tr>
+                            <tr><td class="p-2 font-mono">#</td><td class="p-2">Win</td><td class="p-2">⌘ Command</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-sm font-semibold mb-2">Special Keys</div>
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+                        <thead class="bg-gray-100"><tr><th class="p-2 text-left">Key</th><th class="p-2 text-left">Description</th></tr></thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr><td class="p-2 font-mono">{ENTER} {RETURN}</td><td class="p-2">Enter/Return</td></tr>
+                            <tr><td class="p-2 font-mono">{TAB}</td><td class="p-2">Tab</td></tr>
+                            <tr><td class="p-2 font-mono">{SPACE}</td><td class="p-2">Space</td></tr>
+                            <tr><td class="p-2 font-mono">{ESC}</td><td class="p-2">Escape</td></tr>
+                            <tr><td class="p-2 font-mono">{BACKSPACE} {BS}</td><td class="p-2">Backspace</td></tr>
+                            <tr><td class="p-2 font-mono">{DELETE} {DEL}</td><td class="p-2">Forward Delete</td></tr>
+                            <tr><td class="p-2 font-mono">{UP} {DOWN} {LEFT} {RIGHT}</td><td class="p-2">Arrow keys</td></tr>
+                            <tr><td class="p-2 font-mono">{HOME} {END}</td><td class="p-2">Home / End</td></tr>
+                            <tr><td class="p-2 font-mono">{PAGEUP} {PAGEDOWN}</td><td class="p-2">Page Up / Down</td></tr>
+                            <tr><td class="p-2 font-mono">{F1} - {F20}</td><td class="p-2">Function keys</td></tr>
+                            <tr><td class="p-2 font-mono">{CAPSLOCK}</td><td class="p-2">Caps Lock</td></tr>
+                            <tr><td class="p-2 font-mono">{NUMPAD0}-{NUMPAD9}</td><td class="p-2">Numpad digits</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-500">; Type text</span>
+Send(<span class="text-green-400">"Hello World"</span>)
+
+<span class="text-gray-500">; Press Enter</span>
+Send(<span class="text-green-400">"{ENTER}"</span>)
+
+<span class="text-gray-500">; Keyboard shortcuts</span>
+Send(<span class="text-green-400">"^c"</span>)           <span class="text-gray-500">; ⌘+C (copy)</span>
+Send(<span class="text-green-400">"^v"</span>)           <span class="text-gray-500">; ⌘+V (paste)</span>
+Send(<span class="text-green-400">"^s"</span>)           <span class="text-gray-500">; ⌘+S (save)</span>
+Send(<span class="text-green-400">"^z"</span>)           <span class="text-gray-500">; ⌘+Z (undo)</span>
+Send(<span class="text-green-400">"^l"</span>)           <span class="text-gray-500">; ⌘+L (focus URL bar)</span>
+Send(<span class="text-green-400">"#n"</span>)           <span class="text-gray-500">; ⌘+N (new window)</span>
+
+<span class="text-gray-500">; Combining</span>
+Send(<span class="text-green-400">"^{HOME}"</span>)      <span class="text-gray-500">; ⌘+Home</span>
+Send(<span class="text-green-400">"+{LEFT}"</span>)      <span class="text-gray-500">; Shift+Left (select)</span>
+Send(<span class="text-green-400">"^+{LEFT}"</span>)     <span class="text-gray-500">; ⌘+Shift+Left (select word)</span>
+
+<span class="text-gray-500">; Type a URL and press Enter</span>
+Send(<span class="text-green-400">"https://example.com{ENTER}"</span>)
+
+<span class="text-gray-500">; Hold modifier, press key, release</span>
+Send(<span class="text-green-400">"{SHIFT down}"</span>)
+Send(<span class="text-green-400">"hello"</span>)        <span class="text-gray-500">; types "HELLO"</span>
+Send(<span class="text-green-400">"{SHIFT up}"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="HotKeySet">HotKeySet</h3>
+                <div class="sig">HotKeySet($key [, $function])</div>
+                <p class="desc">Assigns a function to a global hotkey. Uses same key syntax as Send.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">HotKeySet(<span class="text-green-400">"{ESC}"</span>, <span class="text-green-400">"Quit"</span>)
+HotKeySet(<span class="text-green-400">"^q"</span>, <span class="text-green-400">"Quit"</span>)      <span class="text-gray-500">; ⌘+Q</span>
+HotKeySet(<span class="text-green-400">"{F5}"</span>, <span class="text-green-400">"Refresh"</span>)
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">Quit</span>()
+    Exit
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">Refresh</span>()
+    ConsoleWrite(<span class="text-green-400">"Refreshing..."</span> & @CRLF)
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-purple-400">While</span> <span class="text-orange-400">1</span>
+    Sleep(<span class="text-orange-400">100</span>)
+<span class="text-purple-400">WEnd</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- PIXEL FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="pixel" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Pixel Functions (3)</h2>
+
+            <div class="fn">
+                <h3 id="PixelGetColor">PixelGetColor</h3>
+                <div class="sig">PixelGetColor($x, $y)</div>
+                <p class="desc">Returns the color of a pixel at the given screen coordinates as "0xRRGGBB".</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$color</span> = PixelGetColor(<span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>)
+ConsoleWrite(<span class="text-green-400">"Color: "</span> & $color & @CRLF)   <span class="text-gray-500">; "0xFF0000"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="PixelSearch">PixelSearch</h3>
+                <div class="sig">PixelSearch($left, $top, $right, $bottom, $color)</div>
+                <p class="desc">Searches a rectangle for a pixel of the given color. Returns array [x, y] if found.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$result</span> = PixelSearch(<span class="text-orange-400">0</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">1920</span>, <span class="text-orange-400">1080</span>, <span class="text-orange-400">0xFF0000</span>)
+<span class="text-purple-400">If</span> Not @error <span class="text-purple-400">Then</span>
+    ConsoleWrite(<span class="text-green-400">"Found at: "</span> & $result[<span class="text-orange-400">0</span>] & <span class="text-green-400">","</span> & $result[<span class="text-orange-400">1</span>] & @CRLF)
+<span class="text-purple-400">Else</span>
+    ConsoleWrite(<span class="text-green-400">"Not found"</span> & @CRLF)
+<span class="text-purple-400">EndIf</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="PixelChecksum">PixelChecksum</h3>
+                <div class="sig">PixelChecksum($left, $top, $right, $bottom)</div>
+                <p class="desc">Generates a checksum of a pixel region. Useful for detecting screen changes.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$before</span> = PixelChecksum(<span class="text-orange-400">100</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>, <span class="text-orange-400">200</span>)
+Sleep(<span class="text-orange-400">1000</span>)
+<span class="text-gray-300">$after</span> = PixelChecksum(<span class="text-orange-400">100</span>, <span class="text-orange-400">100</span>, <span class="text-orange-400">200</span>, <span class="text-orange-400">200</span>)
+<span class="text-purple-400">If</span> $before <> $after <span class="text-purple-400">Then</span>
+    ConsoleWrite(<span class="text-green-400">"Region changed!"</span> & @CRLF)
+<span class="text-purple-400">EndIf</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- BINARY FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="binary" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Binary Functions (10)</h2>
+
+            <div class="fn">
+                <h3 id="Binary">Binary</h3>
+                <div class="sig">Binary($value)</div>
+                <p class="desc">Converts a string to a hexadecimal binary representation.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$bin</span> = Binary(<span class="text-green-400">"Hello"</span>)
+ConsoleWrite($bin & @CRLF)   <span class="text-gray-500">; "0x48656C6C6F"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryToString">BinaryToString</h3>
+                <div class="sig">BinaryToString($binary)</div>
+                <p class="desc">Converts a hexadecimal binary string back to a regular string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$str</span> = BinaryToString(<span class="text-green-400">"0x48656C6C6F"</span>)
+ConsoleWrite($str & @CRLF)   <span class="text-gray-500">; "Hello"</span>
+
+<span class="text-gray-500">; Round-trip</span>
+<span class="text-gray-300">$original</span> = <span class="text-green-400">"Test 123"</span>
+<span class="text-gray-300">$bin</span> = Binary($original)
+<span class="text-gray-300">$back</span> = BinaryToString($bin)
+ConsoleWrite($back & @CRLF)   <span class="text-gray-500">; "Test 123"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryLen">BinaryLen</h3>
+                <div class="sig">BinaryLen($binary)</div>
+                <p class="desc">Returns the number of bytes in a binary value.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryLen(<span class="text-green-400">"0xAABBCC"</span>) & @CRLF)   <span class="text-gray-500">; 3</span>
+ConsoleWrite(BinaryLen(<span class="text-green-400">"0xFF"</span>) & @CRLF)       <span class="text-gray-500">; 1</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryMid">BinaryMid</h3>
+                <div class="sig">BinaryMid($binary, $start [, $count])</div>
+                <p class="desc">Extracts bytes from a binary value (1-based).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryMid(<span class="text-green-400">"0x1122334455"</span>, <span class="text-orange-400">2</span>, <span class="text-orange-400">3</span>) & @CRLF)  <span class="text-gray-500">; "0x223344"</span>
+ConsoleWrite(BinaryMid(<span class="text-green-400">"0xAABBCC"</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">2</span>) & @CRLF)      <span class="text-gray-500">; "0xAABB"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryAND">BinaryAND</h3>
+                <div class="sig">BinaryAND($a, $b)</div>
+                <p class="desc">Returns the bitwise AND of two binary values.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryAND(<span class="text-green-400">"0xFF00"</span>, <span class="text-green-400">"0x0FF0"</span>) & @CRLF)   <span class="text-gray-500">; "0x0F00"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryOR">BinaryOR</h3>
+                <div class="sig">BinaryOR($a, $b)</div>
+                <p class="desc">Returns the bitwise OR of two binary values.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryOR(<span class="text-green-400">"0xF000"</span>, <span class="text-green-400">"0x0F00"</span>) & @CRLF)   <span class="text-gray-500">; "0xFF00"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryXOR">BinaryXOR</h3>
+                <div class="sig">BinaryXOR($a, $b)</div>
+                <p class="desc">Returns the bitwise XOR (exclusive or) of two binary values.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryXOR(<span class="text-green-400">"0xFF00"</span>, <span class="text-green-400">"0xFFFF"</span>) & @CRLF)   <span class="text-gray-500">; "0x00FF"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="BinaryNOT">BinaryNOT</h3>
+                <div class="sig">BinaryNOT($a)</div>
+                <p class="desc">Returns the bitwise NOT (complement) of a binary value.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(BinaryNOT(<span class="text-green-400">"0xFF"</span>) & @CRLF)   <span class="text-gray-500">; "0x00"</span>
+ConsoleWrite(BinaryNOT(<span class="text-green-400">"0x00"</span>) & @CRLF)   <span class="text-gray-500">; "0xFF"</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- CLIPBOARD -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="clipboard" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Clipboard (2)</h2>
+
+            <div class="fn">
+                <h3 id="ClipPut">ClipPut</h3>
+                <div class="sig">ClipPut($text)</div>
+                <p class="desc">Writes text to the system clipboard.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ClipPut(<span class="text-green-400">"Hello World"</span>)
+<span class="text-gray-500">; Now paste anywhere with ⌘+V</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ClipGet">ClipGet</h3>
+                <div class="sig">ClipGet()</div>
+                <p class="desc">Returns the current text content of the system clipboard.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$text</span> = ClipGet()
+ConsoleWrite(<span class="text-green-400">"Clipboard: "</span> & $text & @CRLF)</pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- CONSOLE I/O -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="console" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Console I/O (3)</h2>
+
+            <div class="fn">
+                <h3 id="ConsoleWrite">ConsoleWrite</h3>
+                <div class="sig">ConsoleWrite($data)</div>
+                <p class="desc">Writes data to stdout.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWrite(<span class="text-green-400">"Hello World"</span> & @CRLF)
+ConsoleWrite(<span class="text-green-400">"Count: "</span> & <span class="text-orange-400">42</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ConsoleWriteError">ConsoleWriteError</h3>
+                <div class="sig">ConsoleWriteError($data)</div>
+                <p class="desc">Writes data to stderr.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ConsoleWriteError(<span class="text-green-400">"Error: something failed"</span> & @CRLF)</pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- CALLBACK FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="callback" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Callback (5)</h2>
+
+            <div class="fn">
+                <h3 id="AdlibRegister">AdlibRegister</h3>
+                <div class="sig">AdlibRegister($function [, $milliseconds])</div>
+                <p class="desc">Registers a function to be called periodically. Default interval: 250ms.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">AdlibRegister(<span class="text-green-400">"CheckStatus"</span>, <span class="text-orange-400">5000</span>)   <span class="text-gray-500">; every 5 seconds</span>
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">CheckStatus</span>()
+    ConsoleWrite(<span class="text-green-400">"Checking..."</span> & @CRLF)
+<span class="text-purple-400">EndFunc</span>
+
+Sleep(<span class="text-orange-400">30000</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="AdlibUnRegister">AdlibUnRegister</h3>
+                <div class="sig">AdlibUnRegister($function)</div>
+                <p class="desc">Unregisters a previously registered Adlib function.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">AdlibRegister(<span class="text-green-400">"CheckStatus"</span>, <span class="text-orange-400">5000</span>)
+Sleep(<span class="text-orange-400">15000</span>)
+AdlibUnRegister(<span class="text-green-400">"CheckStatus"</span>)   <span class="text-gray-500">; stop periodic calls</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="OnScriptExitRegister">OnScriptExitRegister</h3>
+                <div class="sig">OnScriptExitRegister($function)</div>
+                <p class="desc">Registers a function to be called when the script exits.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">OnScriptExitRegister(<span class="text-green-400">"Cleanup"</span>)
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">Cleanup</span>()
+    ConsoleWrite(<span class="text-green-400">"Cleaning up..."</span> & @CRLF)
+<span class="text-purple-400">EndFunc</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- DIALOG FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="dialog" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Dialog (5)</h2>
+
+            <div class="fn">
+                <h3 id="MsgBox">MsgBox</h3>
+                <div class="sig">MsgBox($flag, $title, $text [, $timeout])</div>
+                <p class="desc">Displays a native macOS dialog box. Flag 0=OK, 1=OK/Cancel, 4=Yes/No.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">MsgBox(<span class="text-orange-400">0</span>, <span class="text-green-400">"Greeting"</span>, <span class="text-green-400">"Hello World!"</span>)
+MsgBox(<span class="text-orange-400">0</span>, <span class="text-green-400">"Timer"</span>, <span class="text-green-400">"This closes in 5 seconds"</span>, <span class="text-orange-400">5</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="InputBox">InputBox</h3>
+                <div class="sig">InputBox($title, $prompt [, $default])</div>
+                <p class="desc">Displays a dialog to get text input from the user.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$name</span> = InputBox(<span class="text-green-400">"Question"</span>, <span class="text-green-400">"What is your name?"</span>, <span class="text-green-400">"Alice"</span>)
+MsgBox(<span class="text-orange-400">0</span>, <span class="text-green-400">"Hello"</span>, <span class="text-green-400">"Hello, "</span> & $name & <span class="text-green-400">"!"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileOpenDialog">FileOpenDialog</h3>
+                <div class="sig">FileOpenDialog($title, $dir)</div>
+                <p class="desc">Displays a native file open dialog and returns the selected file path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$file</span> = FileOpenDialog(<span class="text-green-400">"Select a file"</span>, <span class="text-green-400">"~"</span>)
+ConsoleWrite(<span class="text-green-400">"Selected: "</span> & $file & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileSaveDialog">FileSaveDialog</h3>
+                <div class="sig">FileSaveDialog($title, $dir)</div>
+                <p class="desc">Displays a native file save dialog and returns the chosen save path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$save</span> = FileSaveDialog(<span class="text-green-400">"Save as"</span>, <span class="text-green-400">"~"</span>)
+ConsoleWrite(<span class="text-green-400">"Save to: "</span> & $save & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="FileSelectFolder">FileSelectFolder</h3>
+                <div class="sig">FileSelectFolder($title)</div>
+                <p class="desc">Displays a native folder selection dialog and returns the chosen directory path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$dir</span> = FileSelectFolder(<span class="text-green-400">"Choose folder"</span>)
+ConsoleWrite(<span class="text-green-400">"Folder: "</span> & $dir & @CRLF)</pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- NETWORK FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="network" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Network (5)</h2>
+
+            <div class="fn">
+                <h3 id="InetGet">InetGet</h3>
+                <div class="sig">InetGet($url, $filename)</div>
+                <p class="desc">Downloads a file from a URL to a local path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">InetGet(<span class="text-green-400">"https://example.com/file.zip"</span>, <span class="text-green-400">"/tmp/file.zip"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="InetRead">InetRead</h3>
+                <div class="sig">InetRead($url)</div>
+                <p class="desc">Downloads a URL directly to a string.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$html</span> = InetRead(<span class="text-green-400">"https://example.com"</span>)
+ConsoleWrite($html & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="InetGetSize">InetGetSize</h3>
+                <div class="sig">InetGetSize($url)</div>
+                <p class="desc">Returns the size of a remote file in bytes.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$size</span> = InetGetSize(<span class="text-green-400">"https://example.com/file.zip"</span>)
+ConsoleWrite(<span class="text-green-400">"Size: "</span> & $size & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="TCPNameToIP">TCPNameToIP</h3>
+                <div class="sig">TCPNameToIP($hostname)</div>
+                <p class="desc">Resolves a hostname to an IP address via DNS.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$ip</span> = TCPNameToIP(<span class="text-green-400">"example.com"</span>)
+ConsoleWrite($ip & @CRLF)   <span class="text-gray-500">; "93.184.216.34"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Ping">Ping</h3>
+                <div class="sig">Ping($host [, $timeout])</div>
+                <p class="desc">Pings a host and returns the roundtrip time in ms.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$ms</span> = Ping(<span class="text-green-400">"example.com"</span>)
+ConsoleWrite(<span class="text-green-400">"Ping: "</span> & $ms & <span class="text-green-400">" ms"</span> & @CRLF)
+
+<span class="text-gray-300">$ms</span> = Ping(<span class="text-green-400">"example.com"</span>, <span class="text-orange-400">1000</span>)   <span class="text-gray-500">; 1 second timeout</span></pre></div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- MISC FUNCTIONS -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <h2 id="misc" class="text-xl font-bold mb-6 mt-10 pb-2 border-b border-gray-200">Misc (20)</h2>
+
+            <div class="fn">
+                <h3 id="Sleep">Sleep</h3>
+                <div class="sig">Sleep($milliseconds)</div>
+                <p class="desc">Pauses script execution for the specified number of milliseconds.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">Sleep(<span class="text-orange-400">1000</span>)   <span class="text-gray-500">; 1 second</span>
+Sleep(<span class="text-orange-400">500</span>)    <span class="text-gray-500">; half second</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="TimerInit">TimerInit</h3>
+                <div class="sig">TimerInit()</div>
+                <p class="desc">Returns a timer handle for measuring elapsed time.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$timer</span> = TimerInit()
+Sleep(<span class="text-orange-400">1000</span>)
+<span class="text-gray-300">$elapsed</span> = TimerDiff($timer)
+ConsoleWrite(<span class="text-green-400">"Elapsed: "</span> & $elapsed & <span class="text-green-400">" ms"</span> & @CRLF)   <span class="text-gray-500">; ~1000</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="TimerDiff">TimerDiff</h3>
+                <div class="sig">TimerDiff($handle)</div>
+                <p class="desc">Returns the elapsed time in milliseconds since TimerInit was called.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$timer</span> = TimerInit()
+Sleep(<span class="text-orange-400">500</span>)
+<span class="text-gray-300">$ms</span> = TimerDiff($timer)
+ConsoleWrite(<span class="text-green-400">"Elapsed: "</span> & $ms & <span class="text-green-400">" ms"</span> & @CRLF)   <span class="text-gray-500">; ~500</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Beep">Beep</h3>
+                <div class="sig">Beep($frequency, $duration)</div>
+                <p class="desc">Plays a beep sound at the given frequency (Hz) for the given duration (ms).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">Beep(<span class="text-orange-400">1000</span>, <span class="text-orange-400">500</span>)   <span class="text-gray-500">; 1000Hz for 500ms</span>
+Beep(<span class="text-orange-400">440</span>, <span class="text-orange-400">250</span>)    <span class="text-gray-500">; A4 note for 250ms</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="SoundPlay">SoundPlay</h3>
+                <div class="sig">SoundPlay($file)</div>
+                <p class="desc">Plays a sound file (.aiff, .wav, .mp3, etc.).</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">SoundPlay(<span class="text-green-400">"/System/Library/Sounds/Glass.aiff"</span>)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="EnvGet">EnvGet</h3>
+                <div class="sig">EnvGet($varname)</div>
+                <p class="desc">Returns the value of an environment variable.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$path</span> = EnvGet(<span class="text-green-400">"PATH"</span>)
+ConsoleWrite(<span class="text-green-400">"PATH: "</span> & $path & @CRLF)
+
+<span class="text-gray-300">$home</span> = EnvGet(<span class="text-green-400">"HOME"</span>)
+ConsoleWrite(<span class="text-green-400">"Home: "</span> & $home & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="EnvSet">EnvSet</h3>
+                <div class="sig">EnvSet($varname, $value)</div>
+                <p class="desc">Sets an environment variable for the current process.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">EnvSet(<span class="text-green-400">"MY_VAR"</span>, <span class="text-green-400">"hello"</span>)
+ConsoleWrite(EnvGet(<span class="text-green-400">"MY_VAR"</span>) & @CRLF)   <span class="text-gray-500">; "hello"</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="IsAdmin">IsAdmin</h3>
+                <div class="sig">IsAdmin()</div>
+                <p class="desc">Returns 1 if the script is running with root/admin privileges.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-purple-400">If</span> IsAdmin() <span class="text-purple-400">Then</span>
+    ConsoleWrite(<span class="text-green-400">"Running as admin"</span> & @CRLF)
+<span class="text-purple-400">Else</span>
+    ConsoleWrite(<span class="text-green-400">"Not admin"</span> & @CRLF)
+<span class="text-purple-400">EndIf</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="ShellExecute">ShellExecute</h3>
+                <div class="sig">ShellExecute($file [, $parameters [, $workdir]])</div>
+                <p class="desc">Opens a file or URL with its default application.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">ShellExecute(<span class="text-green-400">"https://example.com"</span>)     <span class="text-gray-500">; open URL in browser</span>
+ShellExecute(<span class="text-green-400">"/tmp/document.pdf"</span>)       <span class="text-gray-500">; open PDF</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="Shutdown">Shutdown</h3>
+                <div class="sig">Shutdown($code)</div>
+                <p class="desc">Shuts down, restarts, or logs off the system. Code: 1=logoff, 2=shutdown, 4=force, 8=reboot.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300">Shutdown(<span class="text-orange-400">1</span>)   <span class="text-gray-500">; logoff</span>
+Shutdown(<span class="text-orange-400">2</span>)   <span class="text-gray-500">; shutdown</span>
+Shutdown(<span class="text-orange-400">8</span>)   <span class="text-gray-500">; reboot</span></pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="MemGetStats">MemGetStats</h3>
+                <div class="sig">MemGetStats()</div>
+                <p class="desc">Returns memory statistics.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$stats</span> = MemGetStats()
+ConsoleWrite(<span class="text-green-400">"Total: "</span> & $stats[<span class="text-orange-400">1</span>] & <span class="text-green-400">" KB"</span> & @CRLF)
+ConsoleWrite(<span class="text-green-400">"Free: "</span> & $stats[<span class="text-orange-400">2</span>] & <span class="text-green-400">" KB"</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DriveSpaceFree">DriveSpaceFree</h3>
+                <div class="sig">DriveSpaceFree($path)</div>
+                <p class="desc">Returns free disk space in MB for the given path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$free</span> = DriveSpaceFree(<span class="text-green-400">"/"</span>)
+ConsoleWrite(<span class="text-green-400">"Free: "</span> & $free & <span class="text-green-400">" MB"</span> & @CRLF)</pre></div>
+            </div>
+
+            <div class="fn">
+                <h3 id="DriveSpaceTotal">DriveSpaceTotal</h3>
+                <div class="sig">DriveSpaceTotal($path)</div>
+                <p class="desc">Returns total disk space in MB for the given path.</p>
+                <div class="bg-gray-900 rounded-lg p-4 mb-3"><pre class="text-gray-300"><span class="text-gray-300">$total</span> = DriveSpaceTotal(<span class="text-green-400">"/"</span>)
+ConsoleWrite(<span class="text-green-400">"Total: "</span> & $total & <span class="text-green-400">" MB"</span> & @CRLF)</pre></div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+        macau — macOS scripting engine &nbsp;·&nbsp; <a href="https://github.com/AdrianSimionov/macau" class="text-gray-500 hover:underline">GitHub</a> &nbsp;·&nbsp; MIT License
+    </footer>
+</body>
+</html>

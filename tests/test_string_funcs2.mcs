@@ -1,0 +1,469 @@
+; Test: String functions — StringFormat, StringRegExp, StringRegExpReplace,
+;       StringIsInt, StringIsFloat, StringIsAlpha, StringIsDigit,
+;       StringIsLower, StringIsUpper, StringIsSpace, StringIsAlNum, StringIsASCII
+$pass = 1
+
+; ─── StringFormat ─────────────────────────────────────────────────────────────
+; Basic %d with zero-padding
+$r = StringFormat("%05d", 42)
+If $r <> "00042" Then
+    ConsoleWrite("FAIL: StringFormat('%05d', 42) expected '00042', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %s and %d mixed
+$r = StringFormat("Name: %s, Age: %d", "Alice", 30)
+If $r <> "Name: Alice, Age: 30" Then
+    ConsoleWrite("FAIL: StringFormat mixed expected 'Name: Alice, Age: 30', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %.2f precision
+$r = StringFormat("%.2f", 3.14159)
+If $r <> "3.14" Then
+    ConsoleWrite("FAIL: StringFormat('%.2f', 3.14159) expected '3.14', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %x lowercase hex
+$r = StringFormat("%x", 255)
+If $r <> "ff" Then
+    ConsoleWrite("FAIL: StringFormat('%x', 255) expected 'ff', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %X uppercase hex
+$r = StringFormat("%X", 255)
+If $r <> "FF" Then
+    ConsoleWrite("FAIL: StringFormat('%X', 255) expected 'FF', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %o octal
+$r = StringFormat("%o", 10)
+If $r <> "12" Then
+    ConsoleWrite("FAIL: StringFormat('%o', 10) expected '12', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %% literal percent
+$r = StringFormat("100%%")
+If $r <> "100%" Then
+    ConsoleWrite("FAIL: StringFormat('100%%%%') expected '100%%', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %-10s left-justify
+$r = StringFormat("%-10s", "left")
+If $r <> "left      " Then
+    ConsoleWrite("FAIL: StringFormat('%-10s', 'left') expected 'left      ', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %c character from integer
+$r = StringFormat("%c", 65)
+If $r <> "A" Then
+    ConsoleWrite("FAIL: StringFormat('%c', 65) expected 'A', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; %05x zero-padded hex
+$r = StringFormat("%05x", 15)
+If $r <> "0000f" Then
+    ConsoleWrite("FAIL: StringFormat('%05x', 15) expected '0000f', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Negative integer with zero-pad
+$r = StringFormat("%06d", -42)
+If $r <> "-00042" Then
+    ConsoleWrite("FAIL: StringFormat('%06d', -42) expected '-00042', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; No format specifiers
+$r = StringFormat("hello")
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringFormat('hello') expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringRegExp ─────────────────────────────────────────────────────────────
+; Flag 0: match found
+$r = StringRegExp("hello123", "[0-9]+")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringRegExp flag=0 match expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Flag 0: no match
+$r = StringRegExp("hello", "[0-9]+")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringRegExp flag=0 no-match expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Flag 1: array of matches
+$arr = StringRegExp("hello123world456", "[0-9]+", 1)
+If $arr[0] <> "123" Then
+    ConsoleWrite("FAIL: StringRegExp flag=1[0] expected '123', got '" & $arr[0] & "'\n")
+    $pass = 0
+EndIf
+If $arr[1] <> "456" Then
+    ConsoleWrite("FAIL: StringRegExp flag=1[1] expected '456', got '" & $arr[1] & "'\n")
+    $pass = 0
+EndIf
+
+; Flag 1: single match
+$arr2 = StringRegExp("abc", "[a-z]+", 1)
+If $arr2[0] <> "abc" Then
+    ConsoleWrite("FAIL: StringRegExp flag=1 single expected 'abc', got '" & $arr2[0] & "'\n")
+    $pass = 0
+EndIf
+
+; Case-insensitive by default
+$r = StringRegExp("HELLO", "[a-z]+")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringRegExp case-insensitive expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringRegExpReplace ──────────────────────────────────────────────────────
+; Basic replacement
+$r = StringRegExpReplace("hello123", "[0-9]", "X")
+If $r <> "helloXXX" Then
+    ConsoleWrite("FAIL: StringRegExpReplace basic expected 'helloXXX', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Collapse multiple spaces
+$r = StringRegExpReplace("hello  world", " +", " ")
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: StringRegExpReplace spaces expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Multiple matches
+$r = StringRegExpReplace("abc123def456", "[0-9]+", "NUM")
+If $r <> "abcNUMdefNUM" Then
+    ConsoleWrite("FAIL: StringRegExpReplace multi expected 'abcNUMdefNUM', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Backreference: swap groups
+$r = StringRegExpReplace("hello123world", "([a-z]+)([0-9]+)", "$2_$1")
+If $r <> "123_helloworld" Then
+    ConsoleWrite("FAIL: StringRegExpReplace backref expected '123_helloworld', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; No match returns original
+$r = StringRegExpReplace("hello", "[0-9]", "X")
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringRegExpReplace no-match expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsInt ──────────────────────────────────────────────────────────────
+$r = StringIsInt("123")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsInt('123') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("-123")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsInt('-123') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("+42")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsInt('+42') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("12.3")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsInt('12.3') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("abc")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsInt('abc') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsInt('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("-")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsInt('-') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsInt("0")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsInt('0') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsFloat ────────────────────────────────────────────────────────────
+$r = StringIsFloat("3.14")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsFloat('3.14') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("42")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsFloat('42') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("1e5")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsFloat('1e5') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsFloat('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat(".5")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsFloat('.5') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("abc")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsFloat('abc') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("-3.14")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsFloat('-3.14') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsFloat("1.2e-3")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsFloat('1.2e-3') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsAlpha ────────────────────────────────────────────────────────────
+$r = StringIsAlpha("hello")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsAlpha('hello') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlpha("Hello")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsAlpha('Hello') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlpha("hello123")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlpha('hello123') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlpha("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlpha('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlpha("hello world")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlpha('hello world') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsDigit ────────────────────────────────────────────────────────────
+$r = StringIsDigit("12345")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsDigit('12345') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsDigit("123a5")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsDigit('123a5') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsDigit("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsDigit('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsDigit("0")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsDigit('0') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsLower ────────────────────────────────────────────────────────────
+$r = StringIsLower("hello")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsLower('hello') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsLower("Hello")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsLower('Hello') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsLower("hello123")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsLower('hello123') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsLower("123")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsLower('123') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsLower("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsLower('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsUpper ────────────────────────────────────────────────────────────
+$r = StringIsUpper("HELLO")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsUpper('HELLO') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsUpper("Hello")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsUpper('Hello') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsUpper("HELLO123")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsUpper('HELLO123') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsUpper("123")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsUpper('123') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsUpper("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsUpper('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsSpace ────────────────────────────────────────────────────────────
+$r = StringIsSpace("   ")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsSpace('   ') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsSpace(" a ")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsSpace(' a ') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsSpace("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsSpace('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsSpace(" ")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsSpace(' ') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsAlNum ────────────────────────────────────────────────────────────
+$r = StringIsAlNum("hello123")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsAlNum('hello123') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlNum("hello 123")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlNum('hello 123') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlNum("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlNum('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlNum("ABC")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsAlNum('ABC') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsAlNum("abc123!@#")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsAlNum('abc123!@#') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringIsASCII ────────────────────────────────────────────────────────────
+$r = StringIsASCII("hello")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsASCII('hello') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsASCII("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsASCII('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsASCII("ABC123!@#")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsASCII('ABC123!@#') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsASCII(" ")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsASCII(' ') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ───────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_string_funcs2\n")
+Else
+    ConsoleWrite("FAIL: test_string_funcs2\n")
+EndIf

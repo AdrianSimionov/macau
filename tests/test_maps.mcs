@@ -1,0 +1,56 @@
+; Test Maps data type
+$pass = 1
+
+; Test Map declaration
+Local $mMap[]
+$mMap["name"] = "Alice"
+$mMap["age"] = 30
+
+If $mMap["name"] <> "Alice" Then
+    ConsoleWrite("FAIL: $mMap['name'] = '" & $mMap["name"] & "' expected 'Alice'" & @CRLF)
+    $pass = 0
+EndIf
+
+If $mMap["age"] <> "30" Then
+    ConsoleWrite("FAIL: $mMap['age'] = '" & $mMap["age"] & "' expected '30'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test Map with integer keys
+$mMap[1] = "one"
+$mMap[2] = "two"
+
+If $mMap[1] <> "one" Then
+    ConsoleWrite("FAIL: $mMap[1] = '" & $mMap[1] & "' expected 'one'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test Map with inline assignment
+$mConfig[]
+$mConfig["debug"] = "true"
+$mConfig["version"] = "1.0"
+
+If $mConfig["debug"] <> "true" Then
+    ConsoleWrite("FAIL: $mConfig['debug'] = '" & $mConfig["debug"] & "' expected 'true'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test nested Maps
+$mOuter[]
+$mInner[]
+$mInner["x"] = 10
+$mInner["y"] = 20
+$mOuter["point"] = $mInner
+
+; Test Map overwrite
+$mMap["name"] = "Bob"
+If $mMap["name"] <> "Bob" Then
+    ConsoleWrite("FAIL: $mMap['name'] after overwrite = '" & $mMap["name"] & "' expected 'Bob'" & @CRLF)
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_maps" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_maps" & @CRLF)
+EndIf

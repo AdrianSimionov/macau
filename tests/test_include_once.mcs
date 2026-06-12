@@ -1,0 +1,18 @@
+; Test: #include-once guard
+$pass = 1
+$include_once_counter = 0
+
+; Include the same file twice - should only increment once due to #include-once
+#include "include_once_helper.mcs"
+#include "include_once_helper.mcs"
+
+If $include_once_counter <> 1 Then
+    ConsoleWrite("FAIL: #include-once expected counter=1, got " & $include_once_counter & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_include_once\n")
+Else
+    ConsoleWrite("FAIL: test_include_once\n")
+EndIf

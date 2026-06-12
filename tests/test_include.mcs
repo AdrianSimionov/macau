@@ -1,0 +1,16 @@
+; Test: #include directive
+$pass = 1
+
+#include "include_helper.mcs"
+
+; Verify included variable is accessible
+If $included_var <> 99 Then
+    ConsoleWrite("FAIL: #include variable expected 99, got " & $included_var & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_include\n")
+Else
+    ConsoleWrite("FAIL: test_include\n")
+EndIf

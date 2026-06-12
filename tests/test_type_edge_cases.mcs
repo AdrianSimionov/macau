@@ -1,0 +1,633 @@
+; Test: Type/Conversion functions — edge cases for all 13 + 3 new functions
+; Covers gaps in test_type_funcs.mcs: boundary values, empty inputs,
+; type coercion, new String/Hex/Dec functions.
+$pass = 1
+
+; ─── IsArray edge cases ───────────────────────────────────────────────────────
+; Literal string (not variable) — should be 0
+$r = IsArray("hello")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsArray('hello') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Numeric literal — should be 0
+$r = IsArray(42)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsArray(42) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Empty string — should be 0
+$r = IsArray("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsArray('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsInt edge cases ─────────────────────────────────────────────────────────
+; Zero
+$r = IsInt(0)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsInt(0) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Empty string
+$r = IsInt("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsInt('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Negative string
+$r = IsInt("-5")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsInt('-5') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; String "0"
+$r = IsInt("0")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsInt('0') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Large number (>32-bit)
+$r = IsInt(9999999999)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsInt(9999999999) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Whitespace
+$r = IsInt("  ")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsInt('  ') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsFloat edge cases ───────────────────────────────────────────────────────
+; 0.0 — has '.' but no fractional component → 0
+$r = IsFloat(0.0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsFloat(0.0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Negative float — evaluator does integer arithmetic so -3.14 → -3 (integer)
+$r = IsFloat(-3.14)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsFloat(-3.14) expected 0 (evaluator truncates), got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Empty string
+$r = IsFloat("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsFloat('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; String "0.0" — has decimal point but no fractional component → 0
+$r = IsFloat("0.0")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsFloat('0.0') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Integer string without dot
+$r = IsFloat("42")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsFloat('42') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsString edge cases ──────────────────────────────────────────────────────
+; Empty string → 0
+$r = IsString("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsString('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Single space → 1 (not a number, not a bool)
+$r = IsString(" ")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsString(' ') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; String "0" → 0 (it's a number)
+$r = IsString("0")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsString('0') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Array variable — resolveArg returns first element "a" which is a string → 1
+Dim $isstrarr[2]
+$isstrarr[0] = "a"
+$isstrarr[1] = "b"
+$r = IsString($isstrarr)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsString($isstrarr) expected 1 (first elem), got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsNumber edge cases ──────────────────────────────────────────────────────
+; String "0"
+$r = IsNumber("0")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsNumber('0') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Negative string
+$r = IsNumber("-5")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsNumber('-5') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Float string
+$r = IsNumber("3.14")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsNumber('3.14') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Empty string
+$r = IsNumber("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsNumber('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Space
+$r = IsNumber(" ")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsNumber(' ') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsBool edge cases ────────────────────────────────────────────────────────
+; Uppercase TRUE
+$r = IsBool("TRUE")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsBool('TRUE') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Uppercase FALSE
+$r = IsBool("FALSE")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsBool('FALSE') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; String "0" → not bool
+$r = IsBool("0")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsBool('0') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; String "1" → not bool
+$r = IsBool("1")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsBool('1') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Mixed case
+$r = IsBool("tRuE")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsBool('tRuE') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── VarGetType edge cases ────────────────────────────────────────────────────
+; Boolean "True" stored as variable → "String" (no Bool type in store)
+$boolvar = "True"
+$r = VarGetType($boolvar)
+If $r <> "String" Then
+    ConsoleWrite("FAIL: VarGetType($boolvar) expected 'String', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Boolean "False" stored as variable → "String"
+$boolvar2 = "False"
+$r = VarGetType($boolvar2)
+If $r <> "String" Then
+    ConsoleWrite("FAIL: VarGetType($boolvar2) expected 'String', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Empty string → "String"
+$emptyvar = ""
+$r = VarGetType($emptyvar)
+If $r <> "String" Then
+    ConsoleWrite("FAIL: VarGetType($emptyvar) expected 'String', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Negative integer → "Int32"
+$negvar = -5
+$r = VarGetType($negvar)
+If $r <> "Int32" Then
+    ConsoleWrite("FAIL: VarGetType($negvar) expected 'Int32', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Zero → "Int32"
+$zero = 0
+$r = VarGetType($zero)
+If $r <> "Int32" Then
+    ConsoleWrite("FAIL: VarGetType($zero) expected 'Int32', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Asc edge cases ───────────────────────────────────────────────────────────
+; Empty string → 0
+$r = Asc("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Asc('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Multi-char string → first char code
+$r = Asc("AB")
+If $r <> 65 Then
+    ConsoleWrite("FAIL: Asc('AB') expected 65, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Lowercase 'a'
+$r = Asc("a")
+If $r <> 97 Then
+    ConsoleWrite("FAIL: Asc('a') expected 97, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── AscW edge cases ──────────────────────────────────────────────────────────
+; Empty string → 0
+$r = AscW("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: AscW('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Multi-char string → first char
+$r = AscW("AB")
+If $r <> 65 Then
+    ConsoleWrite("FAIL: AscW('AB') expected 65, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Unicode > 127: euro sign U+20AC = 8364
+$r = AscW("€")
+If $r <> 8364 Then
+    ConsoleWrite("FAIL: AscW('€') expected 8364, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Chr edge cases ───────────────────────────────────────────────────────────
+; Chr(0) — null character, length should be 1
+$r = Chr(0)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: Chr(0) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; Chr(127) — DEL character
+$r = Chr(127)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: Chr(127) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; Chr(255) — upper bound of valid range
+$r = Chr(255)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: Chr(255) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; Chr(256) — out of range → empty
+$r = Chr(256)
+If $r <> "" Then
+    ConsoleWrite("FAIL: Chr(256) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Chr(-1) — negative → empty
+$r = Chr(-1)
+If $r <> "" Then
+    ConsoleWrite("FAIL: Chr(-1) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── ChrW edge cases ──────────────────────────────────────────────────────────
+; ChrW(0) — null, length 1
+$r = ChrW(0)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: ChrW(0) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; ChrW(0xFFFF) — BMP boundary
+$r = ChrW(0xFFFF)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: ChrW(0xFFFF) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; ChrW with surrogate range (0xD800) — still returns a character
+$r = ChrW(0xD800)
+If StringLen($r) <> 1 Then
+    ConsoleWrite("FAIL: ChrW(0xD800) expected length 1, got " & StringLen($r) & "\n")
+    $pass = 0
+EndIf
+
+; ChrW(70000) — out of range → empty
+$r = ChrW(70000)
+If $r <> "" Then
+    ConsoleWrite("FAIL: ChrW(70000) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ChrW(-1) — negative → empty
+$r = ChrW(-1)
+If $r <> "" Then
+    ConsoleWrite("FAIL: ChrW(-1) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringToASCIIArray edge cases ────────────────────────────────────────────
+; Empty string → empty array
+$codes = StringToASCIIArray("")
+If IsArray($codes) <> 1 Then
+    ConsoleWrite("FAIL: StringToASCIIArray('') expected array, got " & IsArray($codes) & "\n")
+    $pass = 0
+EndIf
+
+; Single character
+$codes = StringToASCIIArray("A")
+If $codes[0] <> 65 Then
+    ConsoleWrite("FAIL: StringToASCIIArray('A')[0] expected 65, got " & $codes[0] & "\n")
+    $pass = 0
+EndIf
+
+; start > end → empty array
+$codes = StringToASCIIArray("ABC", 2, 1)
+If IsArray($codes) <> 1 Then
+    ConsoleWrite("FAIL: StringToASCIIArray('ABC',2,1) expected array, got " & IsArray($codes) & "\n")
+    $pass = 0
+EndIf
+
+; start out of bounds → empty array
+$codes = StringToASCIIArray("ABC", 10, 12)
+If IsArray($codes) <> 1 Then
+    ConsoleWrite("FAIL: StringToASCIIArray('ABC',10,12) expected array, got " & IsArray($codes) & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringFromASCIIArray edge cases ──────────────────────────────────────────
+; Single element array
+Dim $single[1]
+$single[0] = 65
+$r = StringFromASCIIArray($single)
+If $r <> "A" Then
+    ConsoleWrite("FAIL: StringFromASCIIArray($single) expected 'A', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; start > end → empty string
+Dim $sfaarr[3]
+$sfaarr[0] = 72
+$sfaarr[1] = 105
+$sfaarr[2] = 33
+$r = StringFromASCIIArray($sfaarr, 2, 1)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringFromASCIIArray($sfaarr,2,1) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── String ───────────────────────────────────────────────────────────────────
+; Integer → "42"
+$r = String(42)
+If $r <> "42" Then
+    ConsoleWrite("FAIL: String(42) expected '42', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Float → "3.14"
+$r = String(3.14)
+If $r <> "3.14" Then
+    ConsoleWrite("FAIL: String(3.14) expected '3.14', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Zero → "0"
+$r = String(0)
+If $r <> "0" Then
+    ConsoleWrite("FAIL: String(0) expected '0', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; "True" pass through
+$r = String("True")
+If $r <> "True" Then
+    ConsoleWrite("FAIL: String('True') expected 'True', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; "False" pass through
+$r = String("False")
+If $r <> "False" Then
+    ConsoleWrite("FAIL: String('False') expected 'False', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Empty string
+$r = String("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: String('') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Regular string
+$r = String("hello")
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: String('hello') expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Array variable → first element
+Dim $strarr[3]
+$strarr[0] = "first"
+$strarr[1] = "second"
+$strarr[2] = "third"
+$r = String($strarr)
+If $r <> "first" Then
+    ConsoleWrite("FAIL: String($strarr) expected 'first', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Negative integer → "-5"
+$r = String(-5)
+If $r <> "-5" Then
+    ConsoleWrite("FAIL: String(-5) expected '-5', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Hex ──────────────────────────────────────────────────────────────────────
+; Hex(0) → "0"
+$r = Hex(0)
+If $r <> "0" Then
+    ConsoleWrite("FAIL: Hex(0) expected '0', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(255) → "FF"
+$r = Hex(255)
+If $r <> "FF" Then
+    ConsoleWrite("FAIL: Hex(255) expected 'FF', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(256) → "100"
+$r = Hex(256)
+If $r <> "100" Then
+    ConsoleWrite("FAIL: Hex(256) expected '100', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(10, 2) → "0A"
+$r = Hex(10, 2)
+If $r <> "0A" Then
+    ConsoleWrite("FAIL: Hex(10,2) expected '0A', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(10, 8) → "0000000A"
+$r = Hex(10, 8)
+If $r <> "0000000A" Then
+    ConsoleWrite("FAIL: Hex(10,8) expected '0000000A', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(-1) → "FFFFFFFF" (unsigned 32-bit)
+$r = Hex(-1)
+If $r <> "FFFFFFFF" Then
+    ConsoleWrite("FAIL: Hex(-1) expected 'FFFFFFFF', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex("invalid") → ""
+$r = Hex("invalid")
+If $r <> "" Then
+    ConsoleWrite("FAIL: Hex('invalid') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(0, 4) → "0000"
+$r = Hex(0, 4)
+If $r <> "0000" Then
+    ConsoleWrite("FAIL: Hex(0,4) expected '0000', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(15) → "F"
+$r = Hex(15)
+If $r <> "F" Then
+    ConsoleWrite("FAIL: Hex(15) expected 'F', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Hex(-256) → "FFFFFF00"
+$r = Hex(-256)
+If $r <> "FFFFFF00" Then
+    ConsoleWrite("FAIL: Hex(-256) expected 'FFFFFF00', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Dec ──────────────────────────────────────────────────────────────────────
+; Dec("FF") → 255
+$r = Dec("FF")
+If $r <> 255 Then
+    ConsoleWrite("FAIL: Dec('FF') expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("ff") → 255 (case-insensitive)
+$r = Dec("ff")
+If $r <> 255 Then
+    ConsoleWrite("FAIL: Dec('ff') expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("0xFF") → 255 (strip 0x prefix)
+$r = Dec("0xFF")
+If $r <> 255 Then
+    ConsoleWrite("FAIL: Dec('0xFF') expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("0XFF") → 255 (uppercase 0X prefix)
+$r = Dec("0XFF")
+If $r <> 255 Then
+    ConsoleWrite("FAIL: Dec('0XFF') expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("0") → 0
+$r = Dec("0")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Dec('0') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("") → 0
+$r = Dec("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Dec('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("ZZZ") → 0 (invalid hex)
+$r = Dec("ZZZ")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Dec('ZZZ') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("10") → 16 (hex "10" = decimal 16)
+$r = Dec("10")
+If $r <> 16 Then
+    ConsoleWrite("FAIL: Dec('10') expected 16, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("0x0") → 0
+$r = Dec("0x0")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Dec('0x0') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Dec("DEADBEEF") → 3735928559
+$r = Dec("DEADBEEF")
+If $r <> 3735928559 Then
+    ConsoleWrite("FAIL: Dec('DEADBEEF') expected 3735928559, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ───────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_type_edge_cases\n")
+Else
+    ConsoleWrite("FAIL: test_type_edge_cases\n")
+EndIf

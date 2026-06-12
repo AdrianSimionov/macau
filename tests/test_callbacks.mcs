@@ -1,0 +1,90 @@
+; Test: Callback functions — HotKeySet, AdlibRegister, AdlibUnRegister,
+;       OnScriptExitRegister, OnScriptExitUnRegister
+$pass = 1
+
+; ─── HotKeySet ───────────────────────────────────────────────────────────────
+; Register a hotkey (simplified — stores mapping, prints warning)
+$r = HotKeySet("^!t", "MyHotKeyFunc")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: HotKeySet('^!t') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Unregister by passing empty string
+$r = HotKeySet("^!t", "")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: HotKeySet('^!t', '') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Unregister by omitting func arg
+$r = HotKeySet("^!t")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: HotKeySet('^!t') unregister expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── AdlibRegister ───────────────────────────────────────────────────────────
+; Register an adlib function with default interval
+$r = AdlibRegister("ConsoleWrite")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: AdlibRegister('ConsoleWrite') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Register with custom interval
+$r = AdlibRegister("ConsoleWrite", 500)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: AdlibRegister('ConsoleWrite', 500) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── AdlibUnRegister ─────────────────────────────────────────────────────────
+; Unregister a registered function
+$r = AdlibUnRegister("ConsoleWrite")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: AdlibUnRegister('ConsoleWrite') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Unregister a non-registered function
+$r = AdlibUnRegister("NonExistentFunc")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: AdlibUnRegister('NonExistentFunc') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── OnScriptExitRegister ────────────────────────────────────────────────────
+$r = OnScriptExitRegister("ConsoleWrite")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: OnScriptExitRegister('ConsoleWrite') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Register same function again (should succeed, no duplicate)
+$r = OnScriptExitRegister("ConsoleWrite")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: OnScriptExitRegister duplicate expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── OnScriptExitUnRegister ──────────────────────────────────────────────────
+$r = OnScriptExitUnRegister("ConsoleWrite")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: OnScriptExitUnRegister('ConsoleWrite') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Unregister non-registered function
+$r = OnScriptExitUnRegister("NonExistentFunc")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: OnScriptExitUnRegister('NonExistentFunc') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_callbacks\n")
+Else
+    ConsoleWrite("FAIL: test_callbacks\n")
+EndIf

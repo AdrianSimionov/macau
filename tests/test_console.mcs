@@ -1,0 +1,16 @@
+; Test: ConsoleWrite basic output and escape sequences
+$pass = 1
+
+; --- Basic string output ---
+ConsoleWrite("hello")
+
+; --- Escape sequences: \n \t ---
+ConsoleWrite("line1\nline2\n")
+ConsoleWrite("col1\tcol2\n")
+
+; --- Variable output ---
+$val = 42
+ConsoleWrite("value=" & $val & "\n")
+
+; If we got here without crashing, the test passes
+ConsoleWrite("PASS: test_console\n")

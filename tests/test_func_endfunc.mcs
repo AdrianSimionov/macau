@@ -1,0 +1,103 @@
+; Test Func/EndFunc user-defined functions
+$pass = 1
+
+; Test basic function definition and call
+Func Add($a, $b)
+    Return $a + $b
+EndFunc
+
+$result = Add(3, 4)
+If $result <> 7 Then
+    ConsoleWrite("FAIL: Add(3,4) returned " & $result & " expected 7" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test function with no parameters
+Func GetFortyTwo()
+    Return 42
+EndFunc
+
+$result = GetFortyTwo()
+If $result <> 42 Then
+    ConsoleWrite("FAIL: GetFortyTwo() returned " & $result & " expected 42" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test function with no return value
+$globalVar = 0
+Func SetGlobal()
+    $globalVar = 99
+EndFunc
+
+SetGlobal()
+If $globalVar <> 99 Then
+    ConsoleWrite("FAIL: SetGlobal() did not set globalVar, got " & $globalVar & @CRLF)
+    $pass = 0
+EndIf
+
+; Test function calling another function
+Func Multiply($a, $b)
+    Return $a * $b
+EndFunc
+
+Func AddAndMultiply($x, $y, $z)
+    $sum = Add($x, $y)
+    Return Multiply($sum, $z)
+EndFunc
+
+$result = AddAndMultiply(2, 3, 4)
+If $result <> 20 Then
+    ConsoleWrite("FAIL: AddAndMultiply(2,3,4) returned " & $result & " expected 20" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test function with string return
+Func Greet($name)
+    Return "Hello, " & $name & "!"
+EndFunc
+
+$result = Greet("World")
+If $result <> "Hello, World!" Then
+    ConsoleWrite("FAIL: Greet('World') returned '" & $result & "' expected 'Hello, World!'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test nested function calls
+Func Double($n)
+    Return $n * 2
+EndFunc
+
+$result = Double(Double(5))
+If $result <> 20 Then
+    ConsoleWrite("FAIL: Double(Double(5)) returned " & $result & " expected 20" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test early return
+Func FindFirst($arr, $target)
+    For $i = 0 To UBound($arr) - 1
+        If $arr[$i] = $target Then
+            Return $i
+        EndIf
+    Next
+    Return -1
+EndFunc
+
+Local $testArr[] = ["a", "b", "c"]
+$result = FindFirst($testArr, "b")
+If $result <> 1 Then
+    ConsoleWrite("FAIL: FindFirst returned " & $result & " expected 1" & @CRLF)
+    $pass = 0
+EndIf
+
+$result = FindFirst($testArr, "z")
+If $result <> -1 Then
+    ConsoleWrite("FAIL: FindFirst for missing returned " & $result & " expected -1" & @CRLF)
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_func_endfunc" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_func_endfunc" & @CRLF)
+EndIf

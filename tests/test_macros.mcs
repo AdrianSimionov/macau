@@ -1,0 +1,113 @@
+; Test: @macros — @CRLF, @LF, @CR, @TAB, @ScriptDir, @WorkingDir,
+;       @OSVersion, @ScriptVersion, @CPUArch, @ScriptExe,
+;       @Error, @Extended, @NumParams
+$pass = 1
+
+; ─── String macros ───────────────────────────────────────────────────────────
+$len = StringLen(@CRLF)
+If $len <> 2 Then
+    ConsoleWrite("FAIL: @CRLF length expected 2, got " & $len & "\n")
+    $pass = 0
+EndIf
+
+$len = StringLen(@LF)
+If $len <> 1 Then
+    ConsoleWrite("FAIL: @LF length expected 1, got " & $len & "\n")
+    $pass = 0
+EndIf
+
+$len = StringLen(@CR)
+If $len <> 1 Then
+    ConsoleWrite("FAIL: @CR length expected 1, got " & $len & "\n")
+    $pass = 0
+EndIf
+
+$len = StringLen(@TAB)
+If $len <> 1 Then
+    ConsoleWrite("FAIL: @TAB length expected 1, got " & $len & "\n")
+    $pass = 0
+EndIf
+
+; ─── @ScriptDir ──────────────────────────────────────────────────────────────
+If @ScriptDir = "" Then
+    ConsoleWrite("FAIL: @ScriptDir is empty\n")
+    $pass = 0
+EndIf
+
+; ─── @ScriptName ─────────────────────────────────────────────────────────────
+If @ScriptName = "" Then
+    ConsoleWrite("FAIL: @ScriptName is empty\n")
+    $pass = 0
+EndIf
+
+If @ScriptName <> "test_macros.mcs" Then
+    ConsoleWrite("FAIL: @ScriptName expected 'test_macros.mcs', got '" & @ScriptName & "'\n")
+    $pass = 0
+EndIf
+
+; ─── @WorkingDir ─────────────────────────────────────────────────────────────
+If @WorkingDir = "" Then
+    ConsoleWrite("FAIL: @WorkingDir is empty\n")
+    $pass = 0
+EndIf
+
+; ─── @ScriptVersion ──────────────────────────────────────────────────────────
+If @ScriptVersion = "" Then
+    ConsoleWrite("FAIL: @ScriptVersion is empty\n")
+    $pass = 0
+EndIf
+
+If @ScriptVersion <> "1.0" Then
+    ConsoleWrite("FAIL: @ScriptVersion expected '1.0', got '" & @ScriptVersion & "'\n")
+    $pass = 0
+EndIf
+
+; ─── @OSVersion ──────────────────────────────────────────────────────────────
+If @OSVersion = "" Then
+    ConsoleWrite("FAIL: @OSVersion is empty\n")
+    $pass = 0
+EndIf
+
+; ─── @CPUArch ────────────────────────────────────────────────────────────────
+If @CPUArch = "" Then
+    ConsoleWrite("FAIL: @CPUArch is empty\n")
+    $pass = 0
+EndIf
+
+; ─── @ScriptExe ──────────────────────────────────────────────────────────────
+If @ScriptExe = "" Then
+    ConsoleWrite("FAIL: @ScriptExe is empty\n")
+    $pass = 0
+EndIf
+
+; ─── @Error and @Extended ────────────────────────────────────────────────────
+If @Error <> 0 Then
+    ConsoleWrite("FAIL: @Error expected 0, got " & @Error & "\n")
+    $pass = 0
+EndIf
+
+If @Extended <> 0 Then
+    ConsoleWrite("FAIL: @Extended expected 0, got " & @Extended & "\n")
+    $pass = 0
+EndIf
+
+; ─── @NumParams ──────────────────────────────────────────────────────────────
+If @NumParams <> 0 Then
+    ConsoleWrite("FAIL: @NumParams expected 0, got " & @NumParams & "\n")
+    $pass = 0
+EndIf
+
+; ─── Macros in expressions ───────────────────────────────────────────────────
+$result = @CRLF & "hello"
+$len = StringLen($result)
+If $len <> 7 Then
+    ConsoleWrite("FAIL: @CRLF & 'hello' length expected 7, got " & $len & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_macros\n")
+Else
+    ConsoleWrite("FAIL: test_macros\n")
+EndIf

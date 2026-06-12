@@ -1,0 +1,559 @@
+; Test: Math functions — Abs, ACos, ASin, ATan, Cos, Sin, Tan,
+;       Exp, Log, Floor, Ceiling, Round, Int, Sqrt,
+;       BitAND, BitOR, BitXOR, BitNOT, BitShift, BitRotate,
+;       Random, SRandom, Number
+$pass = 1
+
+; ─── Abs ──────────────────────────────────────────────────────────────────────
+$r = Abs(5)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: Abs(5) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Abs(-5)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: Abs(-5) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Abs(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Abs(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Abs(-3.7)
+If $r <> "3.7" Then
+    ConsoleWrite("FAIL: Abs(-3.7) expected 3.7, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── ACos ─────────────────────────────────────────────────────────────────────
+$r = ACos(1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: ACos(1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = ACos(0)
+If $r <> "1.5707963267949" Then
+    ConsoleWrite("FAIL: ACos(0) expected ~1.5708, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Out of range should return 0
+$r = ACos(2)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: ACos(2) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── ASin ─────────────────────────────────────────────────────────────────────
+$r = ASin(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: ASin(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = ASin(1)
+If $r <> "1.5707963267949" Then
+    ConsoleWrite("FAIL: ASin(1) expected ~1.5708, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Out of range should return 0
+$r = ASin(2)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: ASin(2) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── ATan ─────────────────────────────────────────────────────────────────────
+$r = ATan(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: ATan(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = ATan(1)
+If $r <> "0.785398163397448" Then
+    ConsoleWrite("FAIL: ATan(1) expected ~0.7854, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Cos ──────────────────────────────────────────────────────────────────────
+$r = Cos(0)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Cos(0) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Cos(pi) ≈ -1
+$pi = 3.14159265358979
+$r = Cos($pi)
+If $r <> "-1" Then
+    ConsoleWrite("FAIL: Cos(pi) expected -1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Sin ──────────────────────────────────────────────────────────────────────
+$r = Sin(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Sin(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Sin(pi/2) ≈ 1
+$r = Sin(1.5707963267949)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Sin(pi/2) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Tan ──────────────────────────────────────────────────────────────────────
+$r = Tan(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Tan(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Tan(0.785398163397448)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Tan(pi/4) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Exp ──────────────────────────────────────────────────────────────────────
+$r = Exp(0)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Exp(0) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Exp(1)
+If $r <> "2.71828182845905" Then
+    ConsoleWrite("FAIL: Exp(1) expected ~2.7183, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Exp(2)
+If $r <> "7.38905609893065" Then
+    ConsoleWrite("FAIL: Exp(2) expected ~7.389, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Log ──────────────────────────────────────────────────────────────────────
+$r = Log(1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Log(1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Log(2.71828182845905)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Log(e) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Non-positive should return 0
+$r = Log(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Log(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Log(-1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Log(-1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Floor ────────────────────────────────────────────────────────────────────
+$r = Floor(3.7)
+If $r <> 3 Then
+    ConsoleWrite("FAIL: Floor(3.7) expected 3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Floor(-3.7)
+If $r <> -4 Then
+    ConsoleWrite("FAIL: Floor(-3.7) expected -4, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Floor(5)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: Floor(5) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Floor(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Floor(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Ceiling ──────────────────────────────────────────────────────────────────
+$r = Ceiling(3.2)
+If $r <> 4 Then
+    ConsoleWrite("FAIL: Ceiling(3.2) expected 4, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Ceiling(-3.2)
+If $r <> -3 Then
+    ConsoleWrite("FAIL: Ceiling(-3.2) expected -3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Ceiling(5)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: Ceiling(5) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Round ────────────────────────────────────────────────────────────────────
+$r = Round(3.7)
+If $r <> 4 Then
+    ConsoleWrite("FAIL: Round(3.7) expected 4, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Round(3.4)
+If $r <> 3 Then
+    ConsoleWrite("FAIL: Round(3.4) expected 3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Round(3.456, 2)
+If $r <> "3.46" Then
+    ConsoleWrite("FAIL: Round(3.456,2) expected 3.46, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Round(3.454, 2)
+If $r <> "3.45" Then
+    ConsoleWrite("FAIL: Round(3.454,2) expected 3.45, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Negative decimal places: round to tens
+$r = Round(1234, -2)
+If $r <> 1200 Then
+    ConsoleWrite("FAIL: Round(1234,-2) expected 1200, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Round(1256, -2)
+If $r <> 1300 Then
+    ConsoleWrite("FAIL: Round(1256,-2) expected 1300, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Int ──────────────────────────────────────────────────────────────────────
+$r = Int(3.7)
+If $r <> 3 Then
+    ConsoleWrite("FAIL: Int(3.7) expected 3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Int(-3.7)
+If $r <> -3 Then
+    ConsoleWrite("FAIL: Int(-3.7) expected -3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Int(100)
+If $r <> 100 Then
+    ConsoleWrite("FAIL: Int(100) expected 100, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Flag 2 = 64-bit
+$r = Int(1234567890123, 2)
+If $r <> 1234567890123 Then
+    ConsoleWrite("FAIL: Int(large, 64bit) expected 1234567890123, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Sqrt ─────────────────────────────────────────────────────────────────────
+$r = Sqrt(0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Sqrt(0) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Sqrt(1)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Sqrt(1) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Sqrt(4)
+If $r <> 2 Then
+    ConsoleWrite("FAIL: Sqrt(4) expected 2, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Sqrt(9)
+If $r <> 3 Then
+    ConsoleWrite("FAIL: Sqrt(9) expected 3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Sqrt(2)
+If $r <> "1.4142135623731" Then
+    ConsoleWrite("FAIL: Sqrt(2) expected ~1.4142, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Negative should return 0
+$r = Sqrt(-1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Sqrt(-1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitAND ───────────────────────────────────────────────────────────────────
+; Note: lexer doesn't support 0x hex literals, use decimal equivalents
+; 0xFF=255, 0x0F=15, 0xF0=240
+$r = BitAND(255, 15)
+If $r <> 15 Then
+    ConsoleWrite("FAIL: BitAND(255, 15) expected 15, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitAND(12, 10)
+If $r <> 8 Then
+    ConsoleWrite("FAIL: BitAND(12, 10) expected 8, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Three args
+$r = BitAND(255, 255, 15)
+If $r <> 15 Then
+    ConsoleWrite("FAIL: BitAND(255, 255, 15) expected 15, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitOR ────────────────────────────────────────────────────────────────────
+$r = BitOR(240, 15)
+If $r <> 255 Then
+    ConsoleWrite("FAIL: BitOR(240, 15) expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitOR(12, 10)
+If $r <> 14 Then
+    ConsoleWrite("FAIL: BitOR(12, 10) expected 14, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitXOR ───────────────────────────────────────────────────────────────────
+$r = BitXOR(255, 15)
+If $r <> 240 Then
+    ConsoleWrite("FAIL: BitXOR(255, 15) expected 240, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitXOR(12, 10)
+If $r <> 6 Then
+    ConsoleWrite("FAIL: BitXOR(12, 10) expected 6, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; XOR with self = 0
+$r = BitXOR(42, 42)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: BitXOR(42, 42) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitNOT ───────────────────────────────────────────────────────────────────
+$r = BitNOT(0)
+If $r <> -1 Then
+    ConsoleWrite("FAIL: BitNOT(0) expected -1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitNOT(-1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: BitNOT(-1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitNOT(1)
+If $r <> -2 Then
+    ConsoleWrite("FAIL: BitNOT(1) expected -2, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitShift ─────────────────────────────────────────────────────────────────
+; Right shift (positive)
+$r = BitShift(8, 1)
+If $r <> 4 Then
+    ConsoleWrite("FAIL: BitShift(8, 1) expected 4, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitShift(256, 4)
+If $r <> 16 Then
+    ConsoleWrite("FAIL: BitShift(256, 4) expected 16, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Left shift (negative)
+$r = BitShift(1, -1)
+If $r <> 2 Then
+    ConsoleWrite("FAIL: BitShift(1, -1) expected 2, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = BitShift(1, -8)
+If $r <> 256 Then
+    ConsoleWrite("FAIL: BitShift(1, -8) expected 256, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Zero shift
+$r = BitShift(42, 0)
+If $r <> 42 Then
+    ConsoleWrite("FAIL: BitShift(42, 0) expected 42, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── BitRotate ────────────────────────────────────────────────────────────────
+; 16-bit rotate left
+$r = BitRotate(1, 1, "W")
+If $r <> 2 Then
+    ConsoleWrite("FAIL: BitRotate(1, 1, W) expected 2, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; 8-bit rotate
+$r = BitRotate(128, 1, "B")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: BitRotate(128, 1, B) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; 16-bit rotate right (negative shift)
+$r = BitRotate(2, -1, "W")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: BitRotate(2, -1, W) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; 32-bit rotate
+$r = BitRotate(1, 1, "D")
+If $r <> 2 Then
+    ConsoleWrite("FAIL: BitRotate(1, 1, D) expected 2, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Random ───────────────────────────────────────────────────────────────────
+; Test random with seed for reproducibility
+SRandom(42)
+
+; Integer random in range
+$r = Random(1, 10, 1)
+If $r < 1 Then
+    ConsoleWrite("FAIL: Random(1,10,1) expected >= 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+If $r > 10 Then
+    ConsoleWrite("FAIL: Random(1,10,1) expected <= 10, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Float random default (0 to 1)
+$r = Random()
+If $r < 0 Then
+    ConsoleWrite("FAIL: Random() expected >= 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+If $r > 1 Then
+    ConsoleWrite("FAIL: Random() expected <= 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Random with one arg (max)
+$r = Random(100)
+If $r < 0 Then
+    ConsoleWrite("FAIL: Random(100) expected >= 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+If $r > 100 Then
+    ConsoleWrite("FAIL: Random(100) expected <= 100, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Number ───────────────────────────────────────────────────────────────────
+$r = Number("123")
+If $r <> 123 Then
+    ConsoleWrite("FAIL: Number('123') expected 123, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Number("0xFF")
+If $r <> 255 Then
+    ConsoleWrite("FAIL: Number('0xFF') expected 255, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Number("1.5e2")
+If $r <> 150 Then
+    ConsoleWrite("FAIL: Number('1.5e2') expected 150, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = Number("3.14")
+If $r <> "3.14" Then
+    ConsoleWrite("FAIL: Number('3.14') expected 3.14, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Number with flag 3 (double)
+$r = Number("42.5", 3)
+If $r <> "42.5" Then
+    ConsoleWrite("FAIL: Number('42.5', 3) expected 42.5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Number with flag 1 (32-bit)
+$r = Number("100.7", 1)
+If $r <> 100 Then
+    ConsoleWrite("FAIL: Number('100.7', 1) expected 100, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Type coercion tests ──────────────────────────────────────────────────────
+; String argument should be treated as 0
+$r = Abs("hello")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Abs('hello') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; Variable-based tests
+$x = -7
+$r = Abs($x)
+If $r <> 7 Then
+    ConsoleWrite("FAIL: Abs($x=-7) expected 7, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$x = 16
+$r = Sqrt($x)
+If $r <> 4 Then
+    ConsoleWrite("FAIL: Sqrt($x=16) expected 4, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ───────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_math_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_math_funcs\n")
+EndIf

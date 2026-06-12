@@ -1,0 +1,6 @@
+*.o
+macau
+.DS_Store
+*.dSYM
+.mimocode/
+.omo/

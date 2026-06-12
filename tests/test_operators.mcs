@@ -1,0 +1,149 @@
+; Test: Operators — arithmetic, string concat, comparison, logical, precedence, ternary
+$pass = 1
+
+; --- Arithmetic: + - * / ---
+$r = 10 + 5
+If $r <> 15 Then
+    ConsoleWrite("FAIL: 10+5 expected 15, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = 10 - 3
+If $r <> 7 Then
+    ConsoleWrite("FAIL: 10-3 expected 7, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = 6 * 7
+If $r <> 42 Then
+    ConsoleWrite("FAIL: 6*7 expected 42, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = 20 / 4
+If $r <> 5 Then
+    ConsoleWrite("FAIL: 20/4 expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Mod ---
+$r = 10 Mod 3
+If $r <> 1 Then
+    ConsoleWrite("FAIL: 10 Mod 3 expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Power ^ ---
+$r = 2 ^ 3
+If $r <> 8 Then
+    ConsoleWrite("FAIL: 2^3 expected 8, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- String concatenation & ---
+$r = "hello" & " " & "world"
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: concat expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; --- Comparison: = (case-insensitive) ---
+If ("Hello" = "hello") <> 1 Then
+    ConsoleWrite("FAIL: case-insensitive = should match\n")
+    $pass = 0
+EndIf
+
+; --- Comparison: == (exact) ---
+If ("Hello" == "Hello") <> 1 Then
+    ConsoleWrite("FAIL: exact == should match\n")
+    $pass = 0
+EndIf
+If ("Hello" == "hello") <> 0 Then
+    ConsoleWrite("FAIL: exact == should not match different case\n")
+    $pass = 0
+EndIf
+
+; --- Comparison: <> ---
+If (5 <> 3) <> 1 Then
+    ConsoleWrite("FAIL: 5<>3 should be true\n")
+    $pass = 0
+EndIf
+
+; --- Comparison: < > <= >= ---
+If (3 < 5) <> 1 Then
+    ConsoleWrite("FAIL: 3<5 should be true\n")
+    $pass = 0
+EndIf
+If (5 > 3) <> 1 Then
+    ConsoleWrite("FAIL: 5>3 should be true\n")
+    $pass = 0
+EndIf
+If (5 <= 5) <> 1 Then
+    ConsoleWrite("FAIL: 5<=5 should be true\n")
+    $pass = 0
+EndIf
+If (5 >= 5) <> 1 Then
+    ConsoleWrite("FAIL: 5>=5 should be true\n")
+    $pass = 0
+EndIf
+
+; --- Logical: And Or Not ---
+If (1 And 1) <> 1 Then
+    ConsoleWrite("FAIL: 1 And 1 should be 1\n")
+    $pass = 0
+EndIf
+If (1 And 0) <> 0 Then
+    ConsoleWrite("FAIL: 1 And 0 should be 0\n")
+    $pass = 0
+EndIf
+If (0 Or 1) <> 1 Then
+    ConsoleWrite("FAIL: 0 Or 1 should be 1\n")
+    $pass = 0
+EndIf
+If (0 Or 0) <> 0 Then
+    ConsoleWrite("FAIL: 0 Or 0 should be 0\n")
+    $pass = 0
+EndIf
+If (Not 0) <> 1 Then
+    ConsoleWrite("FAIL: Not 0 should be 1\n")
+    $pass = 0
+EndIf
+If (Not 1) <> 0 Then
+    ConsoleWrite("FAIL: Not 1 should be 0\n")
+    $pass = 0
+EndIf
+
+; --- Precedence: 2 + 3 * 4 = 14 ---
+$r = 2 + 3 * 4
+If $r <> 14 Then
+    ConsoleWrite("FAIL: 2+3*4 expected 14, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Precedence with parens: (2 + 3) * 4 = 20 ---
+$r = (2 + 3) * 4
+If $r <> 20 Then
+    ConsoleWrite("FAIL: (2+3)*4 expected 20, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Ternary ---
+$x = 10
+$r = ($x > 0) ? "pos" : "neg"
+If $r <> "pos" Then
+    ConsoleWrite("FAIL: ternary expected 'pos', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$x = -1
+$r = ($x > 0) ? "pos" : "neg"
+If $r <> "neg" Then
+    ConsoleWrite("FAIL: ternary expected 'neg', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_operators\n")
+Else
+    ConsoleWrite("FAIL: test_operators\n")
+EndIf

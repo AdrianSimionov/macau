@@ -1,0 +1,35 @@
+; Test: While...WEnd condition-based loop
+$pass = 1
+
+; --- Basic While loop ---
+$x = 0
+$sum = 0
+While $x < 5
+    $x = $x + 1
+    $sum = $sum + $x
+WEnd
+If $sum <> 15 Then
+    ConsoleWrite("FAIL: While sum expected 15, got " & $sum & "\n")
+    $pass = 0
+EndIf
+If $x <> 5 Then
+    ConsoleWrite("FAIL: While x expected 5, got " & $x & "\n")
+    $pass = 0
+EndIf
+
+; --- While that never executes ---
+$x = 10
+$count = 0
+While $x < 5
+    $count = $count + 1
+WEnd
+If $count <> 0 Then
+    ConsoleWrite("FAIL: While never-exec expected 0 iterations, got " & $count & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_while_loop\n")
+Else
+    ConsoleWrite("FAIL: test_while_loop\n")
+EndIf

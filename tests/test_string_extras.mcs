@@ -1,0 +1,65 @@
+; Test: Extra string functions — StringIsXDigit, StringStripCR
+$pass = 1
+
+; ─── StringIsXDigit ──────────────────────────────────────────────────────────
+$r = StringIsXDigit("0123456789ABCDEF")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsXDigit('0123456789ABCDEF') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("0123456789abcdef")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsXDigit('0123456789abcdef') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("xyz")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsXDigit('xyz') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsXDigit('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("DEADBEEF")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsXDigit('DEADBEEF') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("123G")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringIsXDigit('123G') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringIsXDigit("a")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringIsXDigit('a') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringStripCR ───────────────────────────────────────────────────────────
+$r = StringStripCR("NoCR")
+If $r <> "NoCR" Then
+    ConsoleWrite("FAIL: StringStripCR('NoCR') expected 'NoCR', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringStripCR("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringStripCR('') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_string_extras\n")
+Else
+    ConsoleWrite("FAIL: test_string_extras\n")
+EndIf

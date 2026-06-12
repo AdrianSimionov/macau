@@ -1,0 +1,66 @@
+; Test: Expression evaluator — parentheses, nested, boolean
+$pass = 1
+
+; --- Parenthesized expression ---
+$r = (2 + 3) * 4
+If $r <> 20 Then
+    ConsoleWrite("FAIL: (2+3)*4 expected 20, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Nested parentheses ---
+$r = ((1 + 2) * (3 + 4))
+If $r <> 21 Then
+    ConsoleWrite("FAIL: ((1+2)*(3+4)) expected 21, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Deep nesting ---
+$r = ((2 + 3) * (4 - 1)) + 1
+If $r <> 16 Then
+    ConsoleWrite("FAIL: ((2+3)*(4-1))+1 expected 16, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- String concatenation in expression ---
+$r = "hello" & " " & "world"
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: string concat expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; --- Boolean: 1 And 0 = 0 ---
+$r = 1 And 0
+If $r <> 0 Then
+    ConsoleWrite("FAIL: 1 And 0 expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Boolean: 1 Or 0 = 1 ---
+$r = 1 Or 0
+If $r <> 1 Then
+    ConsoleWrite("FAIL: 1 Or 0 expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Boolean: Not 0 = 1 ---
+$r = Not 0
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Not 0 expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; --- Mixed: comparison result in boolean ---
+$a = 5
+$b = 3
+$r = ($a > $b) And ($b > 0)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: mixed boolean expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_expressions\n")
+Else
+    ConsoleWrite("FAIL: test_expressions\n")
+EndIf

@@ -1,0 +1,49 @@
+; Test: #cs/#ce block comments
+$pass = 1
+
+; --- Basic block comment ---
+#cs
+This should be completely ignored
+$broken = 999
+ConsoleWrite("FAIL: This should never execute\n")
+#ce
+
+; Verify code after block comment works
+$x = 42
+If $x <> 42 Then
+    ConsoleWrite("FAIL: Code after #cs/#ce broken\n")
+    $pass = 0
+EndIf
+
+; --- Nested block comments ---
+#cs
+Outer block comment
+#cs
+Inner block comment
+#ce
+Still in outer comment
+#ce
+
+$y = 100
+If $y <> 100 Then
+    ConsoleWrite("FAIL: Nested block comments broke code\n")
+    $pass = 0
+EndIf
+
+; --- Block comment with #comments-start/#comments-end ---
+#comments-start
+This uses the long form
+$broken2 = 999
+#comments-end
+
+$z = 7
+If $z <> 7 Then
+    ConsoleWrite("FAIL: #comments-start/#comments-end broken\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_block_comments\n")
+Else
+    ConsoleWrite("FAIL: test_block_comments\n")
+EndIf

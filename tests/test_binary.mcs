@@ -1,0 +1,87 @@
+; Test Binary type and functions
+$pass = 1
+
+; Test Binary() - convert string to hex
+$bin = Binary("ABC")
+If $bin <> "0x414243" Then
+    ConsoleWrite("FAIL: Binary('ABC') = '" & $bin & "' expected '0x414243'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryToString() - convert hex to string
+$str = BinaryToString("0x48656C6C6F")
+If $str <> "Hello" Then
+    ConsoleWrite("FAIL: BinaryToString('0x48656C6C6F') = '" & $str & "' expected 'Hello'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test round-trip
+$original = "Hello World"
+$bin = Binary($original)
+$back = BinaryToString($bin)
+If $back <> $original Then
+    ConsoleWrite("FAIL: Round-trip failed: '" & $back & "' expected '" & $original & "'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryLen()
+$len = BinaryLen("0xAABBCC")
+If $len <> "3" Then
+    ConsoleWrite("FAIL: BinaryLen('0xAABBCC') = " & $len & " expected 3" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryMid()
+$mid = BinaryMid("0x1122334455", 2, 3)
+If $mid <> "0x223344" Then
+    ConsoleWrite("FAIL: BinaryMid('0x1122334455', 2, 3) = '" & $mid & "' expected '0x223344'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryCompare() - equal
+$cmp = BinaryCompare("0xAABB", "0xAABB")
+If $cmp <> "0" Then
+    ConsoleWrite("FAIL: BinaryCompare equal = " & $cmp & " expected 0" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryCompare() - less/greater
+$cmp = BinaryCompare("0x01", "0x02")
+If $cmp <> "-1" Then
+    ConsoleWrite("FAIL: BinaryCompare 0x01 vs 0x02 = " & $cmp & " expected -1" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryAnd()
+$result = BinaryAnd("0xFF00", "0x0FF0")
+If $result <> "0x0F00" Then
+    ConsoleWrite("FAIL: BinaryAnd = '" & $result & "' expected '0x0F00'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryOr()
+$result = BinaryOr("0xFF00", "0x00FF")
+If $result <> "0xFFFF" Then
+    ConsoleWrite("FAIL: BinaryOr = '" & $result & "' expected '0xFFFF'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryXOR()
+$result = BinaryXOR("0xFF00", "0xFFFF")
+If $result <> "0x00FF" Then
+    ConsoleWrite("FAIL: BinaryXOR = '" & $result & "' expected '0x00FF'" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test BinaryNOT()
+$result = BinaryNot("0xFF")
+If $result <> "0x00" Then
+    ConsoleWrite("FAIL: BinaryNot = '" & $result & "' expected '0x00'" & @CRLF)
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_binary" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_binary" & @CRLF)
+EndIf

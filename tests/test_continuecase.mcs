@@ -1,0 +1,47 @@
+; Test: ContinueCase (fall-through in Select/Switch)
+$pass = 1
+
+; --- ContinueCase in Switch ---
+$val = 1
+$str = ""
+Switch $val
+    Case 1
+        $str = $str & "one,"
+        ContinueCase
+    Case 2
+        $str = $str & "two,"
+        ContinueCase
+    Case 3
+        $str = $str & "three,"
+    Case Else
+        $str = $str & "other,"
+EndSwitch
+
+If $str <> "one,two,three," Then
+    ConsoleWrite("FAIL: Switch ContinueCase expected 'one,two,three,', got '" & $str & "'\n")
+    $pass = 0
+EndIf
+
+; --- ContinueCase in Select ---
+$x = 1
+$str2 = ""
+Select
+    Case $x = 1
+        $str2 = $str2 & "first,"
+        ContinueCase
+    Case $x = 2
+        $str2 = $str2 & "second,"
+    Case Else
+        $str2 = $str2 & "other,"
+EndSelect
+
+If $str2 <> "first,second," Then
+    ConsoleWrite("FAIL: Select ContinueCase expected 'first,second,', got '" & $str2 & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_continuecase\n")
+Else
+    ConsoleWrite("FAIL: test_continuecase\n")
+EndIf

@@ -1,0 +1,48 @@
+; Test: For...To...Step...Next loops
+$pass = 1
+
+; --- Basic For counting 1 to 5 ---
+$sum = 0
+For $i = 1 To 5
+    $sum = $sum + $i
+Next
+If $sum <> 15 Then
+    ConsoleWrite("FAIL: For 1 To 5 sum expected 15, got " & $sum & "\n")
+    $pass = 0
+EndIf
+
+; --- For with Step -2 ---
+$str = ""
+For $i = 10 To 0 Step -2
+    $str = $str & $i & ","
+Next
+If $str <> "10,8,6,4,2,0," Then
+    ConsoleWrite("FAIL: For Step -2 expected '10,8,6,4,2,0,', got '" & $str & "'\n")
+    $pass = 0
+EndIf
+
+; --- For with zero iterations (start > stop, positive step) ---
+$count = 0
+For $i = 10 To 1
+    $count = $count + 1
+Next
+If $count <> 0 Then
+    ConsoleWrite("FAIL: For 10 To 1 expected 0 iterations, got " & $count & "\n")
+    $pass = 0
+EndIf
+
+; --- For with Step 2 ---
+$sum = 0
+For $i = 0 To 10 Step 2
+    $sum = $sum + $i
+Next
+If $sum <> 30 Then
+    ConsoleWrite("FAIL: For 0 To 10 Step 2 expected 30, got " & $sum & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_for_loop\n")
+Else
+    ConsoleWrite("FAIL: test_for_loop\n")
+EndIf

@@ -1,0 +1,75 @@
+; Test: Variables — scalar, string, case insensitivity, compound assignment
+$pass = 1
+
+; --- Scalar assignment ---
+$x = 10
+If $x <> 10 Then
+    ConsoleWrite("FAIL: scalar assignment - expected 10, got " & $x & "\n")
+    $pass = 0
+EndIf
+
+; --- String assignment ---
+$s = "hello"
+If $s <> "hello" Then
+    ConsoleWrite("FAIL: string assignment - expected hello, got " & $s & "\n")
+    $pass = 0
+EndIf
+
+; --- Case insensitivity ---
+$MyVar = 42
+If $myvar <> 42 Then
+    ConsoleWrite("FAIL: case insensitivity - $myvar expected 42, got " & $myvar & "\n")
+    $pass = 0
+EndIf
+
+; --- Variable in expression ---
+$a = 3
+$b = 4
+$c = $a + $b
+If $c <> 7 Then
+    ConsoleWrite("FAIL: variable in expression - expected 7, got " & $c & "\n")
+    $pass = 0
+EndIf
+
+; --- Compound assignment += ---
+$v = 10
+$v += 5
+If $v <> 15 Then
+    ConsoleWrite("FAIL: += expected 15, got " & $v & "\n")
+    $pass = 0
+EndIf
+
+; --- Compound assignment -= ---
+$v -= 3
+If $v <> 12 Then
+    ConsoleWrite("FAIL: -= expected 12, got " & $v & "\n")
+    $pass = 0
+EndIf
+
+; --- Compound assignment *= ---
+$v *= 2
+If $v <> 24 Then
+    ConsoleWrite("FAIL: *= expected 24, got " & $v & "\n")
+    $pass = 0
+EndIf
+
+; --- Compound assignment /= ---
+$v /= 4
+If $v <> 6 Then
+    ConsoleWrite("FAIL: /= expected 6, got " & $v & "\n")
+    $pass = 0
+EndIf
+
+; --- Compound assignment &= ---
+$s2 = "hello"
+$s2 &= " world"
+If $s2 <> "hello world" Then
+    ConsoleWrite("FAIL: &= expected 'hello world', got '" & $s2 & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_variables\n")
+Else
+    ConsoleWrite("FAIL: test_variables\n")
+EndIf

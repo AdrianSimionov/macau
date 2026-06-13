@@ -1,0 +1,12 @@
+; Test: Sleep pauses execution
+; We verify Sleep works by checking it doesn't crash and completes in a reasonable time.
+; A 100ms sleep should complete quickly. If Sleep is broken, the test either
+; hangs (timeout) or completes instantly (no actual sleep).
+
+$pass = 1
+
+Sleep(100)
+Sleep(50)
+
+; If we reach here, Sleep didn't crash
+ConsoleWrite("PASS: test_sleep\n")

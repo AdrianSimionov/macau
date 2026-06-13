@@ -1,0 +1,3 @@
+; Helper file with include-once guard
+#include-once
+$include_once_counter = $include_once_counter + 1

@@ -1,0 +1,177 @@
+; Test: Local/Global/Static/Const/Enum/ReDim/InlineArr/2D arrays
+$pass = 1
+
+; --- Local scope (single) ---
+Local $lx = 5
+If $lx <> 5 Then
+    ConsoleWrite("FAIL: Local single expected 5, got " & $lx & "\n")
+    $pass = 0
+EndIf
+
+; --- Global scope (single) ---
+Global $gx = 10
+If $gx <> 10 Then
+    ConsoleWrite("FAIL: Global single expected 10, got " & $gx & "\n")
+    $pass = 0
+EndIf
+
+; --- Static scope (single) ---
+Static $sx = 15
+If $sx <> 15 Then
+    ConsoleWrite("FAIL: Static single expected 15, got " & $sx & "\n")
+    $pass = 0
+EndIf
+
+; --- Multi-declaration ---
+Local $ma = 1, $mb = 2, $mc = 3
+If $ma <> 1 Then
+    ConsoleWrite("FAIL: multi-decl $ma expected 1, got " & $ma & "\n")
+    $pass = 0
+EndIf
+If $mb <> 2 Then
+    ConsoleWrite("FAIL: multi-decl $mb expected 2, got " & $mb & "\n")
+    $pass = 0
+EndIf
+If $mc <> 3 Then
+    ConsoleWrite("FAIL: multi-decl $mc expected 3, got " & $mc & "\n")
+    $pass = 0
+EndIf
+
+; --- Const (single) ---
+Const $PI = 3
+If $PI <> 3 Then
+    ConsoleWrite("FAIL: Const expected 3, got " & $PI & "\n")
+    $pass = 0
+EndIf
+
+; --- Const multi-declaration ---
+Const $CA = 10, $CB = 20
+If $CA <> 10 Then
+    ConsoleWrite("FAIL: Const multi $CA expected 10, got " & $CA & "\n")
+    $pass = 0
+EndIf
+If $CB <> 20 Then
+    ConsoleWrite("FAIL: Const multi $CB expected 20, got " & $CB & "\n")
+    $pass = 0
+EndIf
+
+; --- Enum (additive, default start 0) ---
+Enum $eA, $eB, $eC
+If $eA <> 0 Then
+    ConsoleWrite("FAIL: Enum $eA expected 0, got " & $eA & "\n")
+    $pass = 0
+EndIf
+If $eB <> 1 Then
+    ConsoleWrite("FAIL: Enum $eB expected 1, got " & $eB & "\n")
+    $pass = 0
+EndIf
+If $eC <> 2 Then
+    ConsoleWrite("FAIL: Enum $eC expected 2, got " & $eC & "\n")
+    $pass = 0
+EndIf
+
+; --- Enum with explicit start ---
+Enum $eD = 10, $eE, $eF
+If $eD <> 10 Then
+    ConsoleWrite("FAIL: Enum start $eD expected 10, got " & $eD & "\n")
+    $pass = 0
+EndIf
+If $eE <> 11 Then
+    ConsoleWrite("FAIL: Enum start $eE expected 11, got " & $eE & "\n")
+    $pass = 0
+EndIf
+If $eF <> 12 Then
+    ConsoleWrite("FAIL: Enum start $eF expected 12, got " & $eF & "\n")
+    $pass = 0
+EndIf
+
+; --- Enum Step ---
+Enum Step 3 $eS0, $eS3, $eS6
+If $eS0 <> 0 Then
+    ConsoleWrite("FAIL: Enum Step $eS0 expected 0, got " & $eS0 & "\n")
+    $pass = 0
+EndIf
+If $eS3 <> 3 Then
+    ConsoleWrite("FAIL: Enum Step $eS3 expected 3, got " & $eS3 & "\n")
+    $pass = 0
+EndIf
+If $eS6 <> 6 Then
+    ConsoleWrite("FAIL: Enum Step $eS6 expected 6, got " & $eS6 & "\n")
+    $pass = 0
+EndIf
+
+; --- Enum Step * (multiplicative) ---
+Enum Step *2 $eM1, $eM2, $eM4
+If $eM1 <> 1 Then
+    ConsoleWrite("FAIL: Enum Step * $eM1 expected 1, got " & $eM1 & "\n")
+    $pass = 0
+EndIf
+If $eM2 <> 2 Then
+    ConsoleWrite("FAIL: Enum Step * $eM2 expected 2, got " & $eM2 & "\n")
+    $pass = 0
+EndIf
+If $eM4 <> 4 Then
+    ConsoleWrite("FAIL: Enum Step * $eM4 expected 4, got " & $eM4 & "\n")
+    $pass = 0
+EndIf
+
+; --- Inline array initialization ---
+$arr = [10, 20, 30]
+If $arr[0] <> 10 Then
+    ConsoleWrite("FAIL: inline array [0] expected 10, got " & $arr[0] & "\n")
+    $pass = 0
+EndIf
+If $arr[1] <> 20 Then
+    ConsoleWrite("FAIL: inline array [1] expected 20, got " & $arr[1] & "\n")
+    $pass = 0
+EndIf
+If $arr[2] <> 30 Then
+    ConsoleWrite("FAIL: inline array [2] expected 30, got " & $arr[2] & "\n")
+    $pass = 0
+EndIf
+
+; --- ReDim (resize preserving elements) ---
+Dim $rd[3]
+$rd[0] = "a"
+$rd[1] = "b"
+$rd[2] = "c"
+ReDim $rd[5]
+If $rd[0] <> "a" Then
+    ConsoleWrite("FAIL: ReDim preserve [0] expected 'a', got '" & $rd[0] & "'\n")
+    $pass = 0
+EndIf
+If $rd[1] <> "b" Then
+    ConsoleWrite("FAIL: ReDim preserve [1] expected 'b', got '" & $rd[1] & "'\n")
+    $pass = 0
+EndIf
+If $rd[2] <> "c" Then
+    ConsoleWrite("FAIL: ReDim preserve [2] expected 'c', got '" & $rd[2] & "'\n")
+    $pass = 0
+EndIf
+
+; --- 2D array ---
+Dim $mat[2][3]
+$mat[0][0] = "a"
+$mat[0][1] = "b"
+$mat[0][2] = "c"
+$mat[1][0] = "d"
+$mat[1][1] = "e"
+$mat[1][2] = "f"
+If $mat[0][0] <> "a" Then
+    ConsoleWrite("FAIL: 2D [0][0] expected 'a', got '" & $mat[0][0] & "'\n")
+    $pass = 0
+EndIf
+If $mat[0][1] <> "b" Then
+    ConsoleWrite("FAIL: 2D [0][1] expected 'b', got '" & $mat[0][1] & "'\n")
+    $pass = 0
+EndIf
+If $mat[1][2] <> "f" Then
+    ConsoleWrite("FAIL: 2D [1][2] expected 'f', got '" & $mat[1][2] & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_scope_decls\n")
+Else
+    ConsoleWrite("FAIL: test_scope_decls\n")
+EndIf

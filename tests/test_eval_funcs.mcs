@@ -1,0 +1,135 @@
+; Test: UBound, IsDeclared, Eval, Assign, Execute, Call, SetError, SetExtended
+$pass = 1
+
+; ─── UBound ──────────────────────────────────────────────────────────────────
+Dim $arr[5]
+$arr[0] = "a"
+$arr[1] = "b"
+$arr[2] = "c"
+$arr[3] = "d"
+$arr[4] = "e"
+
+$r = UBound($arr)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: UBound($arr) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; UBound with dimension parameter
+$r = UBound($arr, 1)
+If $r <> 5 Then
+    ConsoleWrite("FAIL: UBound($arr, 1) expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; UBound on non-array
+$str = "hello"
+$r = UBound($str)
+If $r <> -1 Then
+    ConsoleWrite("FAIL: UBound($str) expected -1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── IsDeclared ──────────────────────────────────────────────────────────────
+$myvar = 42
+$r = IsDeclared("myvar")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: IsDeclared('myvar') expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = IsDeclared("nonexistent_var_xyz")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: IsDeclared('nonexistent_var_xyz') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Eval ────────────────────────────────────────────────────────────────────
+$testval = "hello_world"
+$r = Eval("testval")
+If $r <> "hello_world" Then
+    ConsoleWrite("FAIL: Eval('testval') expected 'hello_world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Eval with non-existent variable
+$r = Eval("no_such_var_abc")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: Eval('no_such_var_abc') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Assign ──────────────────────────────────────────────────────────────────
+Assign("assigned_var", "test_value")
+$r = Eval("assigned_var")
+If $r <> "test_value" Then
+    ConsoleWrite("FAIL: Assign then Eval expected 'test_value', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Assign returns 1 on success
+$r = Assign("another_var", 99)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: Assign expected return 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Execute ─────────────────────────────────────────────────────────────────
+$r = Execute("1 + 2")
+If $r <> 3 Then
+    ConsoleWrite("FAIL: Execute('1 + 2') expected 3, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$x = 10
+$r = Execute("$x * 2")
+If $r <> 20 Then
+    ConsoleWrite("FAIL: Execute('$x * 2') expected 20, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── SetError / @Error ──────────────────────────────────────────────────────
+SetError(42)
+If @Error <> 42 Then
+    ConsoleWrite("FAIL: @Error expected 42 after SetError(42), got " & @Error & "\n")
+    $pass = 0
+EndIf
+
+SetError(0)
+If @Error <> 0 Then
+    ConsoleWrite("FAIL: @Error expected 0 after SetError(0), got " & @Error & "\n")
+    $pass = 0
+EndIf
+
+; ─── SetExtended / @Extended ─────────────────────────────────────────────────
+SetExtended(99)
+If @Extended <> 99 Then
+    ConsoleWrite("FAIL: @Extended expected 99 after SetExtended(99), got " & @Extended & "\n")
+    $pass = 0
+EndIf
+
+SetExtended(0)
+If @Extended <> 0 Then
+    ConsoleWrite("FAIL: @Extended expected 0 after SetExtended(0), got " & @Extended & "\n")
+    $pass = 0
+EndIf
+
+; ─── Call ────────────────────────────────────────────────────────────────────
+$r = Call("Chr", 65)
+If $r <> "A" Then
+    ConsoleWrite("FAIL: Call('Chr', 65) expected 'A', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = Call("StringLen", "hello")
+If $r <> 5 Then
+    ConsoleWrite("FAIL: Call('StringLen', 'hello') expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_eval_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_eval_funcs\n")
+EndIf

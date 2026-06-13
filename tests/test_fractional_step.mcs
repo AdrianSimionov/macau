@@ -1,0 +1,28 @@
+; Test: Fractional Step in For loops
+$pass = 1
+
+; --- Basic fractional step ---
+$str = ""
+For $i = 0 To 1 Step 0.1
+    $str = $str & $i & ","
+Next
+If $str <> "0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1," Then
+    ConsoleWrite("FAIL: For Step 0.1 expected '0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,', got '" & $str & "'\n")
+    $pass = 0
+EndIf
+
+; --- Negative fractional step ---
+$str2 = ""
+For $i = 1 To 0 Step -0.25
+    $str2 = $str2 & $i & ","
+Next
+If $str2 <> "1,0.75,0.5,0.25,0," Then
+    ConsoleWrite("FAIL: For Step -0.25 expected '1,0.75,0.5,0.25,0,', got '" & $str2 & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_fractional_step\n")
+Else
+    ConsoleWrite("FAIL: test_fractional_step\n")
+EndIf

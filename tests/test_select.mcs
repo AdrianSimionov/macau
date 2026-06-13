@@ -1,0 +1,56 @@
+; Test: Select/Case/Case Else/EndSelect
+$pass = 1
+
+; --- Select matching first case ---
+$x = 1
+$result = ""
+Select
+    Case $x = 1
+        $result = "one"
+    Case $x = 2
+        $result = "two"
+    Case Else
+        $result = "other"
+EndSelect
+If $result <> "one" Then
+    ConsoleWrite("FAIL: Select first case expected 'one', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Select matching middle case ---
+$x = 2
+$result = ""
+Select
+    Case $x = 1
+        $result = "one"
+    Case $x = 2
+        $result = "two"
+    Case Else
+        $result = "other"
+EndSelect
+If $result <> "two" Then
+    ConsoleWrite("FAIL: Select middle case expected 'two', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Select Case Else ---
+$x = 99
+$result = ""
+Select
+    Case $x = 1
+        $result = "one"
+    Case $x = 2
+        $result = "two"
+    Case Else
+        $result = "other"
+EndSelect
+If $result <> "other" Then
+    ConsoleWrite("FAIL: Select Case Else expected 'other', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_select\n")
+Else
+    ConsoleWrite("FAIL: test_select\n")
+EndIf

@@ -1,0 +1,38 @@
+; Test: Clipboard functions
+$pass = 1
+
+; Save original clipboard content
+$orig = ClipGet()
+
+; ClipPut + ClipGet round-trip
+ClipPut("Hello Clipboard")
+$r = ClipGet()
+If $r <> "Hello Clipboard" Then
+    ConsoleWrite("FAIL: ClipPut/ClipGet expected 'Hello Clipboard', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ClipPut empty string
+ClipPut("")
+$r = ClipGet()
+If $r <> "" Then
+    ConsoleWrite("FAIL: ClipPut('')/ClipGet expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ClipPut with special characters
+ClipPut("Line1\nLine2")
+$r = ClipGet()
+If $r <> "Line1\nLine2" Then
+    ConsoleWrite("FAIL: ClipPut special chars, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; Restore original clipboard
+ClipPut($orig)
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_clipboard\n")
+Else
+    ConsoleWrite("FAIL: test_clipboard\n")
+EndIf

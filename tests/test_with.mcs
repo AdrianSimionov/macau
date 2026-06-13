@@ -1,0 +1,28 @@
+; Test With...EndWith
+$pass = 1
+
+; Test With block using Map
+Local $mPoint[]
+$mPoint["x"] = 10
+$mPoint["y"] = 20
+
+With $mPoint
+    .x = 100
+    .y = 200
+EndWith
+
+If $mPoint["x"] <> "100" Then
+    ConsoleWrite("FAIL: With .x assignment, got " & $mPoint["x"] & " expected 100" & @CRLF)
+    $pass = 0
+EndIf
+
+If $mPoint["y"] <> "200" Then
+    ConsoleWrite("FAIL: With .y assignment, got " & $mPoint["y"] & " expected 200" & @CRLF)
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_with" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_with" & @CRLF)
+EndIf

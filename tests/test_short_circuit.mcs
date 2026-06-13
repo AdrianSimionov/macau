@@ -1,0 +1,75 @@
+; Test: Short-circuit And/Or evaluation
+; The evaluator uses short-circuit: if left determines result, right is not evaluated
+$pass = 1
+
+; --- Or: truthy left short-circuits ---
+If (1 Or 0) <> 1 Then
+    ConsoleWrite("FAIL: 1 Or 0 expected 1\n")
+    $pass = 0
+EndIf
+
+If (5 Or 0) <> 1 Then
+    ConsoleWrite("FAIL: 5 Or 0 expected 1\n")
+    $pass = 0
+EndIf
+
+; --- Or: falsy left evaluates right ---
+If (0 Or 1) <> 1 Then
+    ConsoleWrite("FAIL: 0 Or 1 expected 1\n")
+    $pass = 0
+EndIf
+
+If (0 Or 0) <> 0 Then
+    ConsoleWrite("FAIL: 0 Or 0 expected 0\n")
+    $pass = 0
+EndIf
+
+; --- And: falsy left short-circuits ---
+If (0 And 1) <> 0 Then
+    ConsoleWrite("FAIL: 0 And 1 expected 0\n")
+    $pass = 0
+EndIf
+
+If (0 And 5) <> 0 Then
+    ConsoleWrite("FAIL: 0 And 5 expected 0\n")
+    $pass = 0
+EndIf
+
+; --- And: truthy left evaluates right ---
+If (1 And 1) <> 1 Then
+    ConsoleWrite("FAIL: 1 And 1 expected 1\n")
+    $pass = 0
+EndIf
+
+If (1 And 0) <> 0 Then
+    ConsoleWrite("FAIL: 1 And 0 expected 0\n")
+    $pass = 0
+EndIf
+
+; --- Chained ---
+If (0 Or 0 Or 1) <> 1 Then
+    ConsoleWrite("FAIL: 0 Or 0 Or 1 expected 1\n")
+    $pass = 0
+EndIf
+
+If (1 And 1 And 0) <> 0 Then
+    ConsoleWrite("FAIL: 1 And 1 And 0 expected 0\n")
+    $pass = 0
+EndIf
+
+; --- Mixed precedence: And binds tighter than Or ---
+If (0 And 1 Or 1) <> 1 Then
+    ConsoleWrite("FAIL: 0 And 1 Or 1 expected 1\n")
+    $pass = 0
+EndIf
+
+If (1 Or 0 And 0) <> 1 Then
+    ConsoleWrite("FAIL: 1 Or 0 And 0 expected 1\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_short_circuit\n")
+Else
+    ConsoleWrite("FAIL: test_short_circuit\n")
+EndIf

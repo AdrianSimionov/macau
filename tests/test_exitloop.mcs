@@ -1,0 +1,58 @@
+; Test: ExitLoop and ExitLoop 2 (nested)
+$pass = 1
+
+; --- ExitLoop breaks out of For ---
+$count = 0
+For $i = 1 To 10
+    If $i = 5 Then ExitLoop
+    $count = $count + 1
+Next
+If $count <> 4 Then
+    ConsoleWrite("FAIL: ExitLoop expected count=4, got " & $count & "\n")
+    $pass = 0
+EndIf
+
+; --- ExitLoop in While ---
+$x = 0
+$sum = 0
+While $x < 100
+    $x = $x + 1
+    If $x = 3 Then ExitLoop
+    $sum = $sum + $x
+WEnd
+If $sum <> 3 Then
+    ConsoleWrite("FAIL: ExitLoop While expected sum=3, got " & $sum & "\n")
+    $pass = 0
+EndIf
+
+; --- ExitLoop in Do Until ---
+$x = 0
+$count = 0
+Do
+    $x = $x + 1
+    If $x = 3 Then ExitLoop
+    $count = $count + 1
+Until $x = 100
+If $count <> 2 Then
+    ConsoleWrite("FAIL: ExitLoop Do expected count=2, got " & $count & "\n")
+    $pass = 0
+EndIf
+
+; --- ExitLoop 2 breaks nested loops ---
+$sum = 0
+For $i = 1 To 3
+    For $j = 1 To 3
+        If $j = 2 Then ExitLoop 2
+        $sum = $sum + 1
+    Next
+Next
+If $sum <> 1 Then
+    ConsoleWrite("FAIL: ExitLoop 2 expected sum=1, got " & $sum & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_exitloop\n")
+Else
+    ConsoleWrite("FAIL: test_exitloop\n")
+EndIf

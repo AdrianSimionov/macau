@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macau — macOS Scripting Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        pre { font-size: 1rem; }
+        code { font-size: 1rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <nav class="bg-gray-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-[72rem] mx-auto px-8 py-3 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tight hover:text-gray-400">macau</a>
+            <div class="flex gap-6 text-base">
+                <a href="index.html" class="text-gray-400 font-medium">Home</a>
+                <a href="language.html" class="hover:text-gray-400 transition">Language</a>
+                <a href="functions.html" class="hover:text-gray-400 transition">Functions</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-[72rem] mx-auto px-8 py-10">
+        <!-- Hero -->
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-extrabold mb-4 text-gray-900">macau</h1>
+            <p class="text-xl text-gray-600 mb-6">A macOS-native scripting engine with 230+ built-in functions for automation, window management, mouse/keyboard control, file I/O, and more.</p>
+            <div class="flex gap-3 justify-center">
+                <a href="language.html" class="bg-gray-900 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-gray-700 transition">Get Started</a>
+                <a href="functions.html" class="bg-gray-900 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-gray-700 transition">API Reference</a>
+            </div>
+        </div>
+
+        <!-- Install -->
+        <div class="mb-12">
+            <div class="flex gap-2 mb-3">
+                <button onclick="showTab('curl')" id="tab-curl" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-900 text-white">Quick Install</button>
+                <button onclick="showTab('brew')" id="tab-brew" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Homebrew</button>
+                <button onclick="showTab('manual')" id="tab-manual" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Manual</button>
+            </div>
+            <div id="install-curl" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono">
+<pre class="text-gray-300"><span class="text-gray-500"># Download the latest release for your Mac</span>
+$ mkdir -p ~/.local/bin
+$ curl -L "https://github.com/AdrianSimionov/macau/releases/latest/download/macau-$(uname -m)" \
+    -o ~/.local/bin/macau && chmod +x ~/.local/bin/macau
+<span class="text-gray-500"># Add to PATH (if not already)</span>
+$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+<span class="text-gray-500"># Verify</span>
+$ macau --version</pre>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2" id="uninstall-curl">
+<pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
+$ rm ~/.local/bin/macau</pre>
+            </div>
+            <div id="install-brew" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono hidden">
+<pre class="text-gray-300"><span class="text-gray-500"># Add the tap</span>
+$ brew tap AdrianSimionov/macau
+<span class="text-gray-500"># Install</span>
+$ brew install macau
+<span class="text-gray-500"># Verify</span>
+$ macau --version</pre>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2 hidden" id="uninstall-brew">
+<pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
+$ brew uninstall macau
+$ brew untap AdrianSimionov/macau</pre>
+            </div>
+            <div id="install-manual" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono hidden">
+<pre class="text-gray-300"><span class="text-gray-500"># Clone the repository</span>
+$ git clone https://github.com/AdrianSimionov/macau.git
+$ cd macau
+<span class="text-gray-500"># Build</span>
+$ make
+<span class="text-gray-500"># Optional: add to PATH</span>
+$ sudo cp macau /usr/local/bin/</pre>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2 hidden" id="uninstall-manual">
+<pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
+$ sudo rm /usr/local/bin/macau</pre>
+            </div>
+        </div>
+        <script>
+        function showTab(tab) {
+            ['curl','brew','manual'].forEach(function(t) {
+                document.getElementById('install-'+t).classList.toggle('hidden', t!==tab);
+                document.getElementById('uninstall-'+t).classList.toggle('hidden', t!==tab);
+                document.getElementById('tab-'+t).classList.toggle('bg-gray-900', t===tab);
+                document.getElementById('tab-'+t).classList.toggle('text-white', t===tab);
+                document.getElementById('tab-'+t).classList.toggle('bg-gray-200', t!==tab);
+                document.getElementById('tab-'+t).classList.toggle('text-gray-700', t!==tab);
+            });
+        }
+        </script>
+
+        <!-- Quick Example -->
+        <h2 class="text-2xl font-bold mb-4">Quick Example</h2>
+        <p class="text-gray-600 mb-4">Open Safari, resize and center it, wait, then close — all in macau:</p>
+        <div class="bg-gray-900 rounded-xl p-6 mb-12 overflow-x-auto">
+<pre class="text-gray-300"><span class="text-gray-500">; Open Safari, resize to half screen, center, wait, close</span>
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">OpenApp</span>($name)
+    <span class="text-purple-400">If</span> <span class="text-purple-400">Not</span> WinExists($name) <span class="text-purple-400">Then</span>
+        Run(<span class="text-green-400">"/usr/bin/open /Applications/"</span> & $name & <span class="text-green-400">".app"</span>)
+        WinWait($name, <span class="text-green-400">""</span>, <span class="text-orange-400">10</span>)
+    <span class="text-purple-400">EndIf</span>
+    WinActivate($name)
+    WinWaitActive($name, <span class="text-green-400">""</span>, <span class="text-orange-400">5</span>)
+    Sleep(<span class="text-orange-400">500</span>)
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">CenterWindow</span>($name, $w, $h)
+    $dw = @DesktopWidth
+    $dh = @DesktopHeight
+    $x = Int(($dw - $w) / <span class="text-orange-400">2</span>)
+    $y = Int(($dh - $h) / <span class="text-orange-400">2</span>)
+    WinMove($name, <span class="text-green-400">""</span>, $x, $y, $w, $h)
+    Sleep(<span class="text-orange-400">300</span>)
+<span class="text-purple-400">EndFunc</span>
+
+<span class="text-purple-400">Func</span> <span class="text-yellow-300">CloseApp</span>($name)
+    WinClose($name)
+    Sleep(<span class="text-orange-400">500</span>)
+    <span class="text-purple-400">If</span> WinExists($name) <span class="text-purple-400">Then</span> WinKill($name)
+<span class="text-purple-400">EndFunc</span>
+
+ConsoleWrite(<span class="text-green-400">"1. Opening Safari..."</span> & @CRLF)
+OpenApp(<span class="text-green-400">"Safari"</span>)
+
+ConsoleWrite(<span class="text-green-400">"2. Resizing to 960x540..."</span> & @CRLF)
+CenterWindow(<span class="text-green-400">"Safari"</span>, <span class="text-orange-400">960</span>, <span class="text-orange-400">540</span>)
+
+ConsoleWrite(<span class="text-green-400">"3. Waiting 3 seconds..."</span> & @CRLF)
+Sleep(<span class="text-orange-400">3000</span>)
+
+ConsoleWrite(<span class="text-green-400">"4. Closing Safari..."</span> & @CRLF)
+CloseApp(<span class="text-green-400">"Safari"</span>)
+
+ConsoleWrite(<span class="text-green-400">"5. Verifying..."</span> & @CRLF)
+Sleep(<span class="text-orange-400">1000</span>)
+<span class="text-purple-400">If</span> WinExists(<span class="text-green-400">"Safari"</span>) <span class="text-purple-400">Then</span>
+    ConsoleWrite(<span class="text-green-400">"   Safari is still open"</span> & @CRLF)
+<span class="text-purple-400">Else</span>
+    ConsoleWrite(<span class="text-green-400">"   Safari is closed"</span> & @CRLF)
+<span class="text-purple-400">EndIf</span></pre>
+        </div>
+
+        <!-- Features -->
+        <h2 class="text-2xl font-bold mb-6">Features</h2>
+        <div class="grid md:grid-cols-2 gap-4 mb-12">
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">🔧 230+ Built-in Functions</div>
+                <p class="text-gray-600 text-sm">String, math, file, process, window, mouse, pixel, binary, map, INI, network, and more. See <a href="functions.html" class="text-gray-600 hover:underline">Function Reference</a>.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">📝 Full Language</div>
+                <p class="text-gray-600 text-sm">If/Select/Switch, For/While/Do, user-defined functions with recursion, maps, arrays, binary. See <a href="language.html" class="text-gray-600 hover:underline">Language Reference</a>.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">🪟 Window Automation</div>
+                <p class="text-gray-600 text-sm">Find, activate, move, resize, close windows via the Accessibility API.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">🖱️ Mouse & Keyboard</div>
+                <p class="text-gray-600 text-sm">Click, move, drag, scroll, send keystrokes with modifier shortcuts via CoreGraphics.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">📸 Pixel Operations</div>
+                <p class="text-gray-600 text-sm">Get pixel color, search for colors, checksum regions via ScreenCaptureKit.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">📂 File I/O</div>
+                <p class="text-gray-600 text-sm">35 file/directory functions for reading, writing, copying, moving, and more.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">🗺️ Maps & Binary</div>
+                <p class="text-gray-600 text-sm">Dictionary type with dot notation, binary data with bitwise operations.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+                <div class="text-lg font-semibold mb-2">💬 Native Dialogs</div>
+                <p class="text-gray-600 text-sm">MsgBox, InputBox, file open/save/folder pickers via osascript.</p>
+            </div>
+        </div>
+
+        <!-- Requirements -->
+        <h2 class="text-2xl font-bold mb-4">Requirements</h2>
+        <ul class="list-disc list-inside text-gray-600 mb-6 space-y-1">
+            <li>macOS 15.2+ (Sequoia or later)</li>
+            <li>Xcode Command Line Tools (<code class="bg-gray-100 px-1 rounded">xcode-select --install</code>)</li>
+        </ul>
+
+        <!-- Permissions -->
+        <h3 class="text-xl font-bold mb-3">Permissions</h3>
+        <p class="text-gray-600 mb-4">Different functions require different macOS permissions. You only need to grant permissions for the features you use.</p>
+
+        <div class="overflow-x-auto mb-12">
+            <table class="w-full border border-gray-200 rounded-lg overflow-hidden mb-6">
+                <thead class="bg-gray-100"><tr>
+                    <th class="p-3 text-left text-base">Permission</th>
+                    <th class="p-3 text-left text-base">Required For</th>
+                    <th class="p-3 text-left text-base">How to Grant</th>
+                </tr></thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr>
+                        <td class="p-3 font-semibold text-base">Accessibility</td>
+                        <td class="p-3 text-base">
+                            <div class="font-medium mb-1">Window automation</div>
+                            <div class="text-gray-500">WinActivate, WinMove, WinSetState, WinClose, WinSetTitle, WinSetOnTop, WinSetTrans, WinGetText, WinGetClassList</div>
+                            <div class="font-medium mt-2 mb-1">Mouse simulation</div>
+                            <div class="text-gray-500">MouseMove, MouseClick, MouseDown, MouseUp, MouseClickDrag, MouseWheel</div>
+                            <div class="font-medium mt-2 mb-1">Keyboard simulation</div>
+                            <div class="text-gray-500">Send (all keystrokes and shortcuts)</div>
+                            <div class="font-medium mt-2 mb-1">Hotkeys</div>
+                            <div class="text-gray-500">HotKeySet</div>
+                        </td>
+                        <td class="p-3 text-base">
+                            <div>System Settings → Privacy &amp; Security → Accessibility</div>
+                            <div class="text-gray-500 mt-1">Add your terminal app (iTerm2, Terminal.app, etc.) to the allowed list. macOS grants permissions to the host application, not the script.</div>
+                            <div class="text-gray-500 mt-1">Prompted automatically on first use.</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 font-semibold text-base">Screen Recording</td>
+                        <td class="p-3 text-base">
+                            <div class="font-medium mb-1">Pixel operations</div>
+                            <div class="text-gray-500">PixelGetColor, PixelSearch, PixelChecksum</div>
+                        </td>
+                        <td class="p-3 text-base">
+                            <div>System Settings → Privacy &amp; Security → Screen Recording</div>
+                            <div class="text-gray-500 mt-1">Add your terminal app (iTerm2, Terminal.app, etc.) to the allowed list. macOS grants permissions to the host application, not the script.</div>
+                            <div class="text-gray-500 mt-1">Prompted automatically on first use.</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 font-semibold text-base">Full Disk Access</td>
+                        <td class="p-3 text-base">
+                            <div class="font-medium mb-1">Protected file locations</div>
+                            <div class="text-gray-500">FileRead, FileWrite, FileCopy, FileMove, FileDelete, DirCreate, DirRemove, etc. — when accessing:</div>
+                            <div class="text-gray-500 mt-1">• <code class="bg-gray-100 px-1 rounded">~/Library/</code> (app data, Safari, Mail, preferences)</div>
+                            <div class="text-gray-500">• <code class="bg-gray-100 px-1 rounded">/Library/</code>, <code class="bg-gray-100 px-1 rounded">/System/</code>, <code class="bg-gray-100 px-1 rounded">/usr/</code></div>
+                            <div class="text-gray-500">• Other users' home directories</div>
+                        </td>
+                        <td class="p-3 text-base">
+                            <div>System Settings → Privacy &amp; Security → Full Disk Access</div>
+                            <div class="text-gray-500 mt-1">Add your terminal app to the allowed list.</div>
+                            <div class="text-gray-500 mt-1">Not needed for <code class="bg-gray-100 px-1 rounded">~/Desktop</code>, <code class="bg-gray-100 px-1 rounded">~/Documents</code>, <code class="bg-gray-100 px-1 rounded">/tmp/</code>, or user home directory files.</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 font-semibold text-base">None</td>
+                        <td class="p-3 text-base">
+                            <div class="font-medium mb-1">Everything else</div>
+                            <div class="text-gray-500">String/Math/Type functions, Process management, Clipboard, Dialogs, INI files, Network, Console, Maps, Binary, Arrays, Variables, Control flow, File I/O in user-accessible locations</div>
+                        </td>
+                        <td class="p-3 text-base">
+                            <div class="text-gray-500">No special permissions needed.</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="bg-gray-100 border border-gray-200 rounded-lg p-4 mb-6">
+                <div class="font-semibold text-gray-900 mb-1">Tip</div>
+                <p class="text-gray-700 text-sm">If a function fails silently, check System Settings → Privacy &amp; Security. The most common issue is forgetting to grant Screen Recording permission for pixel functions. Always add your terminal app (not macau) to the allow lists.</p>
+                <p class="text-gray-700 text-sm mt-2">Check all: <code class="bg-gray-200 px-1 rounded">macau --check-permissions</code></p>
+                <p class="text-gray-700 text-sm mt-1">Request Accessibility: <code class="bg-gray-200 px-1 rounded">macau --request-accessibility</code></p>
+            </div>
+        </div>
+
+        <!-- Links -->
+        <h2 class="text-2xl font-bold mb-4">Documentation</h2>
+        <div class="grid md:grid-cols-2 gap-4 mb-12">
+            <a href="language.html" class="block bg-white rounded-lg p-5 border border-gray-200 shadow-sm hover:border-gray-300 hover:shadow-md transition">
+                <div class="text-lg font-semibold text-gray-900 mb-1">Language Reference</div>
+                <p class="text-gray-600 text-sm">Data types, variables, operators, control flow, functions, arrays, maps, macros.</p>
+            </a>
+            <a href="functions.html" class="block bg-white rounded-lg p-5 border border-gray-200 shadow-sm hover:border-gray-300 hover:shadow-md transition">
+                <div class="text-lg font-semibold text-gray-900 mb-1">Function Reference</div>
+                <p class="text-gray-600 text-sm">All 230+ functions with signatures, descriptions, and code examples.</p>
+            </a>
+        </div>
+
+        <!-- File Extension -->
+        <h2 class="text-2xl font-bold mb-4">File Extension</h2>
+        <p class="text-gray-600 mb-4">Script files use the <code class="bg-gray-100 px-1.5 py-0.5 rounded">.mcs</code> extension (Macau Script).</p>
+        <div class="bg-gray-900 rounded-xl p-6 mb-12 overflow-x-auto">
+<pre class="text-gray-300"><span class="text-gray-500">; hello.mcs — your first script</span>
+ConsoleWrite(<span class="text-green-400">"Hello from macau!"</span> & @CRLF)
+
+<span class="text-gray-300">$name</span> = InputBox(<span class="text-green-400">"Question"</span>, <span class="text-green-400">"What is your name?"</span>)
+MsgBox(<span class="text-orange-400">0</span>, <span class="text-green-400">"Greeting"</span>, <span class="text-green-400">"Hello, "</span> & $name & <span class="text-green-400">"!"</span>)</pre>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+        macau — macOS scripting engine &nbsp;·&nbsp; <a href="https://github.com/AdrianSimionov/macau" class="text-gray-500 hover:underline">GitHub</a> &nbsp;·&nbsp; MIT License
+    </footer>
+</body>
+</html>

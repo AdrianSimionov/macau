@@ -1,0 +1,38 @@
+; Test Mod as infix operator
+$pass = 1
+
+; Basic mod
+$result = 10 Mod 3
+If $result <> 1 Then
+    ConsoleWrite("FAIL: 10 Mod 3 = " & $result & " expected 1" & @CRLF)
+    $pass = 0
+EndIf
+
+; Mod with variables
+$a = 17
+$b = 5
+$result = $a Mod $b
+If $result <> 2 Then
+    ConsoleWrite("FAIL: 17 Mod 5 = " & $result & " expected 2" & @CRLF)
+    $pass = 0
+EndIf
+
+; Mod with expression
+$result = (10 + 5) Mod 4
+If $result <> 3 Then
+    ConsoleWrite("FAIL: (10+5) Mod 4 = " & $result & " expected 3" & @CRLF)
+    $pass = 0
+EndIf
+
+; Mod precedence (same as * and /)
+$result = 2 + 10 Mod 3
+If $result <> 3 Then
+    ConsoleWrite("FAIL: 2 + 10 Mod 3 = " & $result & " expected 3" & @CRLF)
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_mod_operator" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_mod_operator" & @CRLF)
+EndIf

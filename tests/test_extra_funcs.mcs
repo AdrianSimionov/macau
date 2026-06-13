@@ -1,0 +1,118 @@
+; Test new extra functions
+$pass = 1
+
+; Test IsAdmin (should be 0 since not running as root)
+$admin = IsAdmin()
+If $admin <> "0" Then
+    ConsoleWrite("FAIL: IsAdmin returned " & $admin & " expected 0" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test Map functions
+Local $mTest[]
+MapAppend($mTest, "name", "Alice")
+$val = $mTest["name"]
+If $val <> "Alice" Then
+    ConsoleWrite("FAIL: MapAppend, got " & $val & " expected Alice" & @CRLF)
+    $pass = 0
+EndIf
+
+$exists = MapExists($mTest, "name")
+If $exists <> "1" Then
+    ConsoleWrite("FAIL: MapExists for 'name' returned " & $exists & @CRLF)
+    $pass = 0
+EndIf
+
+$exists2 = MapExists($mTest, "missing")
+If $exists2 <> "0" Then
+    ConsoleWrite("FAIL: MapExists for 'missing' returned " & $exists2 & @CRLF)
+    $pass = 0
+EndIf
+
+$keys = MapKeys($mTest)
+ConsoleWrite("MapKeys count: " & UBound($keys) & @CRLF)
+
+MapRemove($mTest, "name")
+$exists3 = MapExists($mTest, "name")
+If $exists3 <> "0" Then
+    ConsoleWrite("FAIL: MapRemove, key still exists" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test IsKeyword
+$kw1 = IsKeyword("Default")
+If $kw1 <> "1" Then
+    ConsoleWrite("FAIL: IsKeyword('Default') returned " & $kw1 & @CRLF)
+    $pass = 0
+EndIf
+
+$kw2 = IsKeyword("hello")
+If $kw2 <> "0" Then
+    ConsoleWrite("FAIL: IsKeyword('hello') returned " & $kw2 & @CRLF)
+    $pass = 0
+EndIf
+
+; Test IniWrite / IniRead / IniDelete
+$tmpFile = "/tmp/test_macau_ini.ini"
+IniWrite($tmpFile, "Section1", "Key1", "Value1")
+IniWrite($tmpFile, "Section1", "Key2", "Value2")
+IniWrite($tmpFile, "Section2", "KeyA", "ValueA")
+
+$readVal = IniRead($tmpFile, "Section1", "Key1", "default")
+If $readVal <> "Value1" Then
+    ConsoleWrite("FAIL: IniRead returned " & $readVal & " expected Value1" & @CRLF)
+    $pass = 0
+EndIf
+
+$readVal2 = IniRead($tmpFile, "Section1", "Key2", "default")
+If $readVal2 <> "Value2" Then
+    ConsoleWrite("FAIL: IniRead Key2 returned " & $readVal2 & " expected Value2" & @CRLF)
+    $pass = 0
+EndIf
+
+$readVal3 = IniRead($tmpFile, "Section2", "KeyA", "default")
+If $readVal3 <> "ValueA" Then
+    ConsoleWrite("FAIL: IniRead KeyA returned " & $readVal3 & " expected ValueA" & @CRLF)
+    $pass = 0
+EndIf
+
+$readDefault = IniRead($tmpFile, "Section1", "Missing", "fallback")
+If $readDefault <> "fallback" Then
+    ConsoleWrite("FAIL: IniRead missing key returned " & $readDefault & " expected fallback" & @CRLF)
+    $pass = 0
+EndIf
+
+; Test IniReadSectionNames
+$sections = IniReadSectionNames($tmpFile)
+ConsoleWrite("Sections: " & UBound($sections) & @CRLF)
+
+; Test IniReadSection
+$sectionData = IniReadSection($tmpFile, "Section1")
+ConsoleWrite("Section1 entries: " & UBound($sectionData) & @CRLF)
+
+; Test IniDelete
+IniDelete($tmpFile, "Section1", "Key1")
+$readAfterDelete = IniRead($tmpFile, "Section1", "Key1", "deleted")
+If $readAfterDelete <> "deleted" Then
+    ConsoleWrite("FAIL: IniDelete didn't remove key, got " & $readAfterDelete & @CRLF)
+    $pass = 0
+EndIf
+
+; Clean up
+FileDelete($tmpFile)
+
+; Test FuncName
+Func TestFunc()
+EndFunc
+; FuncName is for function references, basic test
+
+; Test TCPNameToIP
+$ip = TCPNameToIP("localhost")
+ConsoleWrite("localhost IP: " & $ip & @CRLF)
+; localhost should resolve to 127.0.0.1 or ::1
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_extra_funcs" & @CRLF)
+Else
+    ConsoleWrite("FAIL: test_extra_funcs" & @CRLF)
+EndIf

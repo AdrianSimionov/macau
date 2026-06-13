@@ -1,0 +1,65 @@
+; Test: Extra window functions — WinGetClientSize, WinWaitNotActive
+$pass = 1
+
+; ─── WinGetClientSize (non-existent — should return [0, 0]) ─────────────────
+$size = WinGetClientSize("ThisWindowDoesNotExistXYZ12345")
+If $size[0] <> "0" Or $size[1] <> "0" Then
+    ConsoleWrite("FAIL: WinGetClientSize('nonexistent') expected [0,0], got [" & $size[0] & "," & $size[1] & "]\n")
+    $pass = 0
+EndIf
+
+; ─── WinWaitNotActive (non-existent window — should return 1 immediately) ────
+$r = WinWaitNotActive("ThisWindowDoesNotExistXYZ12345", "", 1)
+If $r <> "1" Then
+    ConsoleWrite("FAIL: WinWaitNotActive('nonexistent', '', 1) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinSetTrans (non-existent — should return 0) ───────────────────────────
+$r = WinSetTrans("ThisWindowDoesNotExistXYZ12345", "", 128)
+If $r <> "0" Then
+    ConsoleWrite("FAIL: WinSetTrans('nonexistent') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinFlash (non-existent — should return 0) ──────────────────────────────
+$r = WinFlash("ThisWindowDoesNotExistXYZ12345")
+If $r <> "0" Then
+    ConsoleWrite("FAIL: WinFlash('nonexistent') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinMinimizeAllUndo (no windows minimized — should return 0 or 1) ───────
+; Just verify no crash
+$r = WinMinimizeAllUndo()
+
+; ─── Test with a real app (iTerm — commonly running) ─────────────────────────
+$exists = WinExists("iTerm")
+If $exists = "1" Then
+    ; Test WinGetClientSize with a real window
+    $size = WinGetClientSize("iTerm")
+    If $size[0] = "0" Or $size[1] = "0" Then
+        ConsoleWrite("WARN: WinGetClientSize('iTerm') returned [0,0] — may need Screen Recording permission\n")
+    EndIf
+
+    ; Test WinSetTrans with a real window
+    $r = WinSetTrans("iTerm", "", 200)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinSetTrans('iTerm', '', 200) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+
+    ; Restore transparency
+    $r = WinSetTrans("iTerm", "", 255)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinSetTrans('iTerm', '', 255) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_win_extras\n")
+Else
+    ConsoleWrite("FAIL: test_win_extras\n")
+EndIf

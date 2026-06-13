@@ -1,0 +1,45 @@
+; Test: ContinueLoop skipping iteration
+$pass = 1
+
+; --- ContinueLoop in For ---
+$total = 0
+For $i = 1 To 5
+    If $i = 3 Then ContinueLoop
+    $total = $total + $i
+Next
+If $total <> 12 Then
+    ConsoleWrite("FAIL: ContinueLoop For expected 12, got " & $total & "\n")
+    $pass = 0
+EndIf
+
+; --- ContinueLoop in While ---
+$x = 0
+$total = 0
+While $x < 5
+    $x = $x + 1
+    If $x = 3 Then ContinueLoop
+    $total = $total + $x
+WEnd
+If $total <> 12 Then
+    ConsoleWrite("FAIL: ContinueLoop While expected 12, got " & $total & "\n")
+    $pass = 0
+EndIf
+
+; --- ContinueLoop in Do Until ---
+$x = 0
+$total = 0
+Do
+    $x = $x + 1
+    If $x = 3 Then ContinueLoop
+    $total = $total + $x
+Until $x = 5
+If $total <> 12 Then
+    ConsoleWrite("FAIL: ContinueLoop Do expected 12, got " & $total & "\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_continueloop\n")
+Else
+    ConsoleWrite("FAIL: test_continueloop\n")
+EndIf

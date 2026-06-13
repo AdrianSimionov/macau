@@ -1,0 +1,187 @@
+; Test: Window management functions — WinList, WinExists, WinGetTitle, etc.
+; Note: macOS may not show iTerm2 windows in CGWindowList without an open window.
+; We test against any app that has a visible window.
+$pass = 1
+
+; ─── WinList (no args — returns all windows) ─────────────────────────────────
+; WinList returns a 2D array; just verify it doesn't crash
+$list = WinList()
+
+; ─── WinList (with filter) ───────────────────────────────────────────────────
+; Just verify it doesn't crash
+$filtered = WinList("nonexistent_app_xyz")
+
+; ─── WinExists (non-existent window) ─────────────────────────────────────────
+$exists = WinExists("ThisWindowDoesNotExistXYZ12345")
+If $exists <> "0" Then
+    ConsoleWrite("FAIL: WinExists('nonexistent') expected 0, got " & $exists & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinGetHandle (non-existent) ─────────────────────────────────────────────
+$h = WinGetHandle("ThisWindowDoesNotExistXYZ12345")
+If $h <> "0" Then
+    ConsoleWrite("FAIL: WinGetHandle('nonexistent') expected 0, got " & $h & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinGetProcess (non-existent) ────────────────────────────────────────────
+$p = WinGetProcess("ThisWindowDoesNotExistXYZ12345")
+If $p <> "0" Then
+    ConsoleWrite("FAIL: WinGetProcess('nonexistent') expected 0, got " & $p & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinActive (non-existent) ────────────────────────────────────────────────
+$a = WinActive("ThisWindowDoesNotExistXYZ12345")
+If $a <> "0" Then
+    ConsoleWrite("FAIL: WinActive('nonexistent') expected 0, got " & $a & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinWait (timeout — should return 0 for nonexistent window) ─────────────
+$r = WinWait("ThisWindowDoesNotExistXYZ12345", "", 1)
+If $r <> "0" Then
+    ConsoleWrite("FAIL: WinWait('nonexistent', '', 1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinWaitActive (timeout — should return 0 for nonexistent window) ────────
+$r = WinWaitActive("ThisWindowDoesNotExistXYZ12345", "", 1)
+If $r <> "0" Then
+    ConsoleWrite("FAIL: WinWaitActive('nonexistent', '', 1) expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinWaitClose (already closed — should return 1 immediately) ─────────────
+$r = WinWaitClose("ThisWindowDoesNotExistXYZ12345", "", 1)
+If $r <> "1" Then
+    ConsoleWrite("FAIL: WinWaitClose('nonexistent', '', 1) expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── WinSetTitle (non-existent — should return 0) ────────────────────────────
+$r = WinSetTitle("ThisWindowDoesNotExistXYZ12345", "", "NewTitle")
+If $r <> "0" Then
+    ConsoleWrite("FAIL: WinSetTitle('nonexistent') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Test with a real app (iTerm2 — always running on macOS) ─────────────────
+$exists = WinExists("iTerm2")
+If $exists = "1" Then
+    $handle = WinGetHandle("iTerm2")
+    If $handle = "0" Then
+        ConsoleWrite("FAIL: WinGetHandle('iTerm2') expected handle, got 0\n")
+        $pass = 0
+    EndIf
+
+    $pid = WinGetProcess("iTerm2")
+    If $pid = "0" Then
+        ConsoleWrite("FAIL: WinGetProcess('iTerm2') expected PID, got 0\n")
+        $pass = 0
+    EndIf
+
+    $title = WinGetTitle("iTerm2")
+    If $title = "" Then
+        ConsoleWrite("FAIL: WinGetTitle('iTerm2') expected non-empty title\n")
+        $pass = 0
+    EndIf
+
+    $pos = WinGetPos("iTerm2")
+    $w = $pos[2]
+    $h = $pos[3]
+    If $w = "0" Or $h = "0" Then
+        ConsoleWrite("WARN: WinGetPos('iTerm2') width/height is 0\n")
+    EndIf
+
+    $state = WinGetState("iTerm2")
+    If $state = "0" Then
+        ConsoleWrite("FAIL: WinGetState('iTerm2') expected > 0, got " & $state & "\n")
+        $pass = 0
+    EndIf
+
+    ; Test WinActivate
+    $r = WinActivate("iTerm2")
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinActivate('iTerm2') expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    Sleep(300)
+
+    ; Test WinActive after activate (may fail if user is using computer)
+    $active = WinActive("iTerm2")
+    If $active <> "1" Then
+        ConsoleWrite("WARN: WinActive('iTerm2') after activate returned " & $active & " (may be user interaction)\n")
+    EndIf
+
+    ; Test WinMinimize + WinRestore
+    $r = WinMinimize("iTerm2")
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinMinimize('iTerm2') expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    Sleep(500)
+
+    $r = WinRestore("iTerm2")
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinRestore('iTerm2') expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    Sleep(500)
+
+    ; Test WinSetState (minimize + restore)
+    $r = WinSetState("iTerm2", "", 6)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinSetState(iTerm2, '', 6) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    Sleep(500)
+
+    $r = WinSetState("iTerm2", "", 9)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinSetState(iTerm2, '', 9) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+
+    ; Test WinMove
+    $origPos = WinGetPos("iTerm2")
+    $r = WinMove("iTerm2", "", 100, 100)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinMove('iTerm2', '', 100, 100) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    Sleep(300)
+
+    ; Restore position
+    If $origPos[0] <> "0" Or $origPos[1] <> "0" Then
+        $r = WinMove("iTerm2", "", $origPos[0], $origPos[1], $origPos[2], $origPos[3])
+        If $r <> "1" Then
+            ConsoleWrite("FAIL: WinMove restore expected 1, got " & $r & "\n")
+            $pass = 0
+        EndIf
+    EndIf
+
+    ; Test WinGetText
+    $text = WinGetText("iTerm2")
+    ; Not a hard failure — just verify no crash
+
+    ; Test WinGetClassList
+    $classes = WinGetClassList("iTerm2")
+    ; Not a hard failure — just verify no crash
+
+    ; Test WinSetOnTop
+    $r = WinSetOnTop("iTerm2", "", 1)
+    If $r <> "1" Then
+        ConsoleWrite("FAIL: WinSetOnTop('iTerm2', '', 1) expected 1, got " & $r & "\n")
+        $pass = 0
+    EndIf
+    $r = WinSetOnTop("iTerm2", "", 0)
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_window_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_window_funcs\n")
+EndIf

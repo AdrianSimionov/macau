@@ -1,0 +1,76 @@
+; Test: If/Then/ElseIf/Else/EndIf and inline If
+$pass = 1
+
+; --- Basic If true ---
+$x = 5
+$result = ""
+If $x > 3 Then
+    $result = "yes"
+EndIf
+If $result <> "yes" Then
+    ConsoleWrite("FAIL: basic If true expected 'yes', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Basic If false ---
+$x = 1
+$result = "default"
+If $x > 3 Then
+    $result = "yes"
+EndIf
+If $result <> "default" Then
+    ConsoleWrite("FAIL: basic If false expected 'default', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- If ElseIf Else ---
+$x = 5
+$result = ""
+If $x > 10 Then
+    $result = "big"
+ElseIf $x > 3 Then
+    $result = "medium"
+Else
+    $result = "small"
+EndIf
+If $result <> "medium" Then
+    ConsoleWrite("FAIL: ElseIf expected 'medium', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- If Else (first false, else takes) ---
+$x = 1
+$result = ""
+If $x > 10 Then
+    $result = "big"
+Else
+    $result = "small"
+EndIf
+If $result <> "small" Then
+    ConsoleWrite("FAIL: Else expected 'small', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Inline If true ---
+$x = 5
+$result = "before"
+If $x > 3 Then $result = "after"
+If $result <> "after" Then
+    ConsoleWrite("FAIL: inline If true expected 'after', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Inline If false ---
+$x = 1
+$result = "before"
+If $x > 3 Then $result = "after"
+If $result <> "before" Then
+    ConsoleWrite("FAIL: inline If false expected 'before', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_if\n")
+Else
+    ConsoleWrite("FAIL: test_if\n")
+EndIf

@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-13
+            arch: x86_64
+          - runner: macos-14
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make ARCH=${{ matrix.arch }}
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macau-${{ matrix.arch }}
+          path: macau
+
+  release:
+    needs: build
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Prepare assets
+        run: |
+          mv artifacts/macau-arm64/macau macau-arm64
+          mv artifacts/macau-x86_64/macau macau-x86_64
+          chmod +x macau-arm64 macau-x86_64
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            macau-arm64
+            macau-x86_64

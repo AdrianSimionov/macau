@@ -1,0 +1,57 @@
+; Test: Dim array declaration, element access, For In iteration
+$pass = 1
+
+; --- Dim declaration and element assignment ---
+Dim $arr[3]
+$arr[0] = "alpha"
+$arr[1] = "beta"
+$arr[2] = "gamma"
+
+If $arr[0] <> "alpha" Then
+    ConsoleWrite("FAIL: arr[0] expected 'alpha', got '" & $arr[0] & "'\n")
+    $pass = 0
+EndIf
+
+If $arr[1] <> "beta" Then
+    ConsoleWrite("FAIL: arr[1] expected 'beta', got '" & $arr[1] & "'\n")
+    $pass = 0
+EndIf
+
+If $arr[2] <> "gamma" Then
+    ConsoleWrite("FAIL: arr[2] expected 'gamma', got '" & $arr[2] & "'\n")
+    $pass = 0
+EndIf
+
+; --- Overwrite element ---
+$arr[1] = "changed"
+If $arr[1] <> "changed" Then
+    ConsoleWrite("FAIL: arr[1] overwrite expected 'changed', got '" & $arr[1] & "'\n")
+    $pass = 0
+EndIf
+
+; --- Array with numeric values ---
+Dim $nums[3]
+$nums[0] = 10
+$nums[1] = 20
+$nums[2] = 30
+$sum = $nums[0] + $nums[1] + $nums[2]
+If $sum <> 60 Then
+    ConsoleWrite("FAIL: array numeric sum expected 60, got " & $sum & "\n")
+    $pass = 0
+EndIf
+
+; --- For In with array ---
+$result = ""
+For $item In $arr
+    $result = $result & $item & ","
+Next
+If $result <> "alpha,changed,gamma," Then
+    ConsoleWrite("FAIL: For In expected 'alpha,changed,gamma,', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_arrays\n")
+Else
+    ConsoleWrite("FAIL: test_arrays\n")
+EndIf

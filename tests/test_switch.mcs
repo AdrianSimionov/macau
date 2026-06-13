@@ -1,0 +1,56 @@
+; Test: Switch/Case/Case Else/EndSwitch with ranges and multiple values
+$pass = 1
+
+; --- Switch matching exact value ---
+$x = 2
+$result = ""
+Switch $x
+    Case 1
+        $result = "one"
+    Case 2
+        $result = "two"
+    Case 3
+        $result = "three"
+    Case Else
+        $result = "other"
+EndSwitch
+If $result <> "two" Then
+    ConsoleWrite("FAIL: Switch exact match expected 'two', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Switch Case Else ---
+$x = 99
+$result = ""
+Switch $x
+    Case 1
+        $result = "one"
+    Case Else
+        $result = "other"
+EndSwitch
+If $result <> "other" Then
+    ConsoleWrite("FAIL: Switch Case Else expected 'other', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+; --- Switch with range ---
+$x = 5
+$result = ""
+Switch $x
+    Case 1 To 3
+        $result = "low"
+    Case 4 To 7
+        $result = "mid"
+    Case 8 To 10
+        $result = "high"
+EndSwitch
+If $result <> "mid" Then
+    ConsoleWrite("FAIL: Switch range expected 'mid', got '" & $result & "'\n")
+    $pass = 0
+EndIf
+
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_switch\n")
+Else
+    ConsoleWrite("FAIL: test_switch\n")
+EndIf

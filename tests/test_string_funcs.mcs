@@ -1,0 +1,405 @@
+; Test: String functions — StringLen, StringMid, StringLeft, StringRight,
+;       StringUpper, StringLower, StringReplace, StringInStr, StringSplit,
+;       StringStripWS, StringTrimLeft, StringTrimRight, StringCompare, StringReverse
+$pass = 1
+
+; ─── StringLen ────────────────────────────────────────────────────────────────
+$r = StringLen("hello")
+If $r <> 5 Then
+    ConsoleWrite("FAIL: StringLen('hello') expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringLen("")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringLen('') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringLen("abc def")
+If $r <> 7 Then
+    ConsoleWrite("FAIL: StringLen('abc def') expected 7, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringMid ────────────────────────────────────────────────────────────────
+$r = StringMid("hello", 2, 3)
+If $r <> "ell" Then
+    ConsoleWrite("FAIL: StringMid('hello',2,3) expected 'ell', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringMid("hello", 3)
+If $r <> "llo" Then
+    ConsoleWrite("FAIL: StringMid('hello',3) expected 'llo', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringMid("hello", 1, 5)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringMid('hello',1,5) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringMid("hello", 10, 3)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringMid('hello',10,3) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringMid("hello", 4, 100)
+If $r <> "lo" Then
+    ConsoleWrite("FAIL: StringMid('hello',4,100) expected 'lo', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringMid("hello", 1)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringMid('hello',1) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringLeft ───────────────────────────────────────────────────────────────
+$r = StringLeft("hello", 3)
+If $r <> "hel" Then
+    ConsoleWrite("FAIL: StringLeft('hello',3) expected 'hel', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringLeft("hello", 100)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringLeft('hello',100) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringLeft("hello", 0)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringLeft('hello',0) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringLeft("hello", 5)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringLeft('hello',5) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringRight ──────────────────────────────────────────────────────────────
+$r = StringRight("hello", 3)
+If $r <> "llo" Then
+    ConsoleWrite("FAIL: StringRight('hello',3) expected 'llo', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringRight("hello", 100)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringRight('hello',100) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringRight("hello", 0)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringRight('hello',0) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringRight("hello", 1)
+If $r <> "o" Then
+    ConsoleWrite("FAIL: StringRight('hello',1) expected 'o', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringUpper ──────────────────────────────────────────────────────────────
+$r = StringUpper("Hello")
+If $r <> "HELLO" Then
+    ConsoleWrite("FAIL: StringUpper('Hello') expected 'HELLO', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringUpper("hello world")
+If $r <> "HELLO WORLD" Then
+    ConsoleWrite("FAIL: StringUpper('hello world') expected 'HELLO WORLD', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringUpper("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringUpper('') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringUpper("ABC")
+If $r <> "ABC" Then
+    ConsoleWrite("FAIL: StringUpper('ABC') expected 'ABC', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringLower ──────────────────────────────────────────────────────────────
+$r = StringLower("Hello")
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringLower('Hello') expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringLower("HELLO WORLD")
+If $r <> "hello world" Then
+    ConsoleWrite("FAIL: StringLower('HELLO WORLD') expected 'hello world', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringLower("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringLower('') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringReplace ────────────────────────────────────────────────────────────
+$r = StringReplace("hello world", "world", "there")
+If $r <> "hello there" Then
+    ConsoleWrite("FAIL: StringReplace basic expected 'hello there', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("aaa", "a", "b")
+If $r <> "bbb" Then
+    ConsoleWrite("FAIL: StringReplace all expected 'bbb', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("aaa", "a", "b", 2)
+If $r <> "bba" Then
+    ConsoleWrite("FAIL: StringReplace count=2 expected 'bba', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("aaa", "a", "b", 1)
+If $r <> "baa" Then
+    ConsoleWrite("FAIL: StringReplace count=1 expected 'baa', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("Hello HELLO", "hello", "bye", 0, 0)
+If $r <> "bye bye" Then
+    ConsoleWrite("FAIL: StringReplace case-insensitive expected 'bye bye', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("Hello HELLO", "hello", "bye", 0, 1)
+If $r <> "Hello HELLO" Then
+    ConsoleWrite("FAIL: StringReplace case-sensitive expected 'Hello HELLO', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("hello HELLO", "hello", "bye", 0, 1)
+If $r <> "bye HELLO" Then
+    ConsoleWrite("FAIL: StringReplace case-sensitive match expected 'bye HELLO', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReplace("hello", "xyz", "abc")
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringReplace no match expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringInStr ──────────────────────────────────────────────────────────────
+$r = StringInStr("hello world", "world")
+If $r <> 7 Then
+    ConsoleWrite("FAIL: StringInStr('hello world','world') expected 7, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringInStr("hello", "xyz")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringInStr('hello','xyz') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringInStr("hello world", "o")
+If $r <> 5 Then
+    ConsoleWrite("FAIL: StringInStr('hello world','o') expected 5, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringInStr("hello world", "o", 0, 2)
+If $r <> 8 Then
+    ConsoleWrite("FAIL: StringInStr occurrence=2 expected 8, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringInStr("Hello", "hello", 1)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringInStr case-sensitive expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringInStr("Hello", "hello", 0)
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringInStr case-insensitive expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringSplit ──────────────────────────────────────────────────────────────
+$arr = StringSplit("a,b,c", ",")
+If $arr[0] <> "a" Then
+    ConsoleWrite("FAIL: StringSplit[0] expected 'a', got '" & $arr[0] & "'\n")
+    $pass = 0
+EndIf
+If $arr[1] <> "b" Then
+    ConsoleWrite("FAIL: StringSplit[1] expected 'b', got '" & $arr[1] & "'\n")
+    $pass = 0
+EndIf
+If $arr[2] <> "c" Then
+    ConsoleWrite("FAIL: StringSplit[2] expected 'c', got '" & $arr[2] & "'\n")
+    $pass = 0
+EndIf
+
+$arr2 = StringSplit("hello", ",")
+If $arr2[0] <> "hello" Then
+    ConsoleWrite("FAIL: StringSplit no-delim expected 'hello', got '" & $arr2[0] & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringStripWS ────────────────────────────────────────────────────────────
+$r = StringStripWS("  hello  ", 3)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringStripWS flag=3 expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringStripWS("  hello  ", 1)
+If $r <> "hello  " Then
+    ConsoleWrite("FAIL: StringStripWS flag=1 expected 'hello  ', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringStripWS("  hello  ", 2)
+If $r <> "  hello" Then
+    ConsoleWrite("FAIL: StringStripWS flag=2 expected '  hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringStripWS("h e l l o", 4)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringStripWS flag=4 expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringStripWS("hello", 3)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringStripWS no-ws expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringTrimLeft ───────────────────────────────────────────────────────────
+$r = StringTrimLeft("hello", 2)
+If $r <> "llo" Then
+    ConsoleWrite("FAIL: StringTrimLeft('hello',2) expected 'llo', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimLeft("hello", 0)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringTrimLeft('hello',0) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimLeft("hello", 100)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringTrimLeft('hello',100) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimLeft("hello", 5)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringTrimLeft('hello',5) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringTrimRight ──────────────────────────────────────────────────────────
+$r = StringTrimRight("hello", 2)
+If $r <> "hel" Then
+    ConsoleWrite("FAIL: StringTrimRight('hello',2) expected 'hel', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimRight("hello", 0)
+If $r <> "hello" Then
+    ConsoleWrite("FAIL: StringTrimRight('hello',0) expected 'hello', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimRight("hello", 100)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringTrimRight('hello',100) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringTrimRight("hello", 5)
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringTrimRight('hello',5) expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── StringCompare ────────────────────────────────────────────────────────────
+$r = StringCompare("hello", "hello")
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringCompare equal expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringCompare("abc", "def")
+If $r <> -1 Then
+    ConsoleWrite("FAIL: StringCompare less expected -1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringCompare("def", "abc")
+If $r <> 1 Then
+    ConsoleWrite("FAIL: StringCompare greater expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringCompare("Hello", "hello", 1)
+If $r <> -1 Then
+    ConsoleWrite("FAIL: StringCompare case-sensitive expected -1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+$r = StringCompare("Hello", "hello", 0)
+If $r <> 0 Then
+    ConsoleWrite("FAIL: StringCompare case-insensitive expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── StringReverse ────────────────────────────────────────────────────────────
+$r = StringReverse("hello")
+If $r <> "olleh" Then
+    ConsoleWrite("FAIL: StringReverse('hello') expected 'olleh', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReverse("")
+If $r <> "" Then
+    ConsoleWrite("FAIL: StringReverse('') expected '', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReverse("a")
+If $r <> "a" Then
+    ConsoleWrite("FAIL: StringReverse('a') expected 'a', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+$r = StringReverse("ab")
+If $r <> "ba" Then
+    ConsoleWrite("FAIL: StringReverse('ab') expected 'ba', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Result ───────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_string_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_string_funcs\n")
+EndIf

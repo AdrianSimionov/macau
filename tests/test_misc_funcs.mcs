@@ -1,0 +1,161 @@
+; Test: Misc functions — Beep, TimerInit/TimerDiff, EnvGet/EnvSet/EnvUpdate,
+;       Ping, MemGetStats, DriveGetDrive, DriveSpaceFree/Total, DriveGetLabel,
+;       ConsoleWriteError, Shutdown, DriveGetFileSystem, DriveGetType, DriveStatus
+; NOTE: Shutdown test is intentionally skipped to avoid shutting down the system.
+; NOTE: SoundPlay test skipped (requires a valid sound file).
+; NOTE: ConsoleRead skipped (blocks waiting for stdin in automated test).
+$pass = 1
+
+; ─── Beep ────────────────────────────────────────────────────────────────────
+; Just call it — no crash = pass
+Beep()
+
+; ─── TimerInit + TimerDiff ───────────────────────────────────────────────────
+$timer = TimerInit()
+Sleep(50)
+$diff = TimerDiff($timer)
+; Should be > 0 ms (we slept 50ms)
+If $diff = "" Or $diff = "0" Then
+    ConsoleWrite("FAIL: TimerDiff returned '" & $diff & "' (expected > 0)\n")
+    $pass = 0
+EndIf
+
+; ─── TimerDiff with invalid handle ───────────────────────────────────────────
+$r = TimerDiff("99999")
+If $r <> "0" Then
+    ConsoleWrite("FAIL: TimerDiff('99999') expected 0, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── EnvGet("PATH") ─────────────────────────────────────────────────────────
+$envPath = EnvGet("PATH")
+If $envPath = "" Then
+    ConsoleWrite("FAIL: EnvGet('PATH') returned empty\n")
+    $pass = 0
+EndIf
+
+; ─── EnvSet + EnvGet round-trip ──────────────────────────────────────────────
+EnvSet("MACAU_TEST_VAR", "hello_world")
+$envVal = EnvGet("MACAU_TEST_VAR")
+If $envVal <> "hello_world" Then
+    ConsoleWrite("FAIL: EnvSet/EnvGet round-trip: expected 'hello_world', got '" & $envVal & "'\n")
+    $pass = 0
+EndIf
+
+; ─── EnvUpdate ───────────────────────────────────────────────────────────────
+$r = EnvUpdate()
+If $r <> "1" Then
+    ConsoleWrite("FAIL: EnvUpdate() expected 1, got " & $r & "\n")
+    $pass = 0
+EndIf
+
+; ─── Ping("localhost") ───────────────────────────────────────────────────────
+$r = Ping("localhost")
+If $r = "0" Or $r = "" Then
+    ConsoleWrite("FAIL: Ping('localhost') expected non-zero time, got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── MemGetStats ─────────────────────────────────────────────────────────────
+$mem = MemGetStats()
+$totalMB = $mem[0]
+$freeMB = $mem[1]
+If $totalMB = "" Or $totalMB = "0" Then
+    ConsoleWrite("FAIL: MemGetStats totalMB expected positive, got '" & $totalMB & "'\n")
+    $pass = 0
+EndIf
+If $freeMB = "" Then
+    ConsoleWrite("FAIL: MemGetStats freeMB expected non-empty, got '" & $freeMB & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveGetDrive ───────────────────────────────────────────────────────────
+$drives = DriveGetDrive("ALL")
+; Should have at least one entry (root volume)
+If $drives[0] = "" Then
+    ConsoleWrite("FAIL: DriveGetDrive('ALL') first entry is empty\n")
+    $pass = 0
+EndIf
+
+; ─── DriveSpaceFree("/") ─────────────────────────────────────────────────────
+$free = DriveSpaceFree("/")
+If $free = "" Or $free = "0" Then
+    ConsoleWrite("FAIL: DriveSpaceFree('/') expected positive, got '" & $free & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveSpaceTotal("/") ────────────────────────────────────────────────────
+$total = DriveSpaceTotal("/")
+If $total = "" Or $total = "0" Then
+    ConsoleWrite("FAIL: DriveSpaceTotal('/') expected positive, got '" & $total & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveGetLabel("/") ──────────────────────────────────────────────────────
+$label = DriveGetLabel("/")
+If $label = "" Then
+    ConsoleWrite("FAIL: DriveGetLabel('/') expected non-empty\n")
+    $pass = 0
+EndIf
+
+; ─── ConsoleWriteError ───────────────────────────────────────────────────────
+; Just call it — no crash = pass
+ConsoleWriteError("test stderr output\n")
+
+; ─── DriveGetFileSystem("/") ─────────────────────────────────────────────────
+; Should return "apfs" or similar non-empty string on macOS
+$r = DriveGetFileSystem("/")
+If $r = "" Then
+    ConsoleWrite("FAIL: DriveGetFileSystem('/') returned empty\n")
+    $pass = 0
+EndIf
+; Verify it's a known macOS filesystem (apfs is default on modern macOS)
+If $r <> "apfs" Then
+    ; Could also be "hfs" on older systems — just warn, don't fail
+    ConsoleWrite("INFO: DriveGetFileSystem('/') returned '" & $r & "' (expected 'apfs' on modern macOS)\n")
+EndIf
+
+; ─── DriveGetFileSystem on a subdirectory ────────────────────────────────────
+$r2 = DriveGetFileSystem("/tmp")
+If $r2 = "" Then
+    ConsoleWrite("FAIL: DriveGetFileSystem('/tmp') returned empty\n")
+    $pass = 0
+EndIf
+
+; ─── DriveGetType("/") ──────────────────────────────────────────────────────
+; Should return "Fixed" for root filesystem
+$r = DriveGetType("/")
+If $r <> "Fixed" Then
+    ConsoleWrite("FAIL: DriveGetType('/') expected 'Fixed', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveStatus("/") ───────────────────────────────────────────────────────
+; Root path should always be READY
+$r = DriveStatus("/")
+If $r <> "READY" Then
+    ConsoleWrite("FAIL: DriveStatus('/') expected 'READY', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveStatus on existing path ───────────────────────────────────────────
+$r = DriveStatus("/tmp")
+If $r <> "READY" Then
+    ConsoleWrite("FAIL: DriveStatus('/tmp') expected 'READY', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── DriveStatus("/nonexistent") ────────────────────────────────────────────
+; Non-existent path should return NOTREADY
+$r = DriveStatus("/nonexistent_path_xyz_12345")
+If $r <> "NOTREADY" Then
+    ConsoleWrite("FAIL: DriveStatus('/nonexistent') expected 'NOTREADY', got '" & $r & "'\n")
+    $pass = 0
+EndIf
+
+; ─── Result ──────────────────────────────────────────────────────────────────
+If $pass = 1 Then
+    ConsoleWrite("PASS: test_misc_funcs\n")
+Else
+    ConsoleWrite("FAIL: test_misc_funcs\n")
+EndIf

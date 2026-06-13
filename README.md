@@ -4,26 +4,29 @@ A macOS-native scripting engine with 230+ built-in functions for automation, win
 
 ## Installation
 
-### Homebrew (recommended)
+### Quick install (recommended)
 
 ```bash
-brew tap AdrianSimionov/macau
-brew install macau
+mkdir -p ~/.local/bin
+curl -L "https://github.com/AdrianSimionov/macau/releases/latest/download/macau-$(uname -m)" \
+    -o ~/.local/bin/macau && chmod +x ~/.local/bin/macau
 ```
 
-### Manual
+Add `~/.local/bin` to your shell `PATH` if needed.
+
+### Build from source
 
 ```bash
 git clone https://github.com/AdrianSimionov/macau.git
 cd macau
 make
-sudo cp macau /usr/local/bin/
+./macau script.mcs
 ```
 
 ## Usage
 
 ```bash
-macau script.mcs
+./macau script.mcs
 ```
 
 ## Documentation
@@ -47,7 +50,7 @@ macau script.mcs
 ## Requirements
 
 - macOS 15.2+ (Sequoia or later)
-- Xcode Command Line Tools
+- Xcode Command Line Tools for building from source
 
 ## Permissions
 
@@ -58,7 +61,7 @@ macau script.mcs
 | **Full Disk Access** | File I/O in `~/Library/`, `/Library/`, `/System/`, other users' homes | System Settings → Privacy & Security → Full Disk Access |
 | **None** | Everything else (200+ functions) | No special permissions |
 
-Grant permissions to your terminal app (iTerm2, Terminal.app, etc.), not the `macau` binary. macOS grants permissions to the host application. Prompted automatically on first use.
+Grant permissions to your terminal app (iTerm2, Terminal.app, etc.), not the `macau` binary. macOS grants permissions to the host application.
 
 ## License
 

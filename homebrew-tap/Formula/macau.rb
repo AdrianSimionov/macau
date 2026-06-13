@@ -1,11 +1,11 @@
 class Macau < Formula
   desc "macOS-native scripting engine with 230+ built-in functions"
   homepage "https://github.com/AdrianSimionov/macau"
-  url "https://github.com/AdrianSimionov/macau/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "PLACEHOLDER_SHA256"
+  url "https://github.com/AdrianSimionov/macau/archive/refs/heads/main.tar.gz"
+  sha256 "SKIP"
   license "MIT"
 
-  depends_on macos: :sequoia
+  depends_on :macos
 
   def install
     system "make"

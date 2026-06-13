@@ -28,16 +28,12 @@ fi
 
 # Build
 echo "Building..."
-make clean
-make
+ARCH=$(uname -m) make clean
+ARCH=$(uname -m) make
 
 # Run tests
 echo "Running tests..."
 bash run_tests.sh
-
-# Build docs
-echo "Building docs..."
-cp docs/*.html docs/_site/
 
 # Create release notes
 NOTES=$(cat <<EOF
@@ -59,14 +55,25 @@ A macOS-native scripting engine with 230+ built-in functions.
 
 ### Installation
 
+Quick install:
+
 \`\`\`bash
-brew tap AdrianSimionov/macau
-brew install macau
+mkdir -p ~/.local/bin
+curl -L "https://github.com/AdrianSimionov/macau/releases/latest/download/macau-$(uname -m)" \
+    -o ~/.local/bin/macau && chmod +x ~/.local/bin/macau
+\`\`\`
+
+Build from source:
+
+\`\`\`bash
+git clone https://github.com/AdrianSimionov/macau.git
+cd macau
+make
 \`\`\`
 
 ### Requirements
-- macOS 12+ (Monterey or later)
-- Xcode Command Line Tools
+- macOS 15.2+ (Sequoia or later)
+- Xcode Command Line Tools for building from source
 
 ### Script Extension
 Files use the \`.mcs\` extension (Macau Script).
@@ -84,7 +91,7 @@ git tag -a "${TAG}" -m "Release ${TAG}"
 
 # Push tag
 echo "Pushing tag..."
-git push origin "${TAG}" --force
+git push origin "${TAG}"
 
 # Create GitHub release
 echo "Creating GitHub release..."
@@ -100,7 +107,7 @@ echo "Uploading binary..."
 gh release upload "${TAG}" \
     --repo "${REPO}" \
     --clobber \
-    macau
+    "macau-$(uname -m)"
 
 echo ""
 echo "=== Release ${TAG} created ==="

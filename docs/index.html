@@ -38,8 +38,7 @@
         <div class="mb-12">
             <div class="flex gap-2 mb-3">
                 <button onclick="showTab('curl')" id="tab-curl" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-900 text-white">Quick Install</button>
-                <button onclick="showTab('brew')" id="tab-brew" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Homebrew</button>
-                <button onclick="showTab('manual')" id="tab-manual" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Manual</button>
+                <button onclick="showTab('manual')" id="tab-manual" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Build from source</button>
             </div>
             <div id="install-curl" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono">
 <pre class="text-gray-300"><span class="text-gray-500"># Download the latest release for your Mac</span>
@@ -48,25 +47,12 @@ $ curl -L "https://github.com/AdrianSimionov/macau/releases/latest/download/maca
     -o ~/.local/bin/macau && chmod +x ~/.local/bin/macau
 <span class="text-gray-500"># Add to PATH (if not already)</span>
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
-<span class="text-gray-500"># Verify</span>
-$ macau --version</pre>
+        <span class="text-gray-500"># Verify</span>
+$ ~/.local/bin/macau --help</pre>
             </div>
             <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2" id="uninstall-curl">
 <pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
 $ rm ~/.local/bin/macau</pre>
-            </div>
-            <div id="install-brew" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono hidden">
-<pre class="text-gray-300"><span class="text-gray-500"># Add the tap</span>
-$ brew tap AdrianSimionov/macau
-<span class="text-gray-500"># Install</span>
-$ brew install macau
-<span class="text-gray-500"># Verify</span>
-$ macau --version</pre>
-            </div>
-            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2 hidden" id="uninstall-brew">
-<pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
-$ brew uninstall macau
-$ brew untap AdrianSimionov/macau</pre>
             </div>
             <div id="install-manual" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono hidden">
 <pre class="text-gray-300"><span class="text-gray-500"># Clone the repository</span>
@@ -74,8 +60,8 @@ $ git clone https://github.com/AdrianSimionov/macau.git
 $ cd macau
 <span class="text-gray-500"># Build</span>
 $ make
-<span class="text-gray-500"># Optional: add to PATH</span>
-$ sudo cp macau /usr/local/bin/</pre>
+<span class="text-gray-500"># Run directly from the repo</span>
+$ ./macau script.mcs</pre>
             </div>
             <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2 hidden" id="uninstall-manual">
 <pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
@@ -84,7 +70,7 @@ $ sudo rm /usr/local/bin/macau</pre>
         </div>
         <script>
         function showTab(tab) {
-            ['curl','brew','manual'].forEach(function(t) {
+            ['curl','manual'].forEach(function(t) {
                 document.getElementById('install-'+t).classList.toggle('hidden', t!==tab);
                 document.getElementById('uninstall-'+t).classList.toggle('hidden', t!==tab);
                 document.getElementById('tab-'+t).classList.toggle('bg-gray-900', t===tab);
@@ -193,6 +179,7 @@ Sleep(<span class="text-orange-400">1000</span>)
         <!-- Permissions -->
         <h3 class="text-xl font-bold mb-3">Permissions</h3>
         <p class="text-gray-600 mb-4">Different functions require different macOS permissions. You only need to grant permissions for the features you use.</p>
+        <p class="text-gray-600 mb-4">macau currently surfaces Accessibility status via <code class="bg-gray-100 px-1 rounded">macau --check-permissions</code>, but Screen Recording and Full Disk Access must still be checked manually in System Settings.</p>
 
         <div class="overflow-x-auto mb-12">
             <table class="w-full border border-gray-200 rounded-lg overflow-hidden mb-6">

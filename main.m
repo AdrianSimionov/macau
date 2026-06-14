@@ -213,6 +213,7 @@ int main(int argc, const char *argv[]) {
     @autoreleasepool {
         if (argc < 2) {
             fprintf(stderr, "Usage: %s <script.mcs>\n", argv[0]);
+            fprintf(stderr, "       %s --help\n", argv[0]);
             fprintf(stderr, "       %s --version\n", argv[0]);
             fprintf(stderr, "       %s --check-permissions\n", argv[0]);
             fprintf(stderr, "       %s --request-accessibility\n", argv[0]);
@@ -223,6 +224,19 @@ int main(int argc, const char *argv[]) {
 
         if ([firstArg isEqualToString:@"--version"] || [firstArg isEqualToString:@"-v"]) {
             printf("macau %s\n", MACAU_VERSION);
+            return 0;
+        }
+
+        if ([firstArg isEqualToString:@"--help"] || [firstArg isEqualToString:@"-h"]) {
+            printf("macau — macOS scripting engine\n\n");
+            printf("Usage:\n");
+            printf("  macau <script.mcs>        Run a script\n");
+            printf("  macau --version, -v       Show version\n");
+            printf("  macau --help, -h          Show this help\n");
+            printf("  macau --check-permissions Check macOS permissions\n");
+            printf("  macau --request-accessibility Request Accessibility permission\n");
+            printf("\nScript files use the .mcs extension.\n");
+            printf("Documentation: https://adriansimionov.github.io/macau/\n");
             return 0;
         }
 

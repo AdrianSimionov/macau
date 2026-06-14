@@ -213,12 +213,18 @@ int main(int argc, const char *argv[]) {
     @autoreleasepool {
         if (argc < 2) {
             fprintf(stderr, "Usage: %s <script.mcs>\n", argv[0]);
+            fprintf(stderr, "       %s --version\n", argv[0]);
             fprintf(stderr, "       %s --check-permissions\n", argv[0]);
             fprintf(stderr, "       %s --request-accessibility\n", argv[0]);
             return 1;
         }
 
         NSString *firstArg = [NSString stringWithUTF8String:argv[1]];
+
+        if ([firstArg isEqualToString:@"--version"] || [firstArg isEqualToString:@"-v"]) {
+            printf("macau %s\n", MACAU_VERSION);
+            return 0;
+        }
 
         // Check all permissions
         if ([firstArg isEqualToString:@"--check-permissions"]) {

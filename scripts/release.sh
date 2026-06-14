@@ -28,8 +28,8 @@ fi
 
 # Build
 echo "Building..."
-ARCH=$(uname -m) make clean
-ARCH=$(uname -m) make
+make clean
+make VERSION="${TAG}"
 
 # Run tests
 echo "Running tests..."

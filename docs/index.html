@@ -19,6 +19,7 @@
                 <a href="index.html" class="text-gray-400 font-medium">Home</a>
                 <a href="language.html" class="hover:text-gray-400 transition">Language</a>
                 <a href="functions.html" class="hover:text-gray-400 transition">Functions</a>
+                <a href="https://github.com/AdrianSimionov/macau" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition">GitHub</a>
             </div>
         </div>
     </nav>
@@ -37,20 +38,33 @@
         <!-- Install -->
         <div class="mb-12">
             <div class="flex gap-2 mb-3">
-                <button onclick="showTab('curl')" id="tab-curl" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-900 text-white">Quick Install</button>
+                <button onclick="showTab('brew')" id="tab-brew" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-900 text-white">Homebrew</button>
+                <button onclick="showTab('curl')" id="tab-curl" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Quick Install</button>
                 <button onclick="showTab('manual')" id="tab-manual" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">Build from source</button>
             </div>
-            <div id="install-curl" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono">
+            <div id="install-brew" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono">
+<pre class="text-gray-300"><span class="text-gray-500"># Add the tap and install</span>
+$ brew tap AdrianSimionov/macau
+$ brew install macau
+<span class="text-gray-500"># Verify</span>
+$ macau --help</pre>
+            </div>
+            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2" id="uninstall-brew">
+<pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
+$ brew uninstall macau
+$ brew untap AdrianSimionov/macau</pre>
+            </div>
+            <div id="install-curl" class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono hidden">
 <pre class="text-gray-300"><span class="text-gray-500"># Download the latest release for your Mac</span>
 $ mkdir -p ~/.local/bin
 $ curl -L "https://github.com/AdrianSimionov/macau/releases/latest/download/macau-$(uname -m)" \
     -o ~/.local/bin/macau && chmod +x ~/.local/bin/macau
 <span class="text-gray-500"># Add to PATH (if not already)</span>
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
-        <span class="text-gray-500"># Verify</span>
+<span class="text-gray-500"># Verify</span>
 $ ~/.local/bin/macau --help</pre>
             </div>
-            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2" id="uninstall-curl">
+            <div class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono mt-2 hidden" id="uninstall-curl">
 <pre class="text-gray-300"><span class="text-gray-500"># Uninstall</span>
 $ rm ~/.local/bin/macau</pre>
             </div>
@@ -70,7 +84,7 @@ $ sudo rm /usr/local/bin/macau</pre>
         </div>
         <script>
         function showTab(tab) {
-            ['curl','manual'].forEach(function(t) {
+            ['brew','curl','manual'].forEach(function(t) {
                 document.getElementById('install-'+t).classList.toggle('hidden', t!==tab);
                 document.getElementById('uninstall-'+t).classList.toggle('hidden', t!==tab);
                 document.getElementById('tab-'+t).classList.toggle('bg-gray-900', t===tab);

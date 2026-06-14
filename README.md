@@ -4,7 +4,14 @@ A macOS-native scripting engine with 230+ built-in functions for automation, win
 
 ## Installation
 
-### Quick install (recommended)
+### Homebrew (recommended)
+
+```bash
+brew tap AdrianSimionov/macau
+brew install macau
+```
+
+### Quick install
 
 ```bash
 mkdir -p ~/.local/bin
@@ -50,7 +57,7 @@ make
 ## Requirements
 
 - macOS 15.2+ (Sequoia or later)
-- Xcode Command Line Tools for building from source
+- Xcode Command Line Tools (only for building from source)
 
 ## Permissions
 

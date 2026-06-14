@@ -35,6 +35,9 @@ ARCH=$(uname -m) make
 echo "Running tests..."
 bash run_tests.sh
 
+# Build docs
+echo "Building docs..."
+
 # Create release notes
 NOTES=$(cat <<EOF
 ## macau ${TAG}
@@ -100,14 +103,14 @@ gh release create "${TAG}" \
     --title "macau ${TAG}" \
     --notes "${NOTES}" \
     --draft=false \
-    --prerelease=false
+    --prerelease=true
 
-# Upload binary as release asset
-echo "Uploading binary..."
+# Upload binaries as release assets
+echo "Uploading binaries..."
 gh release upload "${TAG}" \
     --repo "${REPO}" \
     --clobber \
-    "macau-$(uname -m)"
+    macau-arm64 macau-x86_64
 
 echo ""
 echo "=== Release ${TAG} created ==="

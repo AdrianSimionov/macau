@@ -1,5 +1,7 @@
 *.o
 macau
+macau-arm64
+macau-x86_64
 .DS_Store
 *.dSYM
 .mimocode/

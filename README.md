@@ -8,6 +8,7 @@ A macOS-native scripting engine with 230+ built-in functions for automation, win
 
 ```bash
 brew tap AdrianSimionov/macau
+brew trust AdrianSimionov/macau
 brew install macau
 ```
 
